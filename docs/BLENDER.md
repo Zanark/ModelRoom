@@ -252,7 +252,7 @@ record, not in a second set of downloadable files.
 
 ## Rig and animation in both directions
 
-The original 22-bone Ari remains at the legacy `/#human` link, not on the shelf.
+The original 22-bone Ari is retained as a test fixture, not a shelf model.
 **Rig + all animation clips**
 exports its skin, hierarchy and six starter motions, plus saved poses/transferred
 clips. **Rig + current pose only** keeps the skeleton and weights but deliberately

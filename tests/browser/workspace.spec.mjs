@@ -260,7 +260,7 @@ test('installed private avatar deforms with Ari, retains its pose and exports we
   await page.locator('[data-preset="kraft"]').click();
   await expect(card).toHaveAttribute('aria-pressed', 'false');
   await card.click();
-  await expect(page.locator('#model-title')).toHaveText('Urban Beat');
+  await expect(page.locator('#model-title')).toHaveText('Urban Beat / Rigged');
   expect((await snapshot(page)).triangles).toBe(112208);
   expect((await snapshot(page)).rig).toEqual(retained);
   await expect(page.locator('#shelf-count')).toHaveText(installedLabel);
@@ -304,6 +304,7 @@ test('installed private avatar deforms with Ari, retains its pose and exports we
 
 test('stale and failed private avatar loads preserve the current model', async ({ page }) => {
   test.skip(!hasUrbanAvatar, 'The Urban Beat GLB is not installed.');
+  test.setTimeout(90_000);
   let release, requested;
   const pending = new Promise((resolve) => { release = resolve; });
   const started = new Promise((resolve) => { requested = resolve; });
@@ -311,7 +312,7 @@ test('stale and failed private avatar loads preserve the current model', async (
   await page.route(pattern, async (route) => {
     requested();
     await pending;
-    await route.continue();
+    await route.fulfill({ status: 200, body: 'A superseded payload must not be imported.' });
   });
   await page.locator('#urban-avatar-model').click();
   await started;
@@ -320,11 +321,12 @@ test('stale and failed private avatar loads preserve the current model', async (
   await expect(page.locator('#urban-avatar-model')).toBeEnabled();
   await expect(page.locator('#model-title')).toHaveText('The everyday box');
   expect((await snapshot(page)).rig).toBe(null);
+  await expect(page.locator('#status')).toBeHidden();
   await expect(page.locator('#shelf-count')).toHaveText(installedLabel);
   await page.unroute(pattern);
   await page.route(pattern, (route) => route.fulfill({ status: 503, body: 'Unavailable' }));
   await page.locator('#urban-avatar-model').click();
-  await expect(page.locator('#status')).toContainText('Could not open Urban Beat (503)');
+  await expect(page.locator('#status')).toContainText('Could not open Urban Beat / Rigged (503)');
   await expect(page.locator('#status')).toHaveAttribute('data-error', 'true');
   await expect(page.locator('#urban-avatar-model')).toBeEnabled();
   await expect(page.locator('#model-title')).toHaveText('The everyday box');

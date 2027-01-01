@@ -2,7 +2,7 @@ import { chromium, expect } from '@playwright/test';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { preview } from 'vite';
-import { afterHours, parkside, detailedInk, inkHoods, roundHood } from '../src/shelf.js';
+import { afterHours, parkside, detailedInk, families, inkHoods, roundHood } from '../src/shelf.js';
 
 const hosted = process.argv.includes('--hosted');
 const all = process.argv.includes('--all');
@@ -19,6 +19,7 @@ try {
   expect(manifest.models.map((item) => item.sha256).sort()).toEqual(models.map((item) => item.sha256).sort());
   const hoodKeys = new Set(inkHoods.map(({ key }) => key));
   expect(manifest.models.filter(({ key }) => hoodKeys.has(key))).toHaveLength(hoodKeys.size);
+  expect(manifest.models.every(({ family }) => Object.hasOwn(families, family))).toBe(true);
   if (process.env.GITHUB_SHA) expect(manifest.revision).toBe(process.env.GITHUB_SHA);
   const ink = manifest.models.find((item) => item.key === afterHours);
   browser = await chromium.launch({
@@ -59,6 +60,30 @@ try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   const requests = observe(page);
   await page.goto(base);
+  await expect(page.locator('#viewport')).toHaveAttribute('data-ready', 'true');
+  await expect(page.locator('#model-title')).toHaveText('Choose a model');
+  await expect(page.locator('#shelf-count')).toHaveText(`${models.length} models`);
+  await expect(page.locator('.shelf-family')).toHaveCount(Object.keys(families).length);
+  await expect(page.locator('#edition-switch, [data-preset], [data-model-key^="study-"]')).toHaveCount(0);
+  const detailed = page.locator('[data-family="detailed"]');
+  await expect(detailed.locator('[data-model-key="trickroommodelzanark"]')).toHaveCount(1);
+  await expect(detailed.locator('[data-model-key="trickroommodelzanark-fit"]')).toHaveCount(1);
+  const heading = detailed.locator('summary');
+  await heading.press('Enter');
+  await expect(detailed.locator('[data-model-key="trickroommodelzanark"]')).toBeVisible();
+  await expect(detailed.locator('[data-model-key="trickroommodelzanark-fit"]')).toBeVisible();
+  await heading.press('Enter');
+  const search = page.locator('#shelf-search');
+  await search.fill('Ink Round Hood');
+  await expect(page.locator('#shelf-count')).toHaveText('2 models');
+  await search.fill('Ink Round Hood no headphones');
+  await expect(page.locator('#shelf-count')).toHaveText('1 model');
+  await expect(page.locator(`[data-family="ink"] [data-model-key="${roundHood}"]`)).toBeVisible();
+  await search.fill('everyday box');
+  await expect(page.locator('#shelf-empty')).toBeVisible();
+  await search.clear();
+  expect(requests).toEqual([]);
+  await page.locator('#browse-models').click();
   await expect(page.locator('#gallery')).toBeVisible({ timeout: 30000 });
   const cards = page.locator('#collection-grid button');
   await expect(cards).toHaveCount(models.length);
@@ -84,7 +109,7 @@ try {
   }
   await stageDownload(page, ink);
   await page.locator('#browse-models').click();
-  await page.locator('#collection-filter').getByText('Animated', { exact: true }).click();
+  await page.locator('#collection-filter').getByText('Urban Beat', { exact: true }).click();
   const animated = manifest.models.find((item) => item.key === 'animated-trickroom-demomodelroom');
   requests.length = 0;
   await page.locator(`[data-model="${animated.key}"]`).click();
@@ -93,7 +118,7 @@ try {
   const outlined = manifest.models.find((item) => item.key === detailedInk);
   expect(outlined).toBeDefined();
   await page.locator('#browse-models').click();
-  await page.locator('#collection-filter').getByText('Joint fit', { exact: true }).click();
+  await page.locator('#collection-filter').getByText('Zanark Detailed', { exact: true }).click();
   await page.locator('#collection-search').fill('Ink Outline');
   const match = page.locator('#collection-grid button:visible');
   await expect(match).toHaveCount(1);
@@ -102,31 +127,49 @@ try {
   await opened(page, outlined, requests);
   await stageDownload(page, outlined);
   const round = manifest.models.find((item) => item.key === roundHood);
-  await page.locator('#browse-models').click();
-  await page.locator('#collection-search').fill('Ink Round Hood');
-  await expect(match).toHaveCount(1);
+  await search.fill('Ink Round Hood no headphones');
   requests.length = 0;
-  await match.click();
+  await page.locator(`[data-model-key="${roundHood}"]`).click();
   await opened(page, round, requests);
+  const roundBytes = await stageDownload(page, round);
+  const imported = 'round-hood-local.glb';
+  await page.locator('#model-file').setInputFiles({ name: imported, mimeType: 'model/gltf-binary', buffer: roundBytes });
+  await expect(page.locator('#model-title')).toHaveText(imported, { timeout: 45000 });
+  await expect(search).toHaveValue('');
+  await page.getByRole('button', { name: `Remove local model ${imported}` }).click();
+  await expect(page.locator('#model-title')).toHaveText('Choose a model');
+  await expect(page.locator('#export-glb')).toBeDisabled();
   await page.close();
   const checks = all ? manifest.models.filter((item) => item !== ink && item !== animated)
-    : manifest.models.filter((item) => hoodKeys.has(item.key) || ['study-early', parkside, detailedInk].includes(item.key));
+    : manifest.models.filter((item) => hoodKeys.has(item.key) || ['trickroommodelzanark-chibi-fit', parkside, detailedInk].includes(item.key));
   for (const item of checks) {
     const tab = await browser.newPage({ viewport: { width: 1280, height: 840 } });
     const urls = observe(tab);
     await tab.goto(`${base}#${item.key}`);
     await opened(tab, item, urls);
     if (hoodKeys.has(item.key)) {
-      const bytes = await stageDownload(tab, item);
+      const bytes = item.key === roundHood ? roundBytes : await stageDownload(tab, item);
       const doc = JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)));
       const names = doc.nodes.filter((node) => node.mesh !== undefined).map(({ name }) => name ?? '');
       const bare = item.key === roundHood || item.key === 'zanark-ink-drape-ears';
       expect(names.some((name) => /headphones/i.test(name))).toBe(!bare);
       if (bare) {
-        expect(names).toContain('Left ear - soft outer shape');
-        expect(names).toContain('Right ear - soft outer shape');
+        for (const side of ['Left', 'Right']) {
+          const ear = doc.nodes.find(({ name }) => name === `${side} ear - soft outer shape`);
+          expect(ear).toBeDefined();
+          const p = doc.accessors[doc.meshes[ear.mesh].primitives[0].attributes.POSITION];
+          expect(p.max[2]).toBeLessThan(.08);
+          expect(p.min[2]).toBeLessThan(-.10);
+        }
       }
     }
+    const retired = await browser.newPage();
+    const retiredRequests = observe(retired);
+    await retired.goto(`${base}#box`);
+    await expect(retired.locator('#viewport')).toHaveAttribute('data-ready', 'true');
+    await expect(retired.locator('#model-title')).toHaveText('Choose a model');
+    expect(retiredRequests).toEqual([]);
+    await retired.close();
     await tab.close();
     console.log(`Opened ${item.key}`);
   }

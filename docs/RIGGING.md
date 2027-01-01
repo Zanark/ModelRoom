@@ -1,8 +1,8 @@
 # Ari and the motion lab
 
-Visit the retained legacy rig link `http://127.0.0.1:4173/#human`.
-Meet Ari is no longer a shelf card; its shared motions remain available on
-installed and imported humanoids.
+Open a rigged character such as [Zanark / Detailed / Fit](https://zanark.github.io/ModelRoom/#trickroommodelzanark-fit).
+The original Ari demo has been retired from the library, but its shared
+motions remain available on installed and imported humanoids.
 This is an original stylized character with a real weighted skin, not a row
 of rigid meshes merely parented to bones.
 

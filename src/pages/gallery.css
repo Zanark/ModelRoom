@@ -79,7 +79,6 @@ body:has(#gallery[open]) { overflow: hidden; }
   text-align: center; font-size: 14px; pointer-events: none;
 }
 @media (max-width: 940px) {
-  .published .library { max-height: 80vh; overflow-y: auto; }
   .published .topbar { position: sticky; top: 0; z-index: 5; }
   .published .work-area { scroll-margin-top: 88px; }
   .feature-portrait::before { width: 96%; }
@@ -91,7 +90,6 @@ body:has(#gallery[open]) { overflow: hidden; }
   .collection-bar .brand img { width: 27px; height: 27px; }
   #browse-models, #collection-close { padding: 10px 12px; font-size: 12px; }
   #collection-close span, .published #help-open, .published .brand small { display: none; }
-  .published .library { max-height: 168px; }
   .published .topbar { height: 62px; gap: 4px; }
   .published .work-area { order: -1; scroll-margin-top: 62px; }
   .published .view-cube { position: static; align-self: center; max-width: 100%; margin: 6px 0; }

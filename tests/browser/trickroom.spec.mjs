@@ -197,7 +197,7 @@ for (const { stem, key, file, title, mouth, source: donor } of [...stageEditions
     expect(await page.evaluate(() => window.testStageViewer.parts.every((p) => p.visible))).toBe(true);
     await expect(page.locator('#animation-clip option')).toHaveCount(7);
     if (donor) {
-      await expect(page.locator('#shelf-fit')).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator(`[data-model-key="${key}"]`)).toHaveAttribute('aria-pressed', 'true');
       await page.locator('[data-preset="kraft"]').click();
       await expect(page.locator('#export-stage')).toBeHidden();
     } else if (key === 'zanark-signature' && !existsSync(source)) {
@@ -215,7 +215,7 @@ for (const { stem, key, file, title, mouth, source: donor } of [...stageEditions
   });
 }
 
-test('Joint fit switches the detailed pair without sharing an edit or lifting the seat with a knee', async ({ page }) => {
+test('one family holds both detailed editions without sharing an edit or lifting the seat with a knee', async ({ page }) => {
   const copy = fittedStages.find(({ key }) => key === 'trickroommodelzanark-fit');
   const original = stageEditions.find(({ key }) => key === copy.source);
   test.skip(!existsSync(copy.file) || !existsSync(original.file), 'Private detailed pair not installed.');
@@ -226,7 +226,9 @@ test('Joint fit switches the detailed pair without sharing an edit or lifting th
   await page.locator('#expression-panel > summary').click();
   const smile = page.locator('#expression-TR_Smile');
   await smile.fill('0.6');
-  await page.locator('#shelf-fit').click();
+  const family = page.locator('[data-family="detailed"]');
+  await expect(family.locator('#trickroom-zanark-model')).toBeVisible();
+  await family.locator('#trickroommodelzanark-fit-model').click();
   await expect(page.locator('#model-title')).toHaveText(copy.title, { timeout: 45_000 });
   await expect(smile).toHaveValue('0');
   await page.locator('#expression-panel > summary').click();
@@ -265,9 +267,9 @@ test('Joint fit switches the detailed pair without sharing an edit or lifting th
   expect(result.rise).toBeGreaterThan(.17);
   expect(result.drift).toBeLessThan(.012);
   expect(result.bend).toBeLessThan(Math.PI / 6);
-  await page.locator('#shelf-original').click();
+  await family.locator('#trickroom-zanark-model').click();
   await expect(smile).toHaveValue('0.6');
-  await page.locator('#shelf-fit').click();
+  await family.locator('#trickroommodelzanark-fit-model').click();
   await expect(smile).toHaveValue('0.2');
   await expect(page.locator('#export-stage')).toHaveAttribute('download', `${copy.stem}.glb`);
 });
@@ -370,9 +372,9 @@ test('Ink Final has black hair on both sides and keeps the previous cuff copy se
     const card = page.locator(`#${key}-model`);
     await card.click();
     await expect(card).toHaveAttribute('aria-pressed', 'true', { timeout: 45_000 });
-    await page.locator('#shelf-original').click();
+    await page.locator('#trickroom-zanark-chibi-ink-model').click();
     await expect(page.locator('#trickroom-zanark-chibi-ink-model')).toHaveAttribute('aria-pressed', 'true', { timeout: 45_000 });
-    await page.locator('#shelf-fit').click();
+    await card.click();
     await expect(card).toHaveAttribute('aria-pressed', 'true');
   }
 });
@@ -556,9 +558,9 @@ test('Detailed Ink Outline draws locks over black hair without stippling the hoo
     expect(fill).toBeGreaterThan(100);
     expect(changes / fill, JSON.stringify(look)).toBeLessThan(.02);
   }
-  await page.locator('#shelf-original').click();
-  await expect(page.locator('#model-title')).toHaveText('TrickRoomModelZanark', { timeout: 45_000 });
-  await page.locator('#shelf-fit').click();
+  await page.locator('#trickroom-zanark-model').click();
+  await expect(page.locator('#model-title')).toHaveText('Zanark / Detailed', { timeout: 45_000 });
+  await page.locator(`[data-model-key="${outline.key}"]`).click();
   await expect(page.locator('#model-title')).toHaveText(outline.title);
 });
 

@@ -1,5 +1,40 @@
 # Verification record
 
+## Model families and Ink ear fit - 2027-01-02
+
+The two headset-free copies now seat the ears inside the original
+cushion footprint. The two measured centers are about X +/-485, Y 1247
+and Z -53 mm. The prior centers were about Z +202 mm. In the matched
+profiles the earlier hair made loose black shapes below and across the
+ear. A soft temple tuck moves both black hair and its existing crayon
+edge, touching only 4,146 hair vertices per model. The ear keeps a thin
+warm rim against the face. The atlas, face, torso, rig and hood of each
+headset-free copy are unchanged. The headset-equipped Ink Drape now
+uses the exact earlier round fabric and lining; Ink Hood Up is unchanged.
+
+All three updated GLBs validated with no errors and 25, 31 and 33
+parented-skin warnings respectively (Drape, Round Hood, Gathered Hood).
+The three public packed masters reopened in Blender 4.5.14 LTS. The
+graphical Godot stage ran the same 32 scripted observations on each,
+with 12 facial channels and the cargo cloth drill. No webcam or
+owner appearance approval is implied.
+
+The shelf presents the six families in one pane, with a searchable
+list, keyboard-openable groups and no edition tabs. The public home
+does not download a model until one is selected. In Edge, searching for
+a round hood matched both options, and adding "no headphones" found
+the headset-free copy. Removing the active import returned to an
+empty workbench. The 34,975,656-byte six-clip GLB reimported with both
+ear rims and animated again. Desktop and phone shelf layouts were
+inspected from actual browser captures.
+
+The current catalog has 51 GLBs, 51 Blender masters and 42 previews.
+Nine historical files (five GLBs and four masters) were removed from the
+current tree. The original source evidence and Git history were left
+intact. Of the 153 earlier catalog rows, 135 match exactly, nine were
+removed, and nine are the three qualified hood GLBs, masters and
+previews. Retained stages keep their existing routes and file names.
+
 ## Ink hood library - 2027-01-02
 
 The round opening in the earlier screenshot matched the first drape.

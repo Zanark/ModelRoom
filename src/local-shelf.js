@@ -44,6 +44,15 @@ const urls = import.meta.glob([
   '/.local/joint-fit/Urban-Beat-PS1-Fit.glb',
   '/.local/joint-fit/Urban-Beat-Studio-Fit.glb',
   '/.local/joint-fit/Urban-Beat-Fit.glb',
+  '/.local/urban-avatar/Urban-Beat-Avatar-rigged-animated.glb',
+  '/.local/urban-avatar/Urban-Beat-Studio-animated.glb',
+  '/.local/urban-assembly/Urban-Beat-Assembled-animated.glb',
+  '/.local/urban-assembly-updated-hoodie/Urban-Beat-Updated-Hoodie-animated.glb',
+  '/.local/urban-supplied-headphones/Urban-Beat-Supplied-Headphones-animated.glb',
+  '/.local/urban-neck-clearance/Urban-Beat-Neck-Clearance-animated.glb',
+  '/.local/urban-ps1/Urban-Beat-PS1-animated.glb',
+  '/.local/urban-neck-trickroom/Urban-Beat-Neck-Clearance-animated.glb',
+  '/.local/urban-neck-expressions/Urban-Beat-Expressions-animated.glb',
   '/.local/shelf-previews/*.png',
 ], { eager: true, query: '?url', import: 'default' });
 const files = Object.entries(urls).map(([file, url]) => {
@@ -55,12 +64,13 @@ if (import.meta.env.DEV) {
   const cards = import.meta.glob('/.local/ink-studies/*/card.json', { eager: true, import: 'default' });
   for (const [path, study] of Object.entries(cards)) {
     const key = path.split('/').at(-2);
-    if (!/^Zanark-Ink-[A-Za-z0-9-]+$/.test(study.stem) || study.stem.toLowerCase() !== key ||
+    if (key === 'zanark-ink-drape-no-headphones' ||
+        !/^Zanark-Ink-[A-Za-z0-9-]+$/.test(study.stem) || study.stem.toLowerCase() !== key ||
         files.some((file) => file.path.endsWith(`/${study.stem}.glb`))) continue;
     const base = path.slice(0, -'card.json'.length);
     files.push({ path: `${study.stem}.glb`, url: `${base}${study.stem}.glb`, edition: 'joint-fit', study },
       { path: `shelf-previews/${key}.png`, url: `${base}preview.png` });
   }
 }
-export const { originals, fitted } = createShelf(files);
+export const { originals, fitted, extras } = createShelf(files);
 export const gallery = null;

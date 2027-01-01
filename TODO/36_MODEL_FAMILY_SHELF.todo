@@ -1,0 +1,34 @@
+36 Model families and Ink fit corrections
+Status: IN_PROGRESS
+Milestone: One shelf for current characters, with corrected Ink ears and rounded Drape.
+Dependencies: 29_CHARACTER_JOINT_FIT.todo, 32_GITHUB_PAGES.todo, 35_INK_HOOD_LIBRARY.todo
+Workstream-ID: modelroom-36
+Issue: https://github.com/Zanark/ModelRoom/issues/34
+Project: https://github.com/users/Zanark/projects/11
+Purpose:
+Make names consistent, group variants by their base character, and retire
+the Everyday Box and superseded demo studies. Place the ears where the
+headphones used to sit and shape the hair naturally around them.
+Tasks:
+- [x] Restore the circular hood on the headset-equipped Drape.
+- [x] Check both headset-free profiles, facial movement and Blender interchange.
+- [x] Unify the shelf, update names and remove five retired models from the library.
+- [x] Check the grouped viewer and exact current catalog locally.
+- [ ] Verify the Pages deployment and its stage downloads.
+Acceptance criteria:
+Original, fitted and animated variants share their base character group in
+one left pane. Their stable routes and downloads remain separate. The
+former box and early studies are no longer in the workbench or public build.
+Ink Drape keeps its headset and has the rounded hollow hood. The two
+headset-free variants keep their own hood shapes and clean ear clearance.
+Completion evidence:
+Both side profiles were inspected after tucking the temple locks. The three
+new packed masters reopened in Blender and all three stage files played the
+same 32 scripted observations. Grouped browsing and exact stage downloads
+passed in the local Pages build. See docs/VERIFICATION.md.
+Completion log:
+- 2027-01-02: Matched the ear positions against the cushion meshes, then
+  reviewed the black side locks in the same profiles as the old earcups.
+- 2027-01-02: Narrowed the temple tuck after a larger cut looked shaved.
+  Added a warm rim without changing the existing atlas, and compared the
+  rounded lining on the two models that now share it.

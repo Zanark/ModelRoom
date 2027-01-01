@@ -12,7 +12,7 @@
   <a href="docs/UNITY.md">Unity</a>
 </p>
 
-**Model Room** is a 3D workbench for inspecting, posing and editing models in your browser. [Browse all 56 models](https://zanark.github.io/ModelRoom/) or jump into [Zanark / Ink Round Hood](https://zanark.github.io/ModelRoom/#zanark-ink-drape-round). Only the model you open loads in 3D. Your imported files and edits stay in your tab.
+**Model Room** is a 3D workbench for inspecting, posing and editing models in your browser. [Browse 51 models by family](https://zanark.github.io/ModelRoom/) or jump into [Zanark / Ink Round Hood](https://zanark.github.io/ModelRoom/#zanark-ink-drape-round). One shelf keeps related editions together. Only the model you open loads in 3D. Your imports and edits stay in your tab.
 
 *On the cover: three separate WebGL captures composited together. The workbench opens one model at a time.*
 
@@ -27,7 +27,7 @@ npm ci
 npm run dev
 ```
 
-Open **[Model Room](http://127.0.0.1:4173/)** or jump straight to **[Ink Final](http://127.0.0.1:4173/#zanark-ink-final)**. These links open your local server. If you see only the box, [fetch the GLBs](models/README.md#smaller-checkout) and restart the server.
+Open **[Model Room](http://127.0.0.1:4173/)** or jump straight to **[Ink Final](http://127.0.0.1:4173/#zanark-ink-final)**. These links open your local server. If the shelf is empty, [fetch the GLBs](models/README.md#smaller-checkout) and restart the server, or open a local GLB.
 
 ## See how a character moves
 
@@ -36,9 +36,9 @@ Open **[Model Room](http://127.0.0.1:4173/)** or jump straight to **[Ink Final](
   <img src="docs/showcase/workbench.gif" width="100%" alt="The Model Room interface showing a knee lift from changing angles, with the character shelf, timeline and expression controls.">
 </picture>
 
-*The actual workbench, scrubbing a knee lift on [TrickRoomModelZanark / Fit](https://zanark.github.io/ModelRoom/#trickroommodelzanark-fit). Orbit to see whether the thigh moves under the waistband.*
+*A workbench capture of a knee lift on [Zanark / Detailed / Fit](https://zanark.github.io/ModelRoom/#trickroommodelzanark-fit). Orbit to see whether the thigh moves under the waistband.*
 
-Choose **Bring it to life → TrickRoom**. Pause the wave at **1.36 s**, or select **Knee lifts and foot aim** and compare **0 s** with **3 s**. Switch between **Originals** and **Joint fit** without sharing edits. The rehearsal uses synthetic motion, not a camera.
+Choose **Bring it to life → TrickRoom**. Pause the wave at **1.36 s**, or select **Knee lifts and foot aim** and compare **0 s** with **3 s**. Open the two editions in the same **Zanark Detailed** group without sharing edits. The rehearsal uses synthetic motion, not a camera.
 
 ## One blink, three finishes
 
@@ -59,9 +59,9 @@ Try **Face** at **2 s** in the demo. Compare [original Ink](https://zanark.githu
 
 ## Four ways to wear the Ink hoodie
 
-<a href="https://zanark.github.io/ModelRoom/#zanark-ink-drape-round"><img src="docs/images/gallery/ink-round-hood.png" width="720" alt="The chibi Ink character with two visible ears and no headset, shown from the front and above the round, hollow hood behind the shoulders."></a>
+<a href="https://zanark.github.io/ModelRoom/#zanark-ink-drape-round"><img src="docs/images/gallery/ink-earcup-fit.png" width="720" alt="A profile shows the tucked hair around the ear on Ink Round Hood; a rear view of Ink Drape shows the round lining with the headset still on."></a>
 
-*Two views of [Ink Round Hood](https://zanark.github.io/ModelRoom/#zanark-ink-drape-round). From the front, both ears peek out from the black locks. From behind, the rounded opening shows the lining. Compare [Ink Drape](https://zanark.github.io/ModelRoom/#zanark-ink-drape), [Drape with Visible Ears](https://zanark.github.io/ModelRoom/#zanark-ink-drape-ears), and [Ink Hood Up](https://zanark.github.io/ModelRoom/#zanark-ink-hood-up).*
+*Left: [Ink Round Hood](https://zanark.github.io/ModelRoom/#zanark-ink-drape-round), with the hair tucked around the ear. Right: [Ink Drape](https://zanark.github.io/ModelRoom/#zanark-ink-drape), with the same round lining and the headset. [Ink Gathered Hood](https://zanark.github.io/ModelRoom/#zanark-ink-drape-ears) and [Ink Hood Up](https://zanark.github.io/ModelRoom/#zanark-ink-hood-up) stay separate.*
 
 ## Two outfits, one Ink rig
 
@@ -72,15 +72,6 @@ Try **Face** at **2 s** in the demo. Compare [original Ink](https://zanark.githu
 </p>
 
 *Left: [Ink Parkside](https://zanark.github.io/ModelRoom/#zanark-ink-parkside). Look between the button rows and folded collar to see the tucked white tee. Right: [Ink After Hours](https://zanark.github.io/ModelRoom/#zanark-ink-after-hours). Turn it sideways to see the short charcoal sleeve hanging over the white layer.*
-
-## Fold a box
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/showcase/folds.png">
-  <img src="docs/showcase/folds.gif" width="100%" alt="Four kraft cardboard flaps open and close together, shown from an angle, overhead and in profile.">
-</picture>
-
-*Three views of [the everyday box](https://zanark.github.io/ModelRoom/#box). Each flap rotates around its own crease. Change the dimensions, paper color or opening, then export the mesh or its construction recipe.*
 
 ## Make it yours
 

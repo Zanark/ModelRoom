@@ -1,12 +1,12 @@
 import './gallery.css';
 import template from './gallery.html?raw';
 import portrait from '../../docs/images/gallery/after-hours.png';
-import { afterHours } from '../shelf.js';
+import { afterHours, families, modelFamilies } from '../shelf.js';
 import { unpack } from './unpack.js';
 
 export const { originals, fitted, extras } = __ROOM_LIBRARY__;
-const collection = [...fitted, ...originals, ...extras];
-const category = (asset) => asset.category ?? (asset.source ? 'Joint fit' : 'Originals');
+const groups = modelFamilies([...originals, ...fitted, ...extras]);
+const collection = groups.flatMap(({ models }) => models);
 const $ = (id) => document.getElementById(id);
 
 function mount(select) {
@@ -49,9 +49,9 @@ function mount(select) {
     image.alt = '';
     image.width = image.height = 96;
     const label = document.createElement('strong');
-    label.textContent = asset.name.replace('TrickRoomModelZanark', 'Zanark').replaceAll('-', ' / ');
+    label.textContent = asset.name;
     const note = document.createElement('small');
-    note.textContent = `${category(asset)}  ·  ${(asset.bytes / 1e6).toFixed(1)} MB GLB`;
+    note.textContent = `${families[asset.family]}  ·  ${(asset.bytes / 1e6).toFixed(1)} MB GLB`;
     card.append(image, label, note);
     card.addEventListener('click', () => pick(asset));
     return card;
@@ -64,15 +64,16 @@ function mount(select) {
     const query = search.value.toLowerCase().trim().split(/\s+/);
     let count = 0;
     collection.forEach((asset, i) => {
-      const text = [asset.name, asset.key, asset.detail, category(asset)].join(' ').toLowerCase();
-      cards[i].hidden = (group !== 'All' && group !== category(asset)) || !query.every((word) => text.includes(word));
+      const family = families[asset.family];
+      const text = [asset.name, asset.key, asset.detail, family].join(' ').toLowerCase();
+      cards[i].hidden = (group !== 'All' && group !== family) || !query.every((word) => text.includes(word));
       if (!cards[i].hidden) count++;
     });
     for (const button of filters.children) button.setAttribute('aria-pressed', String(button.textContent === group));
     $('collection-count').textContent = `${count} ${count === 1 ? 'model' : 'models'}`;
     $('collection-empty').hidden = count > 0;
   }
-  for (const name of ['All', ...new Set(collection.map(category))]) {
+  for (const name of ['All', ...groups.map(({ name }) => name)]) {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = name;
@@ -81,7 +82,7 @@ function mount(select) {
   }
   search.addEventListener('input', filter);
   filter();
-  if (!location.hash || location.hash === '#gallery') dialog.showModal();
+  if (location.hash === '#gallery') dialog.showModal();
 }
 
 let pending;
@@ -109,4 +110,4 @@ function read(response, asset, signal) {
   });
 }
 
-export const gallery = { extras, mount, start, stop, read };
+export const gallery = { mount, start, stop, read };

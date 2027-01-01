@@ -49,7 +49,7 @@ test('real surface stroke, exact undo/redo/reset, retained isolation and painted
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/#urban-beat');
   await openInspector(page);
-  await expect(page.locator('#model-title')).toHaveText('Urban Beat');
+  await expect(page.locator('#model-title')).toHaveText('Urban Beat / Rigged');
   await page.locator('[data-view="front"]').click();
   const source = imageOf(await readFile(avatar));
   await page.locator('#paint-color').fill('#e63872');
@@ -143,7 +143,7 @@ test('Studio is independent, contains actual portable detail maps, recolors a ro
   expect(await compareImages(page, imageOf(original.bytes), imageOf(recolored.bytes))).toBeGreaterThan(1000);
   expect(await compareImages(page, imageOf(original.bytes, 'normalTexture'), imageOf(recolored.bytes, 'normalTexture'))).toBe(0);
   await page.locator('#urban-avatar-model').click();
-  await expect(page.locator('#model-title')).toHaveText('Urban Beat');
+  await expect(page.locator('#model-title')).toHaveText('Urban Beat / Rigged');
   expect((await snapshot(page)).triangles).toBe(112208);
   expect((await snapshot(page)).paint.undo).toBe(0);
   await page.locator('#urban-studio-model').click();

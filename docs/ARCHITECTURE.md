@@ -325,7 +325,7 @@ the application shelf: Viewer detaches their roots, pauses their mixers and
 releases only viewer overlays. Their retained RigSession keeps edits, clips,
 mapping and transport state. Reinstalling reuses that session without selecting
 another clip or restoring bind. Inactive sessions cannot update the live UI.
-Removal disposes the owned rig/asset once; active removal first switches to the box.
+Removal disposes the owned rig/asset once; removing the active import first clears the workbench.
 At pagehide, the shelf releases inactive assets and Viewer releases the active
 one, with no shared-geometry clone used as a retained shelf entry.
 
@@ -338,15 +338,12 @@ from removable file-picker rows; the count includes its one installed card
 even before loading. Startup `#urban-beat` reloads the file, not browser storage.
 There is no filesystem watcher, upload or general hashchange router.
 
-The installed list also includes independent Studio, Assembled, Updated
-Hoodie and Supplied Headphones entries, each with its own optional URL, retained root and session.
-An empty startup fragment prefers Neck Clearance, Supplied Headphones, then Updated Hoodie,
-then Assembled, when present,
-loading asynchronously after installing
-the usable box baseline. Explicit built-in or installed fragments take
-precedence. Box selection writes `#box`, distinguishing intentional box
-reload from root-default loading. Absent the assemblies/headset edition leaves root startup as the
-box; a failed fetch reports an error without replacing the baseline.
+The installed list groups models by base family. Original, fitted and
+animated copies have distinct keys, roots and sessions within each
+group. The Pages home starts empty; the local home prefers Neck Clearance
+when installed and otherwise opens the first available model. A matching
+fragment selects the requested model instead. A failed fetch preserves
+the current model, and a retired fragment does not pick a substitute.
 Changing only a fragment on an already-open page does not route; shelf
 buttons or a fresh navigation/reload perform selection. Installed asset
 URLs are narrow optional globs; archived original inputs are not runtime imports.

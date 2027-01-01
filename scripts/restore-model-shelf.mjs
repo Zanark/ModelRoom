@@ -8,7 +8,7 @@ if (catalog.schemaVersion !== 1 || !Array.isArray(catalog.files)) {
 }
 let restored = 0;
 let pointers = 0;
-for (const file of catalog.files.filter((entry) => entry.shelf)) {
+for (const file of catalog.files.filter((entry) => entry.shelf || entry.path.endsWith('-animated.glb'))) {
   if (!/^(?:[\w-]+\/)*[\w.-]+\.(glb|png)$/.test(file.path) ||
       !/^[a-f0-9]{64}$/.test(file.sha256) || !Number.isSafeInteger(file.bytes) || file.bytes <= 0) {
     throw new Error('Invalid published shelf entry.');

@@ -1,12 +1,12 @@
 # Model library
 
-The [online gallery](https://zanark.github.io/ModelRoom/) opens all **56 GLBs** in the same workbench. The public shelf has **17 original characters and 25 fitted editions**. The gallery also includes nine animated deliveries and five studies. The procedural box remains available on both shelves. Switching outfits never requires replacing a file.
+The [online library](https://zanark.github.io/ModelRoom/) opens **51 GLBs**: 17 original, 25 fitted and nine animated editions. One shelf groups them by family: Zanark Ink, Zanark Detailed, Zanark Chibi Crayon, Zanark Signature, Chibi Cat and Urban Beat. Switching editions never requires replacing a file.
 
 | Start here | GLB | Editable Blender file |
 | --- | --- | --- |
 | [Ink Round Hood](https://zanark.github.io/ModelRoom/#zanark-ink-drape-round) · round hollow hood, visible ears, no headset | [Model](ink-studies/zanark-ink-drape-round/Zanark-Ink-Drape-Round.glb) | [Master](ink-studies/zanark-ink-drape-round/Zanark-Ink-Drape-Round.blend) |
-| [Ink Drape (Visible Ears)](https://zanark.github.io/ModelRoom/#zanark-ink-drape-ears) · gathered rear hood, visible ears, no headset | [Model](ink-studies/zanark-ink-drape-ears/Zanark-Ink-Drape-Ears.glb) | [Master](ink-studies/zanark-ink-drape-ears/Zanark-Ink-Drape-Ears.blend) |
-| [Ink Drape](https://zanark.github.io/ModelRoom/#zanark-ink-drape) · enlarged hood down, ivory headset | [Model](ink-studies/zanark-ink-drape/Zanark-Ink-Drape.glb) | [Master](ink-studies/zanark-ink-drape/Zanark-Ink-Drape.blend) |
+| [Ink Gathered Hood](https://zanark.github.io/ModelRoom/#zanark-ink-drape-ears) · gathered rear hood, visible ears, no headset | [Model](ink-studies/zanark-ink-drape-ears/Zanark-Ink-Drape-Ears.glb) | [Master](ink-studies/zanark-ink-drape-ears/Zanark-Ink-Drape-Ears.blend) |
+| [Ink Drape](https://zanark.github.io/ModelRoom/#zanark-ink-drape) · rounded hood down, ivory headset | [Model](ink-studies/zanark-ink-drape/Zanark-Ink-Drape.glb) | [Master](ink-studies/zanark-ink-drape/Zanark-Ink-Drape.blend) |
 | [Ink Hood Up](https://zanark.github.io/ModelRoom/#zanark-ink-hood-up) · hood worn over the black hair, headset outside | [Model](ink-studies/zanark-ink-hood-up/Zanark-Ink-Hood-Up.glb) | [Master](ink-studies/zanark-ink-hood-up/Zanark-Ink-Hood-Up.blend) |
 | [Detailed Ink Outline](https://zanark.github.io/ModelRoom/#trickroommodelzanark-ink-outline) · black locks with graphite strokes, clean charcoal hoodie | [Model](zanark-ink-outline/TrickRoomModelZanark-Ink-Outline.glb) | [Master](zanark-ink-outline/TrickRoomModelZanark-Ink-Outline.blend) |
 | [Ink Parkside](https://zanark.github.io/ModelRoom/#zanark-ink-parkside) · open black overshirt, white tee and olive cargos | [Model](zanark-ink-parkside/Zanark-Ink-Parkside.glb) | [Master](zanark-ink-parkside/Zanark-Ink-Parkside.blend) |
@@ -18,11 +18,11 @@ The [online gallery](https://zanark.github.io/ModelRoom/) opens all **56 GLBs** 
 | Detailed Zanark · no drawn mouth | [Model](joint-fit/TrickRoomModelZanark-Fit.glb) | [Master](joint-fit/TrickRoomModelZanark-Fit.blend) |
 | Detailed Zanark · moving mouth | [Model](joint-fit/TrickRoomModelZanark-Mouth-Fit.glb) | [Master](joint-fit/TrickRoomModelZanark-Mouth-Fit.blend) |
 
-The [catalog](catalog.json) gives every relative path, role, SHA-256, byte length and shelf flag. It includes the current release of each named study, not superseded builds. The [early chibi study](trickroom-zanark-fox-study/TrickRoomModelZanark-Chibi.glb) is retained separately from the [current crayon character](trickroom-zanark-chibi/TrickRoomModelZanark-Chibi.glb). They share a historical filename, not a model identity.
+The [catalog](catalog.json) gives each delivery's path, role, size and digest. Current variants retain their existing filenames and deep links even when their display names change. Everyday Box, Ari's old preview model, the early clean-shaven and bearded Zanark studies, and the early chibi study are retired from the current library. Ari's shared motions are still available.
 
 ## Smaller checkout
 
-The complete archive uses **Git LFS** for 56 GLBs and 55 Blender files. Only 42 GLBs and their 42 small PNGs are shelf inputs. To try just Ink Round Hood and the ordinary detailed fit, start in PowerShell with Git LFS installed:
+The archive uses **Git LFS** for 51 GLBs and 51 Blender files. The 42 still editions each have a thumbnail; animated editions share their parent's thumbnail. To try just Ink Round Hood and the ordinary detailed fit, start in PowerShell with Git LFS installed:
 
 ```powershell
 $env:GIT_LFS_SKIP_SMUDGE = '1'
@@ -36,7 +36,7 @@ npm run dev
 
 Open [Ink Round Hood](http://127.0.0.1:4173/#zanark-ink-drape-round) or [the detailed fit](http://127.0.0.1:4173/#trickroommodelzanark-fit). For all GLBs without the Blender files, run `git lfs pull --include="models/**/*.glb"`. For everything, run `git lfs pull`. Restart the local server after pulling.
 
-`npm run models:restore` runs before dev, build and browser tests. It checks each missing shelf file against the catalog, skips matching LFS pointers and copies materialized assets into the ignored `.local` workspace. It never overwrites existing authoring files. A wrong digest is an error, not permission to replace a local file. Without any character downloads you can still open [the box](http://127.0.0.1:4173/#box) or [Ari](http://127.0.0.1:4173/#human).
+`npm run models:restore` runs before dev, build and browser tests. It checks each missing shelf file against the catalog, skips matching LFS pointers and copies materialized assets into the ignored `.local` workspace. It never overwrites existing authoring files. A wrong digest is an error, not permission to replace a local file. Without character downloads, the workbench starts empty and can open a local GLB.
 
 ## What the files contain
 

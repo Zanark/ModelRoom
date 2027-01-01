@@ -26,15 +26,11 @@ for (const file of files) {
   await writeFile(dest, bytes, { flag: 'wx' });
   sizes.set(file.url, bytes.length);
 }
-for (const id of ['box', 'ari', 'clean', 'beard', 'early']) {
-  const source = id === 'box' ? join('docs', 'images', 'box-shelf.png') : join('docs', 'images', 'gallery', `${id}.png`);
-  await copyFile(source, join(output, 'library', `${id}.png`));
-}
 const manifest = {
   revision: process.env.GITHUB_SHA ?? 'local',
   catalog: digest(catalog),
-  models: models.map(({ key, name, path, url, preview, sha256, bytes }) =>
-    ({ key, name, path, url, preview, sha256, bytes, transfer: sizes.get(url) })),
+  models: models.map(({ key, name, family, path, url, preview, sha256, bytes }) =>
+    ({ key, name, family, path, url, preview, sha256, bytes, transfer: sizes.get(url) })),
 };
 await writeFile(join(output, 'library.json'), JSON.stringify(manifest, null, 2) + '\n');
 const allowed = new Set([...files.map((file) => file.url), ...models.map((model) => model.preview)]);

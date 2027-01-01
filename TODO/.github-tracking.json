@@ -358,6 +358,16 @@
       "marker": "modelroom:workstream:modelroom-35",
       "managedStart": "<!-- modelroom:managed:start -->",
       "managedEnd": "<!-- modelroom:managed:end -->"
+    },
+    "modelroom-36": {
+      "path": "TODO\\36_MODEL_FAMILY_SHELF.todo",
+      "issueNumber": 34,
+      "issueId": "I_kwDOVmgPW88AAAABu0JF-A",
+      "issueUrl": "https://github.com/Zanark/ModelRoom/issues/34",
+      "projectItemId": "PVTI_lAHOAe2wCs4BqpKDzhXJ0lM",
+      "marker": "modelroom:workstream:modelroom-36",
+      "managedStart": "<!-- modelroom:managed:start -->",
+      "managedEnd": "<!-- modelroom:managed:end -->"
     }
   }
 }

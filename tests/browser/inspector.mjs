@@ -5,13 +5,13 @@ import { inkHoods } from '../../src/shelf.js';
 
 export const stageEditions = [
   ['Zanark-Signature', 'zanark-signature', false, 'Zanark / Signature'],
-  ['TrickRoomModelZanark', 'trickroom-zanark', false],
-  ['TrickRoomModelZanark-Mouth', 'trickroom-zanark', true],
-  ['TrickRoomModelZanark-Retro', 'trickroom-zanark-retro', false],
-  ['TrickRoomModelZanark-Retro-Mouth', 'trickroom-zanark-retro', true],
+  ['TrickRoomModelZanark', 'trickroom-zanark', false, 'Zanark / Detailed'],
+  ['TrickRoomModelZanark-Mouth', 'trickroom-zanark', true, 'Zanark / Detailed Mouth'],
+  ['TrickRoomModelZanark-Retro', 'trickroom-zanark-retro', false, 'Zanark / Retro'],
+  ['TrickRoomModelZanark-Retro-Mouth', 'trickroom-zanark-retro', true, 'Zanark / Retro Mouth'],
   ['Chibi-Cat', 'chibi-cat', true, 'Chibi Cat'],
-  ['TrickRoomModelZanark-Chibi', 'trickroom-zanark-chibi', false],
-  ['TrickRoomModelZanark-Chibi-Ink', 'trickroom-zanark-chibi-ink', false],
+  ['TrickRoomModelZanark-Chibi', 'trickroom-zanark-chibi', false, 'Zanark / Chibi Crayon'],
+  ['TrickRoomModelZanark-Chibi-Ink', 'trickroom-zanark-chibi-ink', false, 'Zanark / Chibi Ink'],
 ].map(([stem, folder, mouth, title = stem]) => {
   return { stem, key: stem.toLowerCase(), mouth, title, file: join('.local', folder, `${stem}.glb`) };
 });
@@ -35,7 +35,7 @@ fittedStages.push({
   title: 'Zanark / Ink Parkside', mouth: false, file: join('.local', 'zanark-ink-parkside', 'Zanark-Ink-Parkside.glb'),
 }, {
   stem: 'TrickRoomModelZanark-Ink-Outline', key: 'trickroommodelzanark-ink-outline', source: 'trickroommodelzanark',
-  title: 'TrickRoomModelZanark / Ink Outline', mouth: false,
+  title: 'Zanark / Detailed Ink Outline', mouth: false,
   file: join('.local', 'zanark-ink-outline', 'TrickRoomModelZanark-Ink-Outline.glb'),
 });
 fittedStages.push(...inkHoods.map(({ key, folder, stem, name: title }) => ({
@@ -44,7 +44,7 @@ fittedStages.push(...inkHoods.map(({ key, folder, stem, name: title }) => ({
 })));
 
 const catalog = JSON.parse(readFileSync(join('models', 'catalog.json'), 'utf8'));
-const installed = catalog.files.filter((item) => item.shelf && item.edition !== 'joint-fit' && item.path.endsWith('.glb'))
+const installed = catalog.files.filter((item) => item.path.endsWith('.glb'))
   .map((item) => join('.local', ...item.path.split('/')));
 export const installedCount = 1 + installed.filter(existsSync).length;
 

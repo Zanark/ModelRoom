@@ -19,43 +19,43 @@
       "path": "ink-studies/zanark-ink-drape-ears/Zanark-Ink-Drape-Ears.blend",
       "edition": "joint-fit",
       "shelf": false,
-      "bytes": 93920160,
-      "sha256": "683b91af28893e38e32990dcdf1476fab326a6a5914ad5bdd57ab061f33ebe76"
+      "bytes": 94009916,
+      "sha256": "1d0b136990bd3196b772dd6fff8f4e510f411be696db9168641cc3ca638c179d"
     },
     {
       "path": "ink-studies/zanark-ink-drape-ears/Zanark-Ink-Drape-Ears.glb",
       "edition": "joint-fit",
       "shelf": true,
-      "bytes": 32588712,
-      "sha256": "4ffc5a5a3dd3abaa272ed4722da78b3a3da774567453cf65a66e857c669744ac"
+      "bytes": 32599676,
+      "sha256": "db8f183164131c220a4c0c86627d01d8320c8d9c43284510e10b54a68302d301"
     },
     {
       "path": "ink-studies/zanark-ink-drape-round/Zanark-Ink-Drape-Round.blend",
       "edition": "joint-fit",
       "shelf": false,
-      "bytes": 94729389,
-      "sha256": "fd0c8cf9db281dcca7ca9515e5b7620d71441c9a5a774f902019e5bdea494593"
+      "bytes": 94819145,
+      "sha256": "02b9decebd2b6e231719937fd7029af6626fc1843eb4025264c642e3cd1a6685"
     },
     {
       "path": "ink-studies/zanark-ink-drape-round/Zanark-Ink-Drape-Round.glb",
       "edition": "joint-fit",
       "shelf": true,
-      "bytes": 32815892,
-      "sha256": "aaa41ec478b4c398ec733ecd37168b7608a3f27a22f7ef2495ea72a0a223a926"
+      "bytes": 32826856,
+      "sha256": "15c45634626d6dd4a877a90e9f7d767784d6ec09094dd7ec24282855af8a5fa8"
     },
     {
       "path": "ink-studies/zanark-ink-drape/Zanark-Ink-Drape.blend",
       "edition": "joint-fit",
       "shelf": false,
-      "bytes": 100188677,
-      "sha256": "443b3fb95b16aa3c4a4af406fe7d76a4d51d5c51158b570ae84f43b53744c4e2"
+      "bytes": 100997919,
+      "sha256": "dd387afdeec2c9cb0903281627b1f6a3c359c8a5cb63a73c29b6d342eca948f0"
     },
     {
       "path": "ink-studies/zanark-ink-drape/Zanark-Ink-Drape.glb",
       "edition": "joint-fit",
       "shelf": true,
-      "bytes": 34539632,
-      "sha256": "22ab925338785f2f1196518ee739c75398325c0239efb5a9c2b9f0cd0df21c6e"
+      "bytes": 34766824,
+      "sha256": "b49b4eae7fde50aef6a84f48a8259afd72f561db1ee1bfff32378056c44d204a"
     },
     {
       "path": "ink-studies/zanark-ink-hood-up/Zanark-Ink-Hood-Up.blend",
@@ -310,27 +310,6 @@
       "sha256": "a660ccf2822ca589d0b1a68b2bbb7acf4d1fa217aa27fc8e8a78d418f0a788d3"
     },
     {
-      "path": "procedural/cardboard-box.glb",
-      "edition": "procedural",
-      "shelf": false,
-      "bytes": 390840,
-      "sha256": "bda94e141641967c30145f8f427ab9ef11fdfb87506cb63e9d83236d3dcdd05a"
-    },
-    {
-      "path": "rig-evidence/ari-animated.glb",
-      "edition": "procedural",
-      "shelf": false,
-      "bytes": 1220996,
-      "sha256": "2eb30710771acd74e7b2cf3e91844c7134202fb9bedfa90c64a54a13de2e68cb"
-    },
-    {
-      "path": "rig-evidence/blender/ari-qualified.blend",
-      "edition": "procedural",
-      "shelf": false,
-      "bytes": 6144332,
-      "sha256": "191ebad599906526859bb7a62f1d92069f48fa7d3414a51f46f0a540e79e02ef"
-    },
-    {
       "path": "shelf-previews/chibi-cat-fit.png",
       "edition": "preview",
       "shelf": true,
@@ -572,22 +551,22 @@
       "path": "shelf-previews/zanark-ink-drape-ears.png",
       "edition": "preview",
       "shelf": true,
-      "bytes": 4185,
-      "sha256": "a69805df73d340d0e95debb422c5a15fdf31228587391110ad035b1c6ac9bce5"
+      "bytes": 4210,
+      "sha256": "070e76dc75b973cb89f1e8449fae86dea95e8d8b47f69123f3afdc0a52858098"
     },
     {
       "path": "shelf-previews/zanark-ink-drape-round.png",
       "edition": "preview",
       "shelf": true,
-      "bytes": 4207,
-      "sha256": "6e18a263dcc8e1f6c34ae307ad391fbb999da740b6c686e9b879bba2785e9f5a"
+      "bytes": 4233,
+      "sha256": "2c78ea5b1eb5a49a4e72bdce6aba60136957e0cc6688c6e633a211290e6c4822"
     },
     {
       "path": "shelf-previews/zanark-ink-drape.png",
       "edition": "preview",
       "shelf": true,
-      "bytes": 9940,
-      "sha256": "7475f6b07604c69a02ed9708c345706c2d01021a77d6d6ffc43ee1b9e1f770b2"
+      "bytes": 4855,
+      "sha256": "17de81cff5d30ea00a8014757b409251a08c4d52eb26edbb3c33d0eff5f0a894"
     },
     {
       "path": "shelf-previews/zanark-ink-final.png",
@@ -651,20 +630,6 @@
       "shelf": true,
       "bytes": 43442248,
       "sha256": "9cabc49a40b6c4ccf7095f8a279a607fde179ecce99b1640d44cb1668c78aeb9"
-    },
-    {
-      "path": "trickroom-zanark-fox-study/TrickRoomModelZanark-Chibi.blend",
-      "edition": "chibi-study",
-      "shelf": false,
-      "bytes": 14194546,
-      "sha256": "2145d669d0ca40ede019434ddbd3e5cc90f0957d27e5dee630169c9bb43282e4"
-    },
-    {
-      "path": "trickroom-zanark-fox-study/TrickRoomModelZanark-Chibi.glb",
-      "edition": "chibi-study",
-      "shelf": false,
-      "bytes": 6399132,
-      "sha256": "2c0d09d288e95c2827bb5b0edd7eb49065a9039a72b1283e48dbf11fd1588398"
     },
     {
       "path": "trickroom-zanark-retro/TrickRoomModelZanark-Retro-Mouth.blend",
@@ -973,34 +938,6 @@
       "shelf": true,
       "bytes": 49007936,
       "sha256": "85f0e1731af126cc2258ea2cb68fc8dbeb0aad4c8504c8986aecde63009a2483"
-    },
-    {
-      "path": "zanark-evidence/blender-bearded/zanark-bearded-qualified.blend",
-      "edition": "procedural",
-      "shelf": false,
-      "bytes": 8773198,
-      "sha256": "af8a2ebbf4de32e0c2e77c6adc13317b547ceafa4a315320b608dc888ff75b4e"
-    },
-    {
-      "path": "zanark-evidence/blender-clean/zanark-clean-qualified.blend",
-      "edition": "procedural",
-      "shelf": false,
-      "bytes": 8768943,
-      "sha256": "951fbd6553769f8b6b19b4f1a2b5653cdc2dbcaff4b007e6a6de519696d6b35a"
-    },
-    {
-      "path": "zanark-evidence/zanark-bearded.glb",
-      "edition": "procedural",
-      "shelf": false,
-      "bytes": 1951664,
-      "sha256": "6fefa7e59d68bb05298994b09f624549d8f44c0cfc49b7fbc46a7c2d847c71e1"
-    },
-    {
-      "path": "zanark-evidence/zanark-clean.glb",
-      "edition": "procedural",
-      "shelf": false,
-      "bytes": 1947372,
-      "sha256": "640582c19c14a62ad388fbbbcb7ae400f539cee8f97a6134844f3173fd79c4d6"
     },
     {
       "path": "zanark-ink-after-hours/Zanark-Ink-After-Hours.blend",

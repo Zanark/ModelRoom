@@ -68,18 +68,6 @@ await pair('zanark-ink-outline/TrickRoomModelZanark-Ink-Outline', 'joint-fit', '
 for (const { folder, stem } of inkHoods) {
   await pair(`${folder}/${stem}`, 'joint-fit', stem, `${folder}/preview.png`);
 }
-await pair('trickroom-zanark-fox-study/TrickRoomModelZanark-Chibi', 'chibi-study');
-
-for (const path of [
-  'rig-evidence/ari-animated.glb',
-  'rig-evidence/blender/ari-qualified.blend',
-  'zanark-evidence/zanark-clean.glb',
-  'zanark-evidence/zanark-bearded.glb',
-  'zanark-evidence/blender-clean/zanark-clean-qualified.blend',
-  'zanark-evidence/blender-bearded/zanark-bearded-qualified.blend',
-]) await publish(path, 'procedural');
-await publish('procedural/cardboard-box.glb', 'procedural', false, 'verified-box.glb');
-
 files.sort((a, b) => a.path < b.path ? -1 : 1);
 await writeFile(join('models', 'catalog.json'), `${JSON.stringify({ schemaVersion: 1, files }, null, 2)}\n`);
 const unique = new Map(files.map((file) => [file.sha256, file.bytes]));

@@ -1,16 +1,16 @@
 # Your first room
 
 Open [Model Room on GitHub Pages](https://zanark.github.io/ModelRoom/)
-in a current browser with WebGL2. Search **Ink** or filter by edition.
-Select a card to load the real model. **All models** brings the gallery
-back without discarding edits. Share the address after a model opens;
+in a current browser with WebGL2. Open a family in the left pane or
+enter a name in **Find a model**. Select a card to load the real model.
+**All models** is an optional grid of the same families; opening it
+doesn't discard edits. Share the address after a model opens;
 the link opens the original file, not your current edits.
 
-The gallery has 56 files. **Animated** contains nine GLBs with embedded
-clips. **Studies** includes the early chibi, Ari, both earlier Zanarks
-and the exported box. The [procedural box](https://zanark.github.io/ModelRoom/#box)
-has adjustable flaps; the exported box is a mesh. Sizes on cards describe
-the decoded GLBs, not the smaller network transfers. Website stage models
+The library has 51 files. Original, fitted and animated models sit
+together under their character family. The retired box and early studies
+are not selectable. Sizes in the grid describe the decoded GLBs, not the
+smaller network transfers. Website stage models
 open in a paused rehearsal. Choose **Clips** to leave it. Stands and the
 grid start hidden online and can be turned on from the toolbar.
 
@@ -31,7 +31,7 @@ The ZIP includes textures, supported bones/clips/blend shapes and optional face
 controls; it does not invent Humanoid retargeting or gameplay.
 See [Unity guide](UNITY.md) for setup and qualification boundaries.
 
-## Inspect the starter model
+## Inspect a character
 
 Open the loopback address printed by `npm run dev`. The center is a real WebGL
 viewport. Drag to orbit; right-drag to pan; scroll to zoom. On touchscreens one
@@ -48,11 +48,10 @@ Automatic rotation is off at startup, including for reduced-motion users.
 Capture saves the actual viewport as a PNG, not a vector or 3D file.
 The interface starts in dark theme. The sun/moon control changes the current
 page's theme; reloading returns to dark.
-On the local server, Neck Clearance is the root-address default, falling back to
-Supplied Headphones, Updated Hoodie,
-Urban Beat / Assembled and then the box. Open
-`/#box` or choose the everyday box for the original starter; explicit character
-and installed-model links remain available.
+On the local server, Urban Beat / Neck Clearance is the default when
+installed. Otherwise the first available model opens. An empty checkout
+shows instructions to open a local GLB. The public homepage waits for
+you to pick a model before downloading its mesh.
 
 Large skinned models now reuse safe pose bounds and unchanged shadows while you
 orbit. Full geometry, textures and animation are retained. The purple selection
@@ -67,18 +66,14 @@ problem happens during orbit, animation or a paint stroke; the recorded local
 ### Joint fit
 
 Open [the detailed fit](http://127.0.0.1:4173/#trickroommodelzanark-fit)
-in a fresh tab. This is a copy of **TrickRoomModelZanark**, not Signature.
-The two **On the shelf** buttons switch between an installed character
-and its counterpart. Each keeps its own edits while the page is open.
+in a fresh tab. It is the fitted version of **Zanark / Detailed**, not Signature.
+You can choose either edition inside **Zanark Detailed** on the shelf.
+Each keeps its own edits while the page is open.
 Switching ends the rehearsal. Open **Face expressions** again for the
 new model's sliders. Download edits before reloading.
 
-The public shelf has 17 characters under Originals and 25 under Joint
-fit, plus the box on each shelf. File-picker imports are
-shared between the lists, not duplicated or automatically re-rigged.
-The fitted procedural studies stay link-only: [Ari](http://127.0.0.1:4173/#human-fit),
-[clean-shaven](http://127.0.0.1:4173/#zanark-clean-fit) and
-[bearded](http://127.0.0.1:4173/#zanark-bearded-fit).
+Imported GLBs are listed separately below the built-in families. An
+import is not duplicated or automatically re-rigged.
 
 1. Choose **Bring it to life > TrickRoom**. At **1.36 s** the palm should
    follow the forearm. Toggle **Joint map & face checks > Use raw Studio
@@ -100,19 +95,19 @@ The fitted procedural studies stay link-only: [Ari](http://127.0.0.1:4173/#human
    keeps the black hair but replaces the hoodie with a loose charcoal tee
    over white sleeves. [Parkside](https://zanark.github.io/ModelRoom/#zanark-ink-parkside)
    wears an open black overshirt over a tucked white tee, olive cargos and
-   white sneakers. All four pair with original Ink. Returning to Joint fit recalls
-   the most recently selected Ink copy in that tab.
-5. On [TrickRoomModelZanark / Ink Outline](https://zanark.github.io/ModelRoom/#trickroommodelzanark-ink-outline),
+   white sneakers. They sit alongside Chibi Ink in the **Zanark Ink**
+   family; select the edition you want.
+5. On [Zanark / Detailed Ink Outline](https://zanark.github.io/ModelRoom/#trickroommodelzanark-ink-outline),
    choose **Face** at **2 s** in the demo. Turn around to see the graphite
    lines on the front and back locks. In **Full body**, the hoodie keeps its
    charcoal fill and only the edges and seams are sketched. This full-size
-   copy pairs with the original detailed Zanark, not the chibi Ink. The
-   ordinary detailed fit is still its default until you choose another copy.
+   copy pairs with the original detailed Zanark, not Chibi Ink.
 6. On [Ink Round Hood](https://zanark.github.io/ModelRoom/#zanark-ink-drape-round),
    rotate behind the character and slightly above it to see the round opening
-   and lining. Both ears are visible from the front. [Drape with Visible Ears](https://zanark.github.io/ModelRoom/#zanark-ink-drape-ears)
+   and lining. Turn to either side to see how the hair frames the ear.
+   [Ink Gathered Hood](https://zanark.github.io/ModelRoom/#zanark-ink-drape-ears)
    keeps the more gathered opening; [Ink Drape](https://zanark.github.io/ModelRoom/#zanark-ink-drape)
-   keeps the headset. [Ink Hood Up](https://zanark.github.io/ModelRoom/#zanark-ink-hood-up)
+   has the rounded hood and keeps the headset. [Ink Hood Up](https://zanark.github.io/ModelRoom/#zanark-ink-hood-up)
    wears the hood rather than draping it. These are separate fitted copies
    of Chibi Ink, not switchable hood positions on the same actor.
 
@@ -282,7 +277,7 @@ separate Godot pose reader can read its rig, but reading a rig does not check
 how the sleeves bend. Use the [stage copies](#trickroom-godot-stage) for the
 revised fit. The original/default, simplified demo and PS1 are unchanged.
 
-## Refine the box
+## Open and close settings
 
 Settings headings start collapsed, including **Export model**. Click a heading,
 or focus it with Tab and press Enter/Space, to open or close it. Desktop settings
@@ -292,22 +287,11 @@ On tablet/phone widths, the settings stack below the viewer in normal page flow.
 **About this model** and tool help contain the longer descriptions and limits;
 active tool status and errors remain available with the relevant controls.
 
-The shelf contains the everyday kraft box and any installed Urban Beat editions.
-The clean-shaven Zanark, thin-beard Zanark and Meet Ari cards are removed.
-Their legacy direct links and underlying rigs remain available; Ari's shared
-motion library still works on installed/imported humanoids. Removing a selected
-file-picker import returns to the box, not one of the removed characters.
-The paper color remains
-editable; the old lilac/ink shelf shortcuts are removed. The flap slider articulates
-four separate panels around their own named pivots. Dimensions control the
-closed body's outer width/height/depth, in millimeters, from 100 to 600.
-The displayed bounds include unfolded flaps, so they can be larger.
-
-Color changes the paper material; the label retains its own cream stock.
-Reset restores the current study. The studio, golden, cool and detail presets, light
-direction, ground, grid and interface theme belong to the viewer, not export.
-Click a visible surface or open Explore the parts and choose a named part.
-The purple box is an inspection helper. Clear removes the selection.
+Removing the active imported model clears the workbench. The studio,
+golden, cool and detail presets, light direction, ground, grid and theme
+belong to the viewer, not the export. Click a visible surface or choose a
+named part in **Explore the parts**. The purple bounds are an inspection
+helper. **Clear selection** removes them.
 
 ## Move the photo-studio lights
 
@@ -519,12 +503,10 @@ remain baggy; there is no individual finger/facial rig, cloth simulation or
 contact IK. Extreme poses may intersect. No headphones were supplied for
 this four-part assembly, so none were added.
 
-Root startup/reload selects this model when installed and the newer
-updated-hoodie and supplied-headphone editions are absent.
-Selecting the box writes `#box`, so reloading that selection stays on the box.
-File-picker edits still require downloading before reload. Without either
-assembly/headset edition, older installed editions remain usable and the root opens the box.
-Missing deep links report an error rather than silently pretending to load.
+Open this model directly with `/#urban-beat-assembled` or choose it inside
+**Urban Beat**. File-picker edits still require downloading before reload.
+An unavailable model link leaves the workbench empty rather than
+substituting a different character.
 
 ## The updated hoodie edition
 

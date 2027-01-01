@@ -38,10 +38,9 @@ local shelf asset, then `renderParts`
 plus inspector bindings in `src/main.js` to expose its actual properties.
 Add an honest shelf entry and metadata, not a generic prompt-keyword switch.
 
-The visible shelf has the everyday box and optional installed models. Original
-weighted human Ari and the two reference-led Zanark factories remain available
-through legacy direct links, not shelf cards. The latter remain in visual refinement;
-their existence and functioning rigs do not establish an exact reference match.
+The visible shelf groups installed deliveries by base character. The box,
+Ari and the early Zanark factories survive as internal fixtures; they are
+not models available to readers of the current shelf.
 Local GLBs add session-only shelf entries without source changes; new procedural
 factories still require agent source changes and reload/HMR verification.
 It is not a plugin loader or multi-agent job queue.

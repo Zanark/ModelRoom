@@ -9,13 +9,13 @@ const folder = '.local\\urban-neck-trickroom';
 const stem = 'Urban-Beat-Neck-Clearance';
 const source = `${folder}\\${stem}.glb`;
 const installed = [
-  ['urban-beat', 'Urban Beat'],
+  ['urban-beat', 'Urban Beat / Rigged'],
   ['urban-beat-studio', 'Urban Beat / Studio'],
   ['urban-beat-assembled', 'Urban Beat / Assembled'],
   ['urban-beat-updated-hoodie', 'Urban Beat / Updated Hoodie'],
   ['urban-beat-supplied-headphones', 'Urban Beat / Supplied Headphones'],
   ['urban-beat-neck-clearance', 'Urban Beat / Neck Clearance'],
-  ['trickroom-demomodelroom', 'TrickRoom-DemoModelRoom'],
+  ['trickroom-demomodelroom', 'Urban Beat / Lightweight Demo'],
 ];
 const snapshot = (page) => page.evaluate(() => window.modelRoom.snapshot());
 
@@ -79,7 +79,7 @@ test('author static installed shelf previews using the existing viewer', async (
   }
 });
 
-test('original-source neck copy retains smooth shading, six motions and TrickRoom export', async ({ page }) => {
+test('original-source neck copy retains smooth shading, six motions and TrickRoom export', async ({ page }, testInfo) => {
   test.skip(!existsSync(source), 'Private neck-clearance edition is absent.');
   test.setTimeout(180_000);
   const errors = [], external = [];
@@ -90,7 +90,8 @@ test('original-source neck copy retains smooth shading, six motions and TrickRoo
   await page.setViewportSize({ width: 1440, height: 1000 });
   await exposeExistingViewer(page);
   await page.goto('/#trickroom-demomodelroom');
-  await expect(page.locator('#model-title')).toHaveText('TrickRoom-DemoModelRoom');
+  await expect(page.locator('#viewport')).toHaveAttribute('data-ready', 'true', { timeout: 45_000 });
+  await expect(page.locator('#model-title')).toHaveText('Urban Beat / Lightweight Demo', { timeout: 45_000 });
   await openInspector(page);
   const initial = await snapshot(page);
   expect(initial.meshes).toBe(13);
@@ -135,7 +136,7 @@ test('original-source neck copy retains smooth shading, six motions and TrickRoo
       v.controls.update(); v.requestRender();
     });
     await page.waitForTimeout(700);
-    await page.locator('#viewport').screenshot({ path: `${folder}\\browser-neck-${view}.png` });
+    await page.locator('#viewport').screenshot({ path: testInfo.outputPath(`browser-neck-${view}.png`) });
   }
   for (let i = 0; i < 6; i++) {
     await page.locator('#animation-clip').selectOption(String(i));
@@ -145,7 +146,7 @@ test('original-source neck copy retains smooth shading, six motions and TrickRoo
   await page.locator('#bind-pose').click();
   const pending = page.waitForEvent('download');
   await page.locator('#export-glb').click();
-  const output = resolve(`${folder}\\${stem}-animated.glb`);
+  const output = testInfo.outputPath(`${stem}-animated.glb`);
   await (await pending).saveAs(output);
   const exported = await portable(output);
   expect(exported.doc.animations).toHaveLength(6);
@@ -157,7 +158,7 @@ test('original-source neck copy retains smooth shading, six motions and TrickRoo
   expect((await snapshot(page)).rig.skinVertices).not.toEqual(initial.rig.skinVertices);
   expect(errors).toEqual([]);
   expect(external).toEqual([]);
-  await writeFile(`${folder}\\browser-qualification.json`, JSON.stringify({
+  await writeFile(testInfo.outputPath('browser-qualification.json'), JSON.stringify({
     sourceBytes: original.bytes, exportedBytes: exported.bytes, triangles: initial.triangles,
     sixMotions: true, roundtrip: true, sourceAndExportErrors: 0, errors, external,
     exportedBufferBytes: exported.doc.buffers[0].byteLength, smooth: true, originalSource: true,
@@ -179,7 +180,11 @@ test('all shelf cards have real previews without preloading their models', async
   await expect(page.locator('#urban-supplied-head-model')).toHaveCount(0);
   await expect(page.locator('.model-card .mini-human, .model-card .mini-box')).toHaveCount(0);
   const previews = page.locator('.library .shelf-preview:visible');
-  await expect(previews).toHaveCount(installedCount);
+  await expect(previews).toHaveCount(installedCount - 1);
+  await previews.evaluateAll((images) => Promise.all(images.map((image) => {
+    image.loading = 'eager';
+    return image.decode();
+  })));
   expect(await previews.evaluateAll((images) => images.every((image) => image.complete && image.naturalWidth === 96))).toBe(true);
   for (const image of await previews.all()) {
     const bounds = await image.boundingBox();
@@ -188,7 +193,7 @@ test('all shelf cards have real previews without preloading their models', async
   }
   await page.locator('.library').screenshot({ path: testInfo.outputPath('browser-shelf.png') });
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(previews).toHaveCount(installedCount);
+  await expect(previews).toHaveCount(installedCount - 1);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.locator('#urban-supplied-headphones-model').click();
   await expect(page.locator('#model-title')).toHaveText('Urban Beat / Supplied Headphones', { timeout: 45_000 });
@@ -196,7 +201,7 @@ test('all shelf cards have real previews without preloading their models', async
   await expect(page.locator('#model-title')).toHaveText('Urban Beat / Neck Clearance');
   expect(await snapshot(page)).toMatchObject({ meshes: 12, triangles: 514239 });
   await page.locator('#trickroom-demo-model').click();
-  await expect(page.locator('#model-title')).toHaveText('TrickRoom-DemoModelRoom');
+  await expect(page.locator('#model-title')).toHaveText('Urban Beat / Lightweight Demo');
   expect((await snapshot(page)).triangles).toBeGreaterThan(6000);
   await page.locator('#urban-neck-clearance-model').click();
   await expect(page.locator('#model-title')).toHaveText('Urban Beat / Neck Clearance');

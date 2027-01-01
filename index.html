@@ -27,49 +27,26 @@
         <div class="section-eyebrow">THE WORKBENCH <span>01</span></div>
         <h1>A place to<br />shape things<span class="accent">.</span></h1>
         <p class="intro">You bring the idea.<br />Your agent brings it to life.</p>
-        <div class="library-heading"><h2>On the shelf</h2><span class="count-pill" id="shelf-count">1 model</span></div>
-        <div id="edition-switch" class="player-modes" role="group" aria-label="Model editions" hidden>
-          <button id="shelf-original" type="button" aria-pressed="true">Originals</button>
-          <button id="shelf-fit" type="button" aria-pressed="false">Joint fit</button>
+        <div class="library-heading"><h2>On the shelf</h2><span class="count-pill" id="shelf-count" role="status">0 models</span></div>
+        <input type="search" id="shelf-search" placeholder="Find a model" aria-label="Find a model on the shelf" autocomplete="off">
+        <div class="shelf-scroll" tabindex="0" role="region" aria-label="Model families">
+          <div id="model-groups"></div>
+          <p id="shelf-empty" class="small-note" hidden></p>
+          <div id="local-models" class="model-cards" role="group" aria-label="Imported models"></div>
         </div>
-        <div id="fit-models" hidden></div>
-        <button id="trickroom-zanark-chibi-ink-model" class="model-card human-card" aria-pressed="false" hidden><img class="shelf-preview" alt="" width="96" height="96" hidden /><span><strong>Zanark / Ink</strong><small>Black hoodie / grey outlines</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span></button>
-        <button id="trickroom-zanark-chibi-model" class="model-card human-card" aria-pressed="false" hidden><img class="shelf-preview" alt="" width="96" height="96" hidden /><span><strong>Zanark / Chibi</strong><small>Crayon / no mouth</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span></button>
-        <button id="chibi-cat-model" class="model-card human-card" aria-pressed="false" hidden><img class="shelf-preview" alt="" width="96" height="96" hidden /><span><strong>Chibi Cat</strong><small>Round glasses / sunshine hoodie</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span></button>
-        <button id="trickroom-zanark-model" class="model-card human-card" aria-pressed="false" hidden><img class="shelf-preview" alt="" width="96" height="96" hidden /><span><strong>TrickRoom<wbr>ModelZanark</strong><small>Expressions / no mouth</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span></button>
-        <button id="trickroom-zanark-mouth-model" class="model-card human-card" aria-pressed="false" hidden><img class="shelf-preview" alt="" width="96" height="96" hidden /><span><strong>TrickRoom<wbr>ModelZanark</strong><small>Expressions / mouth</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span></button>
-        <button id="trickroom-zanark-retro-model" class="model-card human-card" aria-pressed="false" hidden><img class="shelf-preview" alt="" width="96" height="96" hidden /><span><strong>Zanark / Retro</strong><small>Faceted / no mouth</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span></button>
-        <button id="trickroom-zanark-retro-mouth-model" class="model-card human-card" aria-pressed="false" hidden><img class="shelf-preview" alt="" width="96" height="96" hidden /><span><strong>Zanark / Retro</strong><small>Faceted / mouth</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span></button>
-        <button id="zanark-signature-model" class="model-card human-card" aria-pressed="false" hidden><img class="shelf-preview" alt="" width="96" height="96" hidden /><span><strong>Zanark / Signature</strong><small>Full body / TrickRoom rig</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span></button>
-        <button id="trickroom-demo-model" class="model-card human-card" aria-pressed="false" hidden><img class="shelf-preview" alt="" width="96" height="96" hidden /><span><strong>TrickRoom-DemoModelRoom</strong><small>TrickRoom rig / facial controls</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span></button>
-        <button id="urban-ps1-model" class="model-card human-card" aria-pressed="false" hidden><img class="shelf-preview" alt="" width="96" height="96" hidden /><span><strong>Urban Beat / PS1</strong><small>Low-poly facets / pixel textures</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span></button>
-        <button id="urban-neck-clearance-model" class="model-card human-card" aria-pressed="false" hidden><img class="shelf-preview" alt="" width="96" height="96" hidden /><span><strong>Urban Beat / Neck Clearance</strong><small>Original head / slightly longer neck</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span></button>
-        <button id="urban-supplied-headphones-model" class="model-card human-card" aria-pressed="false" hidden><img class="shelf-preview" alt="" width="96" height="96" hidden /><span><strong>Urban Beat / Supplied Headphones</strong><small>Ivory headset / woven cushions</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span></button>
-        <button id="urban-updated-hoodie-model" class="model-card human-card" aria-pressed="false" hidden><img class="shelf-preview" alt="" width="96" height="96" hidden /><span><strong>Urban Beat / Updated Hoodie</strong><small>New supplied hoodie / humanoid rig</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span></button>
-        <button id="urban-expressions-model" class="model-card human-card" aria-pressed="false" hidden><img class="shelf-preview" alt="" width="96" height="96" hidden /><span><strong>Urban Beat / Expressions</strong><small>Original detail / facial controls</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span></button>
-        <button id="urban-assembly-model" class="model-card human-card" aria-pressed="false" hidden><img class="shelf-preview" alt="" width="96" height="96" hidden /><span><strong>Urban Beat / Assembled</strong><small>Fitted separate parts / humanoid rig</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span></button>
-        <button id="urban-avatar-model" class="model-card human-card" aria-pressed="false" hidden><img class="shelf-preview" alt="" width="96" height="96" hidden /><span><strong>Urban Beat</strong><small>Rigged local avatar / T-pose</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span></button>
-        <button id="urban-studio-model" class="model-card human-card" aria-pressed="false" hidden><img class="shelf-preview" alt="" width="96" height="96" hidden /><span><strong>Urban Beat / Studio</strong><small>Sharper facets / detailed PBR</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span></button>
-        <div class="model-cards" role="group" aria-label="Cardboard box studies">
-          <button class="model-card active" data-preset="kraft" aria-pressed="true">
-            <img class="shelf-preview" alt="" width="96" height="96" hidden />
-            <span><strong>The everyday box</strong><small>Kraft paper / original</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span>
-          </button>
-        </div>
-        <div id="local-models" class="model-cards" role="group" aria-label="Local models"></div>
         <label class="import-button" for="model-file"><span aria-hidden="true">+</span> Open local .glb files<input id="model-file" type="file" accept=".glb,model/gltf-binary" multiple /></label>
         <p class="small-note">Imported files stay here until reload.<br />Download to keep edits. No uploads.</p>
         <div class="library-bottom"><span class="tiny-cube" aria-hidden="true">&#9671;</span><p>A small room.<br /><strong>Endless possibilities.</strong></p><span class="edition">VOL. 001</span></div>
       </aside>
 
       <section class="work-area" aria-label="Model inspection workspace">
-        <div class="document-bar"><div><span class="file-icon" aria-hidden="true">&#9671;</span> <strong id="document-name">everyday-box</strong><span class="muted"> / study 001</span></div><span class="ready-badge" id="ready-badge"><span class="live-dot"></span> Preparing</span></div>
+        <div class="document-bar"><div><span class="file-icon" aria-hidden="true">&#9671;</span> <strong id="document-name">No model selected</strong></div><span class="ready-badge" id="ready-badge"><span class="live-dot"></span> Preparing</span></div>
         <div class="viewport-shell">
           <div class="viewport-top"><span class="view-label">PERSPECTIVE <span id="view-name">/ FREE ORBIT</span></span><span class="studio-label"><span></span> LIVE 3D</span></div>
           <div id="viewport" tabindex="0" role="region" aria-label="Interactive 3D model. Drag to orbit, right-drag to pan, scroll to zoom. Arrow keys orbit, plus and minus zoom, F fits.">
             <div class="viewport-loading" id="viewport-loading"><img src="./logo.svg" width="48" height="48" alt="" /><span>Making a little room...</span></div>
           </div>
-          <div class="viewport-caption"><span class="caption-line"></span><span id="model-caption">An ordinary object.<br /><strong>A thousand little details.</strong></span></div>
+          <div class="viewport-caption"><span class="caption-line"></span><span id="model-caption">Choose a model on the shelf.</span></div>
           <nav class="view-cube" aria-label="Camera views">
             <button data-view="top" title="Top view">T</button><button data-view="front" title="Front view">F</button><button data-view="right" title="Right view">R</button><button data-view="back" title="Back view">B</button><button data-view="left" title="Left view">L</button><button data-view="bottom" title="Bottom view">U</button><button data-view="iso" title="Isometric view">3D</button>
           </nav>
@@ -131,7 +108,7 @@
         </section>
         <form class="brief-card" id="brief-form">
           <div class="brief-heading"><label for="prompt"><span class="spark" aria-hidden="true">&#10035;</span> What should we make next?</label><span>THE HUMAN + AGENT LOOP</span></div>
-          <textarea id="prompt" rows="2" maxlength="8000" placeholder="A tiny cardboard box, softly rounded edges, warm kraft paper, four flaps that open..." required></textarea>
+          <textarea id="prompt" rows="2" maxlength="8000" placeholder="A character in a charcoal hoodie with a rounded hood and crayon edges..." required></textarea>
           <div id="reference-list" class="reference-list"></div>
           <div class="brief-actions"><label class="attach-button" for="references"><span aria-hidden="true">+</span> Add references<input id="references" type="file" accept="image/png,image/jpeg,image/webp" multiple /></label><small>Save a brief, then give it to your agent.</small><button class="brief-save" type="submit">Save brief <span aria-hidden="true">&#8599;</span></button></div>
           <p class="brief-disclosure">This static room doesn't run an AI. Your agent creates the model in this project; you inspect it here.</p>
@@ -140,9 +117,9 @@
 
       <aside class="inspector" aria-label="Model inspector">
         <div class="section-eyebrow">MAKE IT YOURS <span aria-hidden="true">&#9881;</span></div>
-        <h2 id="model-title">The everyday box</h2>
-        <details class="model-info"><summary>About this model</summary><p class="model-description" id="model-description">A little study in folded paper. Built from real, separate panels, not a hollow-looking cube.</p>
-        <div class="tag-row"><span id="origin-tag">PROCEDURAL</span><span id="material-tag">KRAFT PAPER</span></div>
+        <h2 id="model-title">Choose a model</h2>
+        <details class="model-info"><summary>About this model</summary><p class="model-description" id="model-description">Browse the model families or open a local GLB.</p>
+        <div class="tag-row"><span id="origin-tag"></span><span id="material-tag"></span></div>
         </details>
         <details id="expression-panel" class="inspector-section" aria-label="Face expressions" hidden>
           <summary class="section-title"><h3>Face expressions</h3></summary>
@@ -185,7 +162,7 @@
           <p id="ari-motion-status" class="rig-note" role="status"></p>
           <button id="ari-motions" type="button" class="rig-button" disabled>Use Ari animations</button>
         </details>
-        <details class="inspector-section" id="box-controls">
+        <details class="inspector-section" id="box-controls" hidden>
           <summary class="section-title"><h3>The form</h3></summary>
           <label class="range-label" for="openness">Open the flaps <output id="openness-value">72%</output></label>
           <input id="openness" type="range" min="0" max="100" value="72" />
@@ -235,11 +212,11 @@
         </details>
         <details id="export-controls" class="export-card"><summary class="section-title"><h3>Export model</h3></summary><label id="export-mode-label" hidden>Rig export <select id="export-mode"><option value="animated">Rig + all animation clips</option><option value="pose">Rig + current pose only</option></select></label><button id="export-glb" class="primary-button" disabled>Download model <span>.GLB &#8595;</span></button>
           <a id="export-stage" class="secondary-button" hidden download>TrickRoom stage <span>Unedited .GLB &#8595;</span></a>
-          <button id="export-unity" class="secondary-button" disabled>Download for Unity <span>.ZIP &#8595;</span></button><small>Unity 6 / URP. Import setup included.</small><button id="export-recipe" class="secondary-button" disabled>Save construction recipe <span>.JSON</span></button><a id="blender-help" href="#help-dialog">How to open it in Blender <span aria-hidden="true">&#8599;</span></a><small>Edits last until reload. Download to keep them.</small></details>
+          <button id="export-unity" class="secondary-button" disabled>Download for Unity <span>.ZIP &#8595;</span></button><small>Unity 6 / URP. Import setup included.</small><button id="export-recipe" class="secondary-button" hidden disabled>Save construction recipe <span>.JSON</span></button><a id="blender-help" href="#help-dialog">How to open it in Blender <span aria-hidden="true">&#8599;</span></a><small>Edits last until reload. Download to keep them.</small></details>
       </aside>
     </main>
     <div id="status" class="status-toast" role="status" aria-live="polite" hidden></div>
-    <dialog id="help-dialog"><form method="dialog"><button class="dialog-close" aria-label="Close help">&times;</button></form><span class="section-eyebrow">WELCOME TO MODEL ROOM</span><h2>From a thought<br />to a thing.</h2><ol><li><strong>Bring an idea.</strong> Describe the object, style, dimensions and moving parts. Attach local image references and save a brief.</li><li><strong>Make it with your agent.</strong> Give the brief and original reference files to your coding agent in this project. The brief stores filenames, not your images.</li><li><strong>Look closer.</strong> Orbit, zoom, unfold the box, or choose an installed character. Local GLBs join the shelf; switch between them without losing edits. Compatible mapped humanoids receive Ari's six motions automatically. Unknown joint names need manual mapping; unrigged meshes need rigging first.</li><li><strong>Take it with you.</strong> Download a GLB before reloading. In Blender choose File &gt; Import &gt; glTF 2.0. Export rig + all clips or the current posed rig. Bake Blender motion when exporting back; IK controls and constraints do not become Three.js controls.</li></ol><p>The shelf contains the everyday box and any installed models. Local shelf entries last until reload and can be removed individually. New objects are authored by your agent, not generated from arbitrary text by this page. Only self-contained core GLB files are supported, not direct .blend/FBX/BVH imports. Shared humanoid motions are approximate, not universal rig conversion or foot-contact IK.</p><p><kbd>Drag</kbd> orbit &nbsp; <kbd>Right-drag</kbd> pan &nbsp; <kbd>Scroll</kbd> zoom<br /><kbd>F</kbd> fit &nbsp; <kbd>Arrow keys</kbd> orbit &nbsp; <kbd>+</kbd> / <kbd>-</kbd> zoom when the viewport is focused.</p></dialog>
+    <dialog id="help-dialog"><form method="dialog"><button class="dialog-close" aria-label="Close help">&times;</button></form><span class="section-eyebrow">WELCOME TO MODEL ROOM</span><h2>From a thought<br />to a thing.</h2><ol><li><strong>Bring an idea.</strong> Describe the object, style, dimensions and moving parts. Attach local image references and save a brief.</li><li><strong>Make it with your agent.</strong> Give the brief and original reference files to your coding agent in this project. The brief stores filenames, not your images.</li><li><strong>Look closer.</strong> Choose a model in its family on the left. Orbit and zoom, or switch editions without losing edits. Compatible mapped humanoids receive Ari's six motions automatically. Unknown joint names need manual mapping; unrigged meshes need rigging first.</li><li><strong>Take it with you.</strong> Download a GLB before reloading. In Blender choose File &gt; Import &gt; glTF 2.0. Export rig + all clips or the current posed rig. Bake Blender motion when exporting back; IK controls and constraints do not become Three.js controls.</li></ol><p>Imported GLBs join the shelf until reload and can be removed individually. New models are authored by your agent, not generated from arbitrary text by this page. Only self-contained core GLB files are supported, not direct .blend/FBX/BVH imports. Shared humanoid motions are approximate, not universal rig conversion or foot-contact IK.</p><p><kbd>Drag</kbd> orbit &nbsp; <kbd>Right-drag</kbd> pan &nbsp; <kbd>Scroll</kbd> zoom<br /><kbd>F</kbd> fit &nbsp; <kbd>Arrow keys</kbd> orbit &nbsp; <kbd>+</kbd> / <kbd>-</kbd> zoom when the viewport is focused.</p></dialog>
     <noscript>Model Room needs JavaScript and WebGL2 to display and export 3D models.</noscript>
     <script type="module" src="./src/main.js"></script>
   </body>

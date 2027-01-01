@@ -36,10 +36,16 @@
 .player-modes{padding:3px;border:1px solid var(--line);border-radius:9px;background:var(--page);gap:2px}
 .player-modes button,.rehearsal-bar button{font-size:12px;padding:8px 12px;border-radius:6px;background:transparent}
 .player-modes button[aria-pressed=true],.rehearsal-bar button[aria-pressed=true]{color:var(--purple);background:var(--purple-soft);font-weight:650}
-#edition-switch{margin-bottom:10px;flex-shrink:0}
-#edition-switch[hidden],#fit-models[hidden]{display:none}
-#edition-switch button{flex:1;font-size:11px;padding:8px 3px}
-#fit-models{flex-shrink:0}
+#shelf-search{width:100%;margin-bottom:10px;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink);font:inherit;font-size:12px}
+.shelf-scroll{max-height:min(65vh,640px);overflow:auto;overscroll-behavior:contain;padding-right:3px;scrollbar-gutter:stable}
+.shelf-family{margin-top:0;border-bottom:1px solid var(--line)}
+.shelf-family>summary{cursor:pointer;min-height:42px;padding:10px 0;font-size:12px;font-weight:650;color:var(--ink)}
+.shelf-family>summary:focus-visible{outline-offset:-2px}
+.shelf-family>summary>span:first-child{font-size:inherit}
+.shelf-family>summary>.count-pill{float:right}
+.shelf-family>.model-cards{padding-bottom:8px}
+.tag-row span:empty{display:none}
+@media(max-width:620px){.shelf-scroll{max-height:272px}.shelf-family>summary{min-height:44px}}
 #trickroom-checks .check-label{font-size:12px}
 .rehearsal-bar button{border:1px solid var(--line)}
 .rehearsal-bar select{width:auto;flex:1 1 180px}

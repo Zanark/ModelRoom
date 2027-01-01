@@ -14,6 +14,9 @@ Workstream 35 uses [issue 33](https://github.com/Zanark/ModelRoom/issues/33)
 and one Project 11 item for the four finished Ink hood editions.
 The same issue and item independently read back Closed/Completed and Done
 after all four live stage and Blender downloads matched.
+Workstream 36 uses [issue 34](https://github.com/Zanark/ModelRoom/issues/34)
+and one Project 11 item for the unified shelf, catalog retirement and
+three revised Ink variants.
 
 ## GitHub Pages
 
@@ -156,7 +159,7 @@ Index00 and perpetual ledger02 are excluded. All eight required fields remain.
 ## This repository's adoption
 
 - Repository: public `Zanark/ModelRoom`; mirror only public-safe workstream text.
-- TODO directory: `TODO`; finite workstreams 01 and 03-35, excluding index 00
+- TODO directory: `TODO`; finite workstreams 01 and 03-36, excluding index 00
   and ledger 02. Workstream 21 remains separately unsettled.
 - Actual issues: foundation [#1](https://github.com/Zanark/ModelRoom/issues/1),
   rigging [#2](https://github.com/Zanark/ModelRoom/issues/2), local shelf/shared
@@ -194,7 +197,8 @@ Index00 and perpetual ledger02 are excluded. All eight required fields remain.
   the static site [#30](https://github.com/Zanark/ModelRoom/issues/30)
   Ink Parkside [#31](https://github.com/Zanark/ModelRoom/issues/31)
   Detailed Ink Outline [#32](https://github.com/Zanark/ModelRoom/issues/32)
-  and the Ink hood library [#33](https://github.com/Zanark/ModelRoom/issues/33).
+  the Ink hood library [#33](https://github.com/Zanark/ModelRoom/issues/33)
+  and the grouped shelf and Ink corrections [#34](https://github.com/Zanark/ModelRoom/issues/34).
   Reference likeness remains in progress despite completed rig/export checks;
   the supplied-mesh finish and subsequent rig/paint repair are separate
   completed workstreams.
