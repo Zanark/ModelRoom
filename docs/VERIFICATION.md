@@ -35,6 +35,19 @@ intact. Of the 153 earlier catalog rows, 135 match exactly, nine were
 removed, and nine are the three qualified hood GLBs, masters and
 previews. Retained stages keep their existing routes and file names.
 
+[Pages run 53197762840](https://github.com/Zanark/ModelRoom/actions/runs/53197762840)
+deployed `5e6aac208b4742b81af577131219683e4e727f51`. The live manifest
+had unique names and six families for its 51 models; the 48 unrevised
+GLBs kept their previous paths, lengths, checksums and transfer URLs.
+The browser opened nine models and verified all four hood-stage
+downloads. Three full public Blender downloads matched the inspected
+masters. All five retired payload URLs returned 404; the old box
+fragment showed the empty workbench. The release preserves Git history.
+The broad local Edge run passed 64 cases and skipped the opt-in preview
+authoring case. Both initially failing cases passed targeted follow-ups:
+one waited for the cold viewport, and the stale-load test used a held
+small response and expected the renamed model.
+
 ## Ink hood library - 2027-01-02
 
 The round opening in the earlier screenshot matched the first drape.

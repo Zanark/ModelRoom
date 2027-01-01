@@ -16,7 +16,8 @@ The same issue and item independently read back Closed/Completed and Done
 after all four live stage and Blender downloads matched.
 Workstream 36 uses [issue 34](https://github.com/Zanark/ModelRoom/issues/34)
 and one Project 11 item for the unified shelf, catalog retirement and
-three revised Ink variants.
+three revised Ink variants. The same issue and item read back
+Closed/Completed and Done after the live shelf and downloads were verified.
 
 ## GitHub Pages
 
@@ -64,6 +65,12 @@ deployed `50c7c067d3271354557d9da0d6654d32fcda24a5` in deployment
 `9010308565`. The environment reported success at `2027-01-01T18:58:34Z`.
 [Live readback](VERIFICATION.md#ink-hood-library---2027-01-02) matched the
 four new stage files and all 52 earlier rows.
+
+The [model family run](https://github.com/Zanark/ModelRoom/actions/runs/53197762840)
+deployed `5e6aac208b4742b81af577131219683e4e727f51` in deployment
+`9011959470` at `2027-01-01T20:54:04Z`.
+[Live readback](VERIFICATION.md#model-families-and-ink-ear-fit---2027-01-02)
+verified the reworked shelf, revised hood files and five retired URLs.
 
 ## Earlier workstreams
 

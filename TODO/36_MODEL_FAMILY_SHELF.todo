@@ -1,5 +1,5 @@
 36 Model families and Ink fit corrections
-Status: IN_PROGRESS
+Status: DONE
 Milestone: One shelf for current characters, with corrected Ink ears and rounded Drape.
 Dependencies: 29_CHARACTER_JOINT_FIT.todo, 32_GITHUB_PAGES.todo, 35_INK_HOOD_LIBRARY.todo
 Workstream-ID: modelroom-36
@@ -14,7 +14,7 @@ Tasks:
 - [x] Check both headset-free profiles, facial movement and Blender interchange.
 - [x] Unify the shelf, update names and remove five retired models from the library.
 - [x] Check the grouped viewer and exact current catalog locally.
-- [ ] Verify the Pages deployment and its stage downloads.
+- [x] Verify the Pages deployment and its stage downloads.
 Acceptance criteria:
 Original, fitted and animated variants share their base character group in
 one left pane. Their stable routes and downloads remain separate. The
@@ -24,11 +24,15 @@ headset-free variants keep their own hood shapes and clean ear clearance.
 Completion evidence:
 Both side profiles were inspected after tucking the temple locks. The three
 new packed masters reopened in Blender and all three stage files played the
-same 32 scripted observations. Grouped browsing and exact stage downloads
-passed in the local Pages build. See docs/VERIFICATION.md.
+same 32 scripted observations. Pages revision 5e6aac2 serves all 51
+current models. Live checks verified nine models, four Ink stage downloads,
+three Blender files and removal of the five retired assets. The other
+48 GLBs matched the prior deployment. See docs/VERIFICATION.md.
 Completion log:
 - 2027-01-02: Matched the ear positions against the cushion meshes, then
   reviewed the black side locks in the same profiles as the old earcups.
 - 2027-01-02: Narrowed the temple tuck after a larger cut looked shaved.
   Added a warm rim without changing the existing atlas, and compared the
   rounded lining on the two models that now share it.
+- 2027-01-02: Verified run 53197762840 deployed 5e6aac2. All five retired
+  payload URLs returned 404 while the current variants loaded by family.
