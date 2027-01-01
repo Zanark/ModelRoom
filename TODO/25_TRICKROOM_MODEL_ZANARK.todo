@@ -1,0 +1,46 @@
+25 TrickRoomModelZanark character pair
+Status: DONE
+Milestone: Two independent full-detail character editions for the Godot stage.
+Dependencies: 22_FULL_DETAIL_EXPRESSIONS.todo
+Workstream-ID: modelroom-25
+Issue: https://github.com/Zanark/ModelRoom/issues/22
+Project: https://github.com/users/Zanark/projects/11
+Purpose:
+Keep the Expressions proportions and detailed geometry on the primary pair.
+Save the distinct Retro studies based on the turnarounds: matte planes,
+swept angular hair, rectangular eyes, stepped stubble, chamfered headphones,
+charcoal hoodie, loose olive cargos and layered sneakers. Do not replace Expressions.
+Tasks:
+- [x] Review the authoring handbook, stage and reference map; fingerprint the originals.
+- [x] Inspect all eleven design references and reject the rounded, glossy direction.
+- [x] Retain the faceted studies separately and return to the initial detailed
+  Expressions geometry for the main variants.
+- [x] Author separate editions with and without a deforming mouth.
+- [x] Install both pairs with their own thumbnails, links and edit sessions.
+- [x] Exercise real Godot motion, facial combinations and tracking loss.
+- [x] Record appearance, export and verification boundaries.
+Acceptance criteria:
+Keep the original assets and link intact. Preserve canonical direct parents,
+normalized skinning, rigid accessories and all twelve real facial controls.
+Use the actual stage on both exact exports. Separate mechanical acceptance,
+visual inspection, user approval and physical tracking.
+Completion evidence:
+The original and archived models, Blender files and thumbnail match their
+initial hashes. Detailed variants preserve ten fitted surface position sets
+and six source PBR images. Both pairs reopen in Blender with 22 joints.
+All four exact GLBs were exercised in the graphical Godot stage with the
+synthetic Studio bridge, loss and recovery. Each of twelve facial controls
+changed native pixels at four weights; individual resets and combined poses
+were checked. All four dedicated browser downloads match the tested bytes.
+Live sensor tracking and owner aesthetic approval remain unverified.
+Completion log:
+- 2026-12-31: Selected full-detail Expressions, not a reduced demo. The Godot
+  stage uses its own rig reader and renderer, not the older Studio mesh budget.
+- 2026-12-31: The initial smooth study did not meet the visual direction. Use
+  the low-poly turnarounds for silhouette and the part sheets for construction.
+- 2026-12-31: Keep the new faceted look as a separate Retro pair. For the
+  primary pair return to the detailed Expressions body and clothing from the
+  earlier stage portrait; the source must stay unchanged.
+- 2026-12-31: The first constrained wave revealed a mirrored sleeve twist.
+  An explicit elbow plane, shoulder weights and hip spacing improved the
+  sampled motions. Checked all four saved editions in the actual runtime.

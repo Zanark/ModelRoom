@@ -1,0 +1,52 @@
+19 - PS1-style low-poly Neck Clearance copy
+Status: DONE
+Milestone: A separate visibly low-poly, pixel-textured character edition.
+Dependencies: 18_NECK_CLEARANCE_AND_SHELF_PREVIEWS.todo
+Workstream-ID: modelroom-19
+Issue: https://github.com/Zanark/ModelRoom/issues/18
+Project: https://github.com/users/Zanark/projects/11
+Purpose:
+Programmatically derive a PS1-inspired copy of Neck Clearance without
+overwriting it or the earlier editions. Reduce actual triangles, not just
+shading, and use angular facets and small nearest-filtered color textures.
+Tasks:
+- [x] Fingerprint the original and simplify separate material roles in bind pose.
+- [x] Retain the silhouette, visible neck, headset arrangement and 22-bone rig.
+- [x] Author flat facets and portable low-resolution pixel textures.
+- [x] Install a separate shelf entry, static preview and dedicated deep link.
+- [x] Inspect actual appearance and qualify motions plus actual GLB/native roundtrip.
+- [x] Update guides, ledger, issue/Project identity and owned continuity.
+Acceptance criteria:
+The new copy has at least 95 percent fewer triangles than its 514239-triangle
+source, a total below 6000, flat triangle normals and nearest-filtered small
+embedded color maps. Its garments, head and headphones remain recognizable.
+The source native and GLB retain their exact hashes.
+All twelve material roles and the original 22-bone skeleton survive, with
+finite positive geometry, normalized maximum-four skin weights and six
+changing motions in the browser and actual exported native roundtrip.
+Model-only GLB excludes the viewer stage and external image dependencies.
+The copy is an independent card/link with a real authored preview and does
+not preload the other high-detail editions. The root default stays unchanged.
+PS1-inspired asset styling does not promise console-exact rasterization,
+affine texture warping, vertex jitter or original PlayStation hardware support.
+Technical completion is distinct from the owner's aesthetic approval.
+Completion evidence:
+3968 triangles versus 514239, a 99.228374 percent reduction, twelve roles and
+22 bones. Explicit per-loop flat normals; 128px, 32-level/channel color maps
+with nearest sampling. Source 865916 bytes; original native/GLB hashes preserved.
+Actual Edge source/export/reimport validates with zero errors, one startup GLB,
+six changing motions and no stage content. Native/source/actual exported native
+reopen retains finite weighted geometry and all six moving actions.
+Actual native/browser appearance inspected; nine real shelf previews and
+unchanged default/older links/mobile layout qualified. No artistic approval,
+console-exact rendering, commit, publication or dependency installation.
+Completion log:
+- 2026-11-08: Began the requested independent programmatic PS1-style copy.
+- 2026-11-08: Corrected modifier ordering, disconnected-role budgets, stale packed
+  images and exported custom normals. Technical qualification complete;
+  guides and ledger updated; tracking and continuity settlement follows.
+- 2026-11-08: Source/document links/eight-field TODO check, 28 deterministic
+  contracts and production build pass. High-detail original-neck export
+  regression passes after the general exporter fix. Issue18/single Project11
+  identity and managed digest independently guarded before completion sync;
+  final readback receipt and owned continuity retain the completion evidence.

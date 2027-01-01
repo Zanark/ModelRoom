@@ -30,8 +30,10 @@ for (const file of all.filter((file) => /\.md$/.test(file))) {
     catch { console.error(`${path.relative(root, file)}: missing link ${target}`); failures++; }
   }
 }
-for (const filename of ['TODO\\01_MODEL_ROOM_FOUNDATION.todo', 'TODO\\02_DEVELOPMENT_LEDGER.todo']) {
-  const text = await readFile(path.join(root, filename), 'utf8');
+const todo = path.join(root, 'TODO');
+for (const file of all.filter((file) => path.dirname(file) === todo && /^(?!00_)\d+_.*\.todo$/.test(path.basename(file)))) {
+  const filename = path.relative(root, file);
+  const text = await readFile(file, 'utf8');
   for (const field of ['Status', 'Milestone', 'Dependencies', 'Purpose', 'Tasks', 'Acceptance criteria', 'Completion evidence', 'Completion log']) {
     if (!text.includes(`${field}:`)) { console.error(`${filename}: missing ${field}`); failures++; }
   }

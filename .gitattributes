@@ -1,0 +1,5 @@
+models/**/*.glb filter=lfs diff=lfs merge=lfs -text
+models/**/*.blend filter=lfs diff=lfs merge=lfs -text
+*.png binary
+*.gif binary
+tests/fixtures/*.glb binary

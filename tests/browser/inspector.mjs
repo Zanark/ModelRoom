@@ -1,0 +1,42 @@
+import { expect } from '@playwright/test';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+export const stageEditions = [
+  ['Zanark-Signature', 'zanark-signature', false, 'Zanark / Signature'],
+  ['TrickRoomModelZanark', 'trickroom-zanark', false],
+  ['TrickRoomModelZanark-Mouth', 'trickroom-zanark', true],
+  ['TrickRoomModelZanark-Retro', 'trickroom-zanark-retro', false],
+  ['TrickRoomModelZanark-Retro-Mouth', 'trickroom-zanark-retro', true],
+  ['Chibi-Cat', 'chibi-cat', true, 'Chibi Cat'],
+  ['TrickRoomModelZanark-Chibi', 'trickroom-zanark-chibi', false],
+  ['TrickRoomModelZanark-Chibi-Ink', 'trickroom-zanark-chibi-ink', false],
+].map(([stem, folder, mouth, title = stem]) => {
+  return { stem, key: stem.toLowerCase(), mouth, title, file: join('.local', folder, `${stem}.glb`) };
+});
+
+export const fittedStages = stageEditions.map(({ stem, title, mouth, key }) => {
+  const ink = key === 'trickroommodelzanark-chibi-ink';
+  const name = ink ? 'Zanark-Ink-Cuffs' : `${stem}-Fit`;
+  return {
+    stem: name, source: key, key: name.toLowerCase(), mouth,
+    title: ink ? 'Zanark / Ink Cuffs' : `${title} / Fit`, file: join('.local', 'joint-fit', `${name}.glb`),
+  };
+});
+fittedStages.push({
+  stem: 'Zanark-Ink-Final', key: 'zanark-ink-final', source: 'trickroommodelzanark-chibi-ink',
+  title: 'Zanark / Ink Final', mouth: false, file: join('.local', 'zanark-ink-final', 'Zanark-Ink-Final.glb'),
+});
+
+const catalog = JSON.parse(readFileSync(join('models', 'catalog.json'), 'utf8'));
+const installed = catalog.files.filter((item) => item.shelf && item.edition !== 'joint-fit' && item.path.endsWith('.glb'))
+  .map((item) => join('.local', ...item.path.split('/')));
+export const installedCount = 1 + installed.filter(existsSync).length;
+
+export async function openInspector(page) {
+  await expect(page.locator('#viewport')).toHaveAttribute('data-ready', 'true');
+  // Legacy interaction cases expose controls; settings.spec.mjs checks collapsed startup.
+  await page.locator('.inspector > details').evaluateAll((panels) => {
+    for (const panel of panels) panel.open = true;
+  });
+}

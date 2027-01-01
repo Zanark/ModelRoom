@@ -1,0 +1,57 @@
+13 - High-detail viewer performance
+Status: DONE
+Milestone: Smooth inspection and motion without reducing authored model fidelity.
+Dependencies: 03_RIGGING_AND_ANIMATION.todo, 08_SURFACE_PAINT_AND_STUDIO.todo, 12_WAIST_FIT_AND_HEADPHONES.todo
+Issue: https://github.com/Zanark/ModelRoom/issues/12
+Project: https://github.com/users/Zanark/projects/11
+Purpose:
+Investigate the reported low frame rate, measure actual browser bottlenecks and
+preserve full geometry, texture detail, physical fit, rigs, painting and exports.
+Tasks:
+- [x] Profile the actual current model in hardware-backed Edge.
+- [x] Consult official Three.js rendering, skinned bounds and shadow contracts.
+- [x] Replace repeated full-vertex skin bounds with conservative bone envelopes.
+- [x] Cache unchanged pose/selection bounds and static shadows during orbit.
+- [x] Compare actual before/after under matching browser/canvas conditions.
+- [x] Verify all motion vertices, interactions, painting and actual downloads.
+- [x] Record research, verification, ledger, issue/Project readback and continuity.
+Acceptance criteria:
+Measured sustained frame cadence improves under identical local conditions;
+no arbitrary frame-rate guarantee across different devices or resolutions.
+Current-pose bounds contain the actual deformed vertices for culling/picking.
+Selection follows animated parts, shadows follow poses and light direction,
+and settled/hidden viewers do not continuously render.
+Keep full geometry/PBR resolution, models, root default, originals and exports.
+No remote inference, uploads, private asset redistribution or public deployment.
+Completion evidence:
+Headed Edge on a hardware-backed integrated GPU, 1920x1150 page with
+1243x745 physical canvas at DPR1. Current model has 467153 skinned vertices.
+Baseline median frame intervals: orbit133.6ms, selected-orbit166.9ms,
+selected walking166.9ms. Sphere scans consume approximately130ms/frame;
+precise selected-hoodie bounds add approximately32ms/frame.
+Matching optimized measurements: all three median16.7ms/p95<=16.8ms.
+No per-vertex orbit scans; animated bone-envelope updates average about0.08ms
+per frame. Static orbit skips the unchanged shadow pass; motion retains it.
+All24Edge browser cases and23Node contracts pass. Every467153current-model
+vertex fits its box/sphere over30samples/sixmotions:14014590vertex checks.
+Morph/non-convex and transformed-root regressions retain correct exact fallback.
+Actual shadow passes follow motion/light direction; settled idle0renders.
+Final headed measurement fingerprints the exact tested source and independently
+matches baseline GPU, viewport, physical canvas, DPR and vertex count.
+All three final medians16.7ms/p95<=16.8ms, with zero old sphere scans.
+Actual front inspected; all four installed source/animated/native hashes match.
+Source syntax/document links/TODO schema, production build and actual production
+subpath/default/reload/deeplinks/older/partial/bare/expected404/live4173 pass.
+Owned measurement/continuity receipts remain private; issue/Project mirror only
+this public-safe workstream. No asset rebake or public deployment.
+Completion log:
+- 2026-11-08: Reproduced the reported low FPS; CPU profiling identifies repeated
+  skinning for bounds, not inadequate model detail or lack of hardware rendering.
+- 2026-11-08: Installed cached per-bone envelopes with exact morph/non-convex
+  fallback, dirty selection bounds and change-driven shadow updates. Initial
+  matched live measurement improves approximately6-7.5FPS to approximately60FPS.
+- 2026-11-08: Full qualification, exact final matched measurement, guides and
+  causal ledger completed. Adopted one discovered issue12/Project11 item;
+  same-identity final lifecycle/content/status readback retained separately.
+  Owned context carries this milestone; earlier headset and model deliveries
+  remain unchanged. No user aesthetic approval or universal frame-rate claim.

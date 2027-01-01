@@ -1,0 +1,58 @@
+20 - TrickRoom-compatible Neck Clearance demo
+Status: DONE
+Milestone: TrickRoom-DemoModelRoom loads and deforms in the actual target tool.
+Dependencies: 18_NECK_CLEARANCE_AND_SHELF_PREVIEWS.todo, 19_PS1_LOW_POLY_EDITION.todo
+Workstream-ID: modelroom-20
+Issue: https://github.com/Zanark/ModelRoom/issues/19
+Project: https://github.com/users/Zanark/projects/11
+Purpose:
+Create a separate lightweight Neck Clearance derivative for TrickRoom without
+changing its importer, weakening its limits or overwriting existing editions.
+Tasks:
+- [x] Trace actual importer, profile, authoring and deformation contracts.
+- [x] Reproduce the original rejection and preserve source fingerprints.
+- [x] Retain the character while preparing canonical rig and supported materials.
+- [x] Author twelve meaningful facial morph controls and bounded embedded images.
+- [x] Verify actual import, body/facial deformation and owned no-camera Studio.
+- [x] Install a separate named card/preview and qualify actual browser export.
+- [x] Record target limits, guides, ledger, issue/Project and owned continuity.
+Acceptance criteria:
+The separate TrickRoom-DemoModelRoom asset passes the actual TrickRoom Profile 1
+loader without a mapping file. Embedded buffer is below 1000000 bytes to retain
+compatibility with the smaller limit shown by the owner's running application.
+It also fits current geometry, image, material, skin and node limits. All twelve
+required facial controls have visible-geometry deltas; four-influence normalized
+skinning and humanoid ancestry are retained. No external textures, unsupported
+material extensions, stage objects, camera input or target-project edits.
+Original Neck Clearance and PS1 native/GLB hashes remain unchanged. Actual
+target-tool load/deformation/render evidence is distinct from live-camera,
+tracking accuracy and the owner's artistic approval.
+Completion evidence:
+The original is rejected by the current loader at buffer.byteLength
+(48984560 bytes, default integer cap 10000000), before its geometry is checked.
+The screenshot reports an older/smaller 1000000-byte integer cap. Current
+documented 64 MiB file allowance does not override the implemented integer cap.
+Further incompatibilities include 514239 triangles, 489656 exported vertices,
+noncanonical limb names and absent required facial morph controls.
+Final source 718404 bytes, embedded buffer 691504; actual animated buffer900656.
+3982 triangles, 11941 exported vertices, 13 primitives, 22 joints and two
+textures. Actual default Profile 1 import is ready-for-live without a mapping
+file or warnings. All twelve controls move multiple actual vertices; six actual
+exported clips produce finite changing skin. Owned Studio bind and scripted
+live images inspected, zero callbacks, no camera activation or sibling edits.
+Actual Edge source/export/reimport and Blender native/source/exported native
+reopen pass. Canonical bone names and redundant-key optimization preserve
+target compatibility. Original editions remain byte-identical to their
+protected fingerprints; source preparation is separate from artistic approval.
+Completion log:
+- 2026-11-08: Started the independent target-compatible derivative; sibling
+  TrickRoom code is read-only and no running owner application is controlled.
+- 2026-11-08: Deduplicated texture records, authored facial controls, restored
+  exported canonical bone names and optimized redundant animation keys.
+  Actual target/browser/native qualification complete; guides and ledger
+  updated. Tracking and continuity settlement follows.
+- 2026-11-08: Source/document links/eight-field TODO check, 28 deterministic
+  contracts and production build pass. Original-neck export regression
+  passes after the shared exporter changes. Issue19/single Project11 identity
+  and managed digest independently guarded before completion sync; final
+  readback receipt and owned continuity retain the completion evidence.

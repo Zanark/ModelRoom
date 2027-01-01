@@ -1,0 +1,62 @@
+14 - Movable studio light stands
+Status: DONE
+Milestone: Understandable, editable photo-studio illumination without heavy props.
+Issue: https://github.com/Zanark/ModelRoom/issues/13
+Project: https://github.com/users/Zanark/projects/11
+Dependencies: 01_MODEL_ROOM_FOUNDATION.todo, 13_VIEWER_PERFORMANCE.todo
+Purpose:
+Make the existing lighting visible and controllable using minimal viewer-only
+stands, distinct diffuser shapes and independent lamp/aim movement.
+Tasks:
+- [x] Add a viewport Stands toggle synchronized with the existing visibility setting.
+- [x] Add labeled key/fill/rim stands, aim guides and a whole-studio camera view.
+- [x] Add movable lamps/aim points, diffuser choices and individual strength/power.
+- [x] Turn off all direct, ambient and environment illumination from one control.
+- [x] Preserve model picking, painting, exports and cached rendering performance.
+- [x] Qualify real browser interactions, geometry/draw budgets and current model.
+- [x] Update guides, ledger, tracking and owned continuity with actual evidence.
+Acceptance criteria:
+Users can see where each light stands and aims, move lamps or aim points with
+drag handles or finite meter coordinates, and select bare/rectangular/octagonal/
+umbrella indicators. Master-off leaves no active direct/ambient/environment light.
+No per-frame fixture rebuild, extra shadow-casting light, texture asset download
+or skinned-model scan is added. Hidden fixtures incur no draw calls.
+Model statistics, paint, selection, camera orbit and authored-only GLB export
+remain independent of studio helpers. No private asset publication or deployment.
+Directional lights and illustrative diffusers are not physical area-light/
+cloth/volumetric diffusion simulation; distinguish that limitation in the UI.
+Completion evidence:
+2026-11-08 toolbar extension: two focused Edge cases pass stand visibility,
+unchanged illumination, settings synchronization, ending active handle editing,
+Frame lights restoration and390pxphone wrapping. Actual phone toolbar inspected.
+Source/document/TODO checks, production build and whitespace check pass.
+Seven focused actual Edge cases pass: three new source/move/aim/power/blackout/
+geometry/painting cases and four existing picking/controls/bounds/export cases.
+Blackout darkens actual model pixels; direct/ambient/environment state remains
+off through preset changes. Real projected X-handle drags do not orbit/select.
+Source/document/TODO checks/build and actual static /ModelRoom/ controls/export
+pass; character/box/mobile screenshots inspected. No new Node run for this UI.
+372fixture mesh triangles,15extra draws,zero fixture shadows; one shadow light.
+Alternating shown/hidden twice on the same actual high-detail model/canvas gives
+16.7ms median/16.9-17.0ms p95 in headed Radeon780M Edge, about60FPS on this machine.
+Stable warmed geometry,zero per-orbit skin scans/static shadow passes,changed
+light shadows and stopped idle rendering verified. No external/page/failed
+requests; original live server preserved. No asset changes or public deployment.
+Completion log:
+- 2026-11-08: Added Stands beside Frame lights, reusing studio.setVisible rather
+  than changing light power. Central UI synchronization covers both controls,
+  reset and Frame lights. Hiding ends handle editing; no new renderer/fixtures.
+- 2026-11-08: User requested visible photo-shoot stands, movable diffusers,
+  complete light shutoff and minimal performance cost. Existing four presets
+  change colors/exposure of three directional lights plus ambient illumination;
+  preserve that efficient renderer rather than introduce heavy area-light props.
+- 2026-11-08: Implemented shared minimal fixtures and actual directional-light/
+  target manipulation. Passive guides do not steal model picks. Real view review
+  reduced overly tall source offsets uniformly, preserving original directions,
+  and increased thin-stand/label contrast. Narrow toolbar wraps.
+- 2026-11-08: New drag test first projected an object's origin rather than its
+  baked arrow geometry; geometry-center projection qualified the real handle.
+  Initial resource count preceded lazy gizmo uploads; warmed/repeated comparison
+  verifies no shape-switch leak. Production harness corrected exact preset key
+  and switched shelf via its UI rather than assuming hash changes reinstall.
+  Actual final qualification and guides/architecture/ledger/tracking recorded.

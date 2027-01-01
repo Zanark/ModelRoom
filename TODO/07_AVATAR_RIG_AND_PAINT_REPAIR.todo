@@ -1,0 +1,55 @@
+Status: DONE
+Milestone: Rig the supplied avatar and repair visible material-boundary errors.
+Dependencies: 06_PRIVATE_AVATAR_FINISH.todo
+Issue: https://github.com/Zanark/ModelRoom/issues/6
+Project: https://github.com/users/Zanark/projects/11
+
+Purpose:
+Make Urban Beat poseable and compatible with the existing Ari motion library.
+Correct the reported headphone/hair, shoe/cargo and hair/hoodie paint errors.
+Keep the supplied source and earlier unrigged derivative private and intact.
+This does not complete the separate procedural reference-likeness workstream05.
+
+Tasks:
+- [x] Replace overlapping spatial paint masks with geometry-aware surface labels.
+- [x] Bake corrected standard PBR colors into an embedded 4K texture.
+- [x] Author a weighted 22-bone humanoid with normalized, limited influences.
+- [x] Install the rigged derivative on the existing Urban Beat shelf card.
+- [x] Verify T-pose, moving skin, posing, retained shelf state and Ari motions.
+- [x] Download/reimport the actual animated GLB and qualify native Blender.
+- [x] Update affected guides/ledger and adopt actual issue/Project identities.
+
+Acceptance criteria:
+- The three reported surface regions no longer have the broad incorrect patches.
+- Hair and headphones follow Head; sleeves, legs and shoes visibly deform.
+- All source triangles and bind positions are preserved; weights sum to one.
+- Six Ari motions work, and startup remains paused in T-pose.
+- Export retains weighted joints, corrected embedded 4K image and clips only.
+- Actual native and browser outcomes are recorded separately from visual approval.
+- No source/reference upload, public asset redistribution or deployment.
+
+Completion evidence:
+Actual Edge plays/scrubs six Ari motions, retains the paused session and
+downloads/reimports weighted geometry with ten materials and an embedded4Kimage.
+All56096native vertices have normalized weights with at most4influences;
+112208triangles and original bind positions/bounds/source hash are preserved.
+Native Blender reopens the authoring and animated projects and evaluates all
+six actions. Manual elbow editing changes vertices0.331m; native Walk0.583m.
+Full decoded4Kpixels agree with development and production browser downloads.
+Final three boundary close-ups and native Walk/Wave/T-pose sheet inspected;
+this is not user visual approval or reference-character likeness acceptance.
+Source/docs check,18Node,build,twoaffected Edge cases and separate production/
+asset-absent checks pass. GLB0errors;1native/10browser parented-skin warnings.
+Private receipts under .local/urban-avatar; no assets or references published.
+22body bones only; no independent fingers/facial rig, cloth/contact IK or
+production retopology. Workstream05 stays unfinished.
+
+Completion log:
+2026-11-08: Began after user reported three color-boundary errors and requested
+rigging. Earlier finishing pass did not catch those details; preserve correction
+history rather than treating its technical tests as visual approval.
+2026-11-08: Corrected region labels and refined an intermediate jagged cup edge.
+Qualified the final weighted assets and actual six-clip/native interchange;
+updated the existing shelf and affected guides. Prior editions remain intact.
+Actual issue6/Project11identity adopted; lifecycle/readback receipts are retained
+in TODO/github-sync-state.json. No commit/push/deployment was performed.

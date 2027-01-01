@@ -1,0 +1,58 @@
+Status: DONE
+Milestone: Local surface corrections and an independent enhanced avatar edition
+Dependencies: 04_LOCAL_SHELF_AND_SHARED_MOTION.todo; 07_AVATAR_RIG_AND_PAINT_REPAIR.todo
+Issue: https://github.com/Zanark/ModelRoom/issues/7
+Project: https://github.com/users/Zanark/projects/11
+
+Purpose:
+Let the owner correct surface colors directly and retain the existing avatar
+alongside a separately refined, reference-led material/shading edition.
+
+Tasks:
+- [x] Inspect the existing rig/ownership/export paths and all seven new references.
+- [x] Add local surface painting, role recoloring, undo/redo/reset and explicit download persistence.
+- [x] Keep painting isolated to each retained model and preserve rig/animation behavior.
+- [x] Author a separate sharper edition with portable cloth, canvas, sneaker and headphone materials.
+- [x] Install an independent optional shelf entry without replacing the existing avatar.
+- [x] Qualify actual brush interaction, undo, switching, painted export/reimport and enhanced native/browser output.
+- [x] Update affected guides, ledger, tracking and owned continuity with actual results and limits.
+
+Acceptance criteria:
+The owner can paint visible UV surfaces with a chosen color, undo/redo a stroke,
+reset edits and download the result. Shared/mirrored UV and supported material
+limits are visible. Local edits never upload and survive shelf switching, not
+reload. Both avatar editions retain independent resources, a weighted body rig,
+paused T-pose startup and six shared motions. The enhanced edition has actual
+embedded base-color, roughness and normal detail, sharper shading and no stage
+objects in its GLB. The original source and existing derivative stay unchanged.
+Technical checks/visual review are not human aesthetic approval or publication.
+
+Completion evidence:
+21 Node contracts pass. Both final affected Edge cases exercise real painting,
+exact pixel undo/redo/reset, retained isolation, painted GLB roundtrip and skin
+deformation. The broader 19-case run passed17; two older fixed-count Zanark
+cases were corrected and both passed on rerun, not a single final19-pass run.
+Separate final production-subpath and both-assets-absent builds pass without
+page errors, failed requests or external HTTP. Actual animated Studio download
+has22bones/sixclips/tenmaterials/102580triangles,4Kcolor/2Knormal/roughness
+and explicit tangents; validator0errors/10parented-skin warnings.
+Native Blender reopens authoring and saved animated projects, verifies packed
+maps/normalized max4weights and all six actions deform evaluated vertices.
+Original supplied/rigged/native bytes stay unchanged. Actual refined native
+views and final production viewport were reviewed, not aesthetically approved.
+Assets/reference evidence remain private. Guides/ledger and owned continuity
+record supported UV0untinted4K, sharedUV/layer limits, bounded history and no
+autosave. No commit, push or public-site deployment is authorized here.
+
+Completion log:
+2026-11-08: Began the explicitly requested paint tool and separate enhanced copy.
+Reviewed all seven supplied references together: ribbed charcoal cotton, olive
+canvas and cargo seams, layered taupe sneakers, faceted ivory hardware/dark pads,
+sharp chestnut hair and the body's faceted construction.
+2026-11-08: Implemented local corrections and independent Studio retained shelf.
+Refined coarse initial weave/shiny hair. Fixed an async-load test and optional
+shelf-count assumptions. Triangulated before baking for portable tangent export;
+one undefined near-collinear corner receives a valid orthogonal basis without
+changing UVs or topology. Rebuilt and qualified final browser/native downloads.
+This is a material/shading refinement of supplied geometry, not exact reference
+reconstruction. The earlier procedural likeness workstream05 stays open.

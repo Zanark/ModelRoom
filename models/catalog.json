@@ -1,0 +1,929 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "path": "chibi-cat/Chibi-Cat.blend",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 14232882,
+      "sha256": "712b4459e8a121ba2ec3d9b514f88233c12016e2d3fd33ad8b98422fab870462"
+    },
+    {
+      "path": "chibi-cat/Chibi-Cat.glb",
+      "edition": "delivered",
+      "shelf": true,
+      "bytes": 6441740,
+      "sha256": "bd6144df336a3ba8d23bd5ea067a6d4eb76b178adbd0adf87c879dd1ae0db164"
+    },
+    {
+      "path": "joint-fit/Chibi-Cat-Fit.blend",
+      "edition": "joint-fit",
+      "shelf": false,
+      "bytes": 20831845,
+      "sha256": "5aaad95d5d96135f2c1443e7d3c623d0c1c5bda426566dc8d17aea29f1855a84"
+    },
+    {
+      "path": "joint-fit/Chibi-Cat-Fit.glb",
+      "edition": "joint-fit",
+      "shelf": true,
+      "bytes": 6441404,
+      "sha256": "22771e6e7b3d6e22f724405d8efc1f9b50e9bd83ee54c57b67b2ada2f1f07f94"
+    },
+    {
+      "path": "joint-fit/TrickRoom-DemoModelRoom-Fit.blend",
+      "edition": "joint-fit",
+      "shelf": false,
+      "bytes": 2706632,
+      "sha256": "401aa2bf719f823ebd36cac0929299ad37c0bb95e7561fee39ab8998162b3374"
+    },
+    {
+      "path": "joint-fit/TrickRoom-DemoModelRoom-Fit.glb",
+      "edition": "joint-fit",
+      "shelf": true,
+      "bytes": 807440,
+      "sha256": "af9a4e02445710070571ce723bd8a05337f42806463b5feb3dd1e3b4337a440f"
+    },
+    {
+      "path": "joint-fit/TrickRoomModelZanark-Chibi-Fit.blend",
+      "edition": "joint-fit",
+      "shelf": false,
+      "bytes": 91382274,
+      "sha256": "15f02ce8aa4ed42ac5ab3210fb4c2ab4db1b1b167c71197f04cdc7e369f4b9c3"
+    },
+    {
+      "path": "joint-fit/TrickRoomModelZanark-Chibi-Fit.glb",
+      "edition": "joint-fit",
+      "shelf": true,
+      "bytes": 43441968,
+      "sha256": "cfd5f5fef0e562ceba561ebe82cbc9cf5c71fa478f94ee6a5035cacba65c4c3b"
+    },
+    {
+      "path": "joint-fit/TrickRoomModelZanark-Fit.blend",
+      "edition": "joint-fit",
+      "shelf": false,
+      "bytes": 90051440,
+      "sha256": "cfed6ac9e1c4cabcc0390282f9f458798637946db800ebd842a830ac6b764555"
+    },
+    {
+      "path": "joint-fit/TrickRoomModelZanark-Fit.glb",
+      "edition": "joint-fit",
+      "shelf": true,
+      "bytes": 50088900,
+      "sha256": "2c8e7b8a03a2d92f2a7c8f0b9177cdf99c5e96855144a8633c961c3d7079033b"
+    },
+    {
+      "path": "joint-fit/TrickRoomModelZanark-Mouth-Fit.blend",
+      "edition": "joint-fit",
+      "shelf": false,
+      "bytes": 90102717,
+      "sha256": "e9cad56a586e4770a07adb73d2844e5887144e13d70ba74f33b9b52bb7be3be4"
+    },
+    {
+      "path": "joint-fit/TrickRoomModelZanark-Mouth-Fit.glb",
+      "edition": "joint-fit",
+      "shelf": true,
+      "bytes": 50101968,
+      "sha256": "00aad7386b7f3901439dc297d3c7db1708e984716a1aa8849a8a4d24c24d71af"
+    },
+    {
+      "path": "joint-fit/TrickRoomModelZanark-Retro-Fit.blend",
+      "edition": "joint-fit",
+      "shelf": false,
+      "bytes": 7609645,
+      "sha256": "2f8c637ec6590e165df7926e3d37c55129119dbd78f2a285f6aabc742510449f"
+    },
+    {
+      "path": "joint-fit/TrickRoomModelZanark-Retro-Fit.glb",
+      "edition": "joint-fit",
+      "shelf": true,
+      "bytes": 3258916,
+      "sha256": "948a8beece87960f538bcd7023f35f9c3395fc1abce7705ed2cbfee30be81715"
+    },
+    {
+      "path": "joint-fit/TrickRoomModelZanark-Retro-Mouth-Fit.blend",
+      "edition": "joint-fit",
+      "shelf": false,
+      "bytes": 7660922,
+      "sha256": "58e1184f1042501de0bde69c2d760cc2f468b4e3f0f6b9b2b7cbff9ab014e996"
+    },
+    {
+      "path": "joint-fit/TrickRoomModelZanark-Retro-Mouth-Fit.glb",
+      "edition": "joint-fit",
+      "shelf": true,
+      "bytes": 3270160,
+      "sha256": "ed0bc19ec1f0197721824ffb1cc4f376b4fb5065c5e7d9794fbc804507c03fed"
+    },
+    {
+      "path": "joint-fit/Urban-Beat-Assembled-Fit.blend",
+      "edition": "joint-fit",
+      "shelf": false,
+      "bytes": 71318964,
+      "sha256": "f4e79b3b0c127f980bcbdc9edff5bcc4583235891d78a9956c9ec2340e551a4f"
+    },
+    {
+      "path": "joint-fit/Urban-Beat-Assembled-Fit.glb",
+      "edition": "joint-fit",
+      "shelf": true,
+      "bytes": 39311800,
+      "sha256": "435444d2a346cafc21973ef4424e1e2cefa5d28977dd73051f79885268010c58"
+    },
+    {
+      "path": "joint-fit/Urban-Beat-Expressions-Fit.blend",
+      "edition": "joint-fit",
+      "shelf": false,
+      "bytes": 90337784,
+      "sha256": "ad9c59b21902bf352d554a0244a3d485e501c8d23db95e51d78cf9bab4d00559"
+    },
+    {
+      "path": "joint-fit/Urban-Beat-Expressions-Fit.glb",
+      "edition": "joint-fit",
+      "shelf": true,
+      "bytes": 49961552,
+      "sha256": "24c4e023e723adc5f7658d6abf1c183426b5eb19a8e58ee10a7206ad8106da80"
+    },
+    {
+      "path": "joint-fit/Urban-Beat-Fit.blend",
+      "edition": "joint-fit",
+      "shelf": false,
+      "bytes": 18875005,
+      "sha256": "327177304d5c53b6911ee55de6d2a383bb04a39cd53eb6ba7d1a6fd659494fb5"
+    },
+    {
+      "path": "joint-fit/Urban-Beat-Fit.glb",
+      "edition": "joint-fit",
+      "shelf": true,
+      "bytes": 7828852,
+      "sha256": "2f4bab0e1535d5954d97dbeb7a37334fe11997cdc934325ed9903faeea46209f"
+    },
+    {
+      "path": "joint-fit/Urban-Beat-Neck-Clearance-Fit.blend",
+      "edition": "joint-fit",
+      "shelf": false,
+      "bytes": 87372891,
+      "sha256": "64e4c7534aabb2f92311237cd0fb018d30fa588c9c5e0e0b3e7aa5cf3938e38f"
+    },
+    {
+      "path": "joint-fit/Urban-Beat-Neck-Clearance-Fit.glb",
+      "edition": "joint-fit",
+      "shelf": true,
+      "bytes": 49056380,
+      "sha256": "7d71ac461fd45b1d5e560a3a75f62a9cf2a0ce48d108590ea9d08fe9acb1c24b"
+    },
+    {
+      "path": "joint-fit/Urban-Beat-PS1-Fit.blend",
+      "edition": "joint-fit",
+      "shelf": false,
+      "bytes": 2479769,
+      "sha256": "17839749f2b14533994b0e6cc3831658a3448684e950f75a0e9f345bce91afc5"
+    },
+    {
+      "path": "joint-fit/Urban-Beat-PS1-Fit.glb",
+      "edition": "joint-fit",
+      "shelf": true,
+      "bytes": 936036,
+      "sha256": "37598bbca07fb85b4c7b525a36d743264d182f0203b1756d138e3a39f3e1e073"
+    },
+    {
+      "path": "joint-fit/Urban-Beat-Studio-Fit.blend",
+      "edition": "joint-fit",
+      "shelf": false,
+      "bytes": 23464248,
+      "sha256": "91f0dff166799eea47a6c16ab0a7144008d5521f6e2ab5e2c87e6b06978d196a"
+    },
+    {
+      "path": "joint-fit/Urban-Beat-Studio-Fit.glb",
+      "edition": "joint-fit",
+      "shelf": true,
+      "bytes": 14365540,
+      "sha256": "342a8451e747f57b35ac83232b10295f218fabd87c214a3e2ecf484a7edacc60"
+    },
+    {
+      "path": "joint-fit/Urban-Beat-Supplied-Headphones-Fit.blend",
+      "edition": "joint-fit",
+      "shelf": false,
+      "bytes": 87372508,
+      "sha256": "f08296af3605953f1bcf4741a1c4dd8ebfa4a8e63c4a3c21b1db9520262c97e2"
+    },
+    {
+      "path": "joint-fit/Urban-Beat-Supplied-Headphones-Fit.glb",
+      "edition": "joint-fit",
+      "shelf": true,
+      "bytes": 49055980,
+      "sha256": "2afe8d430f253756b6e6d982a9fa408bc83a821fe285a1bd03909e699eb909e5"
+    },
+    {
+      "path": "joint-fit/Urban-Beat-Updated-Hoodie-Fit.blend",
+      "edition": "joint-fit",
+      "shelf": false,
+      "bytes": 83574581,
+      "sha256": "9b0e2c7c24bf54564aba20e38253f36f791efd4601f138af5a5c49c4d1e938f7"
+    },
+    {
+      "path": "joint-fit/Urban-Beat-Updated-Hoodie-Fit.glb",
+      "edition": "joint-fit",
+      "shelf": true,
+      "bytes": 47302164,
+      "sha256": "8d2609825ba7efa17c9ca256dcef1fef89d7fd5414d98ca23180ec544eb5c6e7"
+    },
+    {
+      "path": "joint-fit/Zanark-Ink-Cuffs.blend",
+      "edition": "joint-fit",
+      "shelf": false,
+      "bytes": 96851388,
+      "sha256": "13dc7fdb7f7dcdfbd81e1f0d70d39970dac37c0e52bae9804fbcd7e1949076a0"
+    },
+    {
+      "path": "joint-fit/Zanark-Ink-Cuffs.glb",
+      "edition": "joint-fit",
+      "shelf": true,
+      "bytes": 33616448,
+      "sha256": "3b0c70ee894d2380f07c8687d2d0321ca3bbce33aa8823992708460ceae73702"
+    },
+    {
+      "path": "joint-fit/Zanark-Signature-Fit.blend",
+      "edition": "joint-fit",
+      "shelf": false,
+      "bytes": 24602354,
+      "sha256": "3b73eeaf5a99ee199a8c8618b2f01c319c4ec5c2b5d2fbbc8de700a844577dbb"
+    },
+    {
+      "path": "joint-fit/Zanark-Signature-Fit.glb",
+      "edition": "joint-fit",
+      "shelf": true,
+      "bytes": 10538776,
+      "sha256": "a660ccf2822ca589d0b1a68b2bbb7acf4d1fa217aa27fc8e8a78d418f0a788d3"
+    },
+    {
+      "path": "procedural/cardboard-box.glb",
+      "edition": "procedural",
+      "shelf": false,
+      "bytes": 390840,
+      "sha256": "bda94e141641967c30145f8f427ab9ef11fdfb87506cb63e9d83236d3dcdd05a"
+    },
+    {
+      "path": "rig-evidence/ari-animated.glb",
+      "edition": "procedural",
+      "shelf": false,
+      "bytes": 1220996,
+      "sha256": "2eb30710771acd74e7b2cf3e91844c7134202fb9bedfa90c64a54a13de2e68cb"
+    },
+    {
+      "path": "rig-evidence/blender/ari-qualified.blend",
+      "edition": "procedural",
+      "shelf": false,
+      "bytes": 6144332,
+      "sha256": "191ebad599906526859bb7a62f1d92069f48fa7d3414a51f46f0a540e79e02ef"
+    },
+    {
+      "path": "shelf-previews/chibi-cat-fit.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 11552,
+      "sha256": "6f8eb466115a022b90ca5e40965b9fd7b7cfe0b660d64b4c034498170ccee644"
+    },
+    {
+      "path": "shelf-previews/chibi-cat.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 15088,
+      "sha256": "e2798255a56f85cc5e58c81ff7723e95a284348eff789da40841f9cd876c0bb4"
+    },
+    {
+      "path": "shelf-previews/trickroom-demomodelroom-fit.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 9442,
+      "sha256": "001bbdb6399fbe9c5caecf570baad6f2e7cc5dfdb232146800edb2d8af28062f"
+    },
+    {
+      "path": "shelf-previews/trickroom-demomodelroom.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 4576,
+      "sha256": "750d274fb3f1c4598f4bf6acdd677bc33861bbcd1290292ffc34edd21a1f3540"
+    },
+    {
+      "path": "shelf-previews/trickroommodelzanark-chibi-fit.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 13110,
+      "sha256": "e7a6a889ecef0a5197114a3d360e340bcad42efab1b0001c3eb36423646ebf29"
+    },
+    {
+      "path": "shelf-previews/trickroommodelzanark-chibi-ink.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 12629,
+      "sha256": "b92898743cf49bf1df207ebc9b7665aac76996129bac15c45814bd7e8287e563"
+    },
+    {
+      "path": "shelf-previews/trickroommodelzanark-chibi.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 15522,
+      "sha256": "248ba30455607fa67a9ba81cee96710aa98f4ffef366b4b00a689402f3eea374"
+    },
+    {
+      "path": "shelf-previews/trickroommodelzanark-fit.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 9197,
+      "sha256": "bc6c317da6eabca13763c8ad747a3503bd3039b97f44ec9421eee5a237c656dd"
+    },
+    {
+      "path": "shelf-previews/trickroommodelzanark-mouth-fit.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 9203,
+      "sha256": "34a6b86519fadce82947247769e7a2bd9396bab257e732924a38502d705308c0"
+    },
+    {
+      "path": "shelf-previews/trickroommodelzanark-mouth.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 15650,
+      "sha256": "046b2168563f2ad4abe648a72af265a4cdb11197e40837999fba6309a51c1b60"
+    },
+    {
+      "path": "shelf-previews/trickroommodelzanark-retro-fit.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 9330,
+      "sha256": "36b4325a55ef0076aa6c7369d91db33bd9bd0b325ccf83214e518c4db01edd04"
+    },
+    {
+      "path": "shelf-previews/trickroommodelzanark-retro-mouth-fit.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 9332,
+      "sha256": "77151167e7dcbf9b00dafdfb37d98334f3f0c24666c7e27f5375c0464e817525"
+    },
+    {
+      "path": "shelf-previews/trickroommodelzanark-retro-mouth.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 11814,
+      "sha256": "1f4a14b81687da6a9323836e97ff91d2faa11d8c3e9aca87629d5e817881fcaa"
+    },
+    {
+      "path": "shelf-previews/trickroommodelzanark-retro.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 11758,
+      "sha256": "3d03f20aec0532def1b91be15b9471a2fa09f714d66c0ca07a2fcb2a5799e721"
+    },
+    {
+      "path": "shelf-previews/trickroommodelzanark.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 15602,
+      "sha256": "c437ed3c91fe155dde3271a6ce174a176c7faadd71306e9374ef4fc485ebcd90"
+    },
+    {
+      "path": "shelf-previews/urban-beat-assembled-fit.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 9909,
+      "sha256": "bdf104fafe56d4dd6a70504beb4100ecd642a46e0dd305f3f1d9dc81ed04ca7f"
+    },
+    {
+      "path": "shelf-previews/urban-beat-assembled.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 4630,
+      "sha256": "6cdf113bdd8416cf13ff1f440e5e6729f409ab3c4136d44674d6090b28a91b28"
+    },
+    {
+      "path": "shelf-previews/urban-beat-expressions-fit.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 9516,
+      "sha256": "a7cad621fc460b4c84588176f0f8c5fb4ca981a58621e03f940374d8ea692a2f"
+    },
+    {
+      "path": "shelf-previews/urban-beat-expressions.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 4581,
+      "sha256": "c781a25df7eaf643cdedb99bfeaee7c83f3a78954f835cfd2e1dbb6f9a939a06"
+    },
+    {
+      "path": "shelf-previews/urban-beat-fit.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 9349,
+      "sha256": "e1bc9075775050f2388ec09f5ae4cbad443066525d6f5cbd5fb24ab4ef9f1f14"
+    },
+    {
+      "path": "shelf-previews/urban-beat-neck-clearance-fit.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 9518,
+      "sha256": "dcc8925e7bd5b6d0d13f446af64949cb1ed1b8cbfeb611a123e00377dc6db3c5"
+    },
+    {
+      "path": "shelf-previews/urban-beat-neck-clearance.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 4581,
+      "sha256": "c781a25df7eaf643cdedb99bfeaee7c83f3a78954f835cfd2e1dbb6f9a939a06"
+    },
+    {
+      "path": "shelf-previews/urban-beat-ps1-fit.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 9480,
+      "sha256": "3bb4183dc642214fd65b98631e0e8811c12e3f375a1f5cfcaaf5e3f86276074e"
+    },
+    {
+      "path": "shelf-previews/urban-beat-ps1.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 4130,
+      "sha256": "55334e3d388111669a3a2fe96f04d4e275990752597ac5f64e179b760a767413"
+    },
+    {
+      "path": "shelf-previews/urban-beat-studio-fit.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 9432,
+      "sha256": "6dd61ea263e48a6e4dc88007e957ae1b6b1a4900b768bb0538cef93d8560a7d0"
+    },
+    {
+      "path": "shelf-previews/urban-beat-studio.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 4674,
+      "sha256": "9cbab371d26c4bac4006af88dfc498900df2916b188c931bfb3c52aea7c4358a"
+    },
+    {
+      "path": "shelf-previews/urban-beat-supplied-headphones-fit.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 9708,
+      "sha256": "46743b17ab0ab62a4be30e52210aee93333e516e79723811a31b6f0bd6a842a3"
+    },
+    {
+      "path": "shelf-previews/urban-beat-supplied-headphones.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 4629,
+      "sha256": "2b5793d94aff608b7765e2dabac54fc706de5b8403c05b0409d9464ad80157e0"
+    },
+    {
+      "path": "shelf-previews/urban-beat-updated-hoodie-fit.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 9639,
+      "sha256": "3e94c157009a169f76aa61500e9dcf7135a8c73d02db952f24fe5aeb4018c435"
+    },
+    {
+      "path": "shelf-previews/urban-beat-updated-hoodie.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 4570,
+      "sha256": "ca6a9c708461c8bdd8a1bc96b53530f5a58b53ff5b8d0e690eae96d423a4681d"
+    },
+    {
+      "path": "shelf-previews/urban-beat.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 4660,
+      "sha256": "d568c6f1a1ef52ca8240496e8840b2f034b075918b8d3f4d0dba8d1e50bc00e2"
+    },
+    {
+      "path": "shelf-previews/zanark-ink-cuffs.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 12615,
+      "sha256": "47f137db4c4350be6667bce66c3f3be76bc8a49c82f6ad25a431c945cf0a62c5"
+    },
+    {
+      "path": "shelf-previews/zanark-ink-final.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 12092,
+      "sha256": "a00a95057c7ccb5bfe77da4df943e66057afcc3342379f03029d407e0c5161cf"
+    },
+    {
+      "path": "shelf-previews/zanark-signature-fit.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 9138,
+      "sha256": "7d223562fa393799c607130a0e8fb6a4bafd6c225c3410ec8d938bad661f2fa0"
+    },
+    {
+      "path": "shelf-previews/zanark-signature.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 9143,
+      "sha256": "3a3bb9279541c492fabda59216a1b8456f92a455f958e35cc3832c24f62d9bbd"
+    },
+    {
+      "path": "trickroom-zanark-chibi-ink/TrickRoomModelZanark-Chibi-Ink.blend",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 83457420,
+      "sha256": "e4533dde5f6414309b3bc255961ff4de828cf97d73aa4f7f0e016e2bc40487f6"
+    },
+    {
+      "path": "trickroom-zanark-chibi-ink/TrickRoomModelZanark-Chibi-Ink.glb",
+      "edition": "delivered",
+      "shelf": true,
+      "bytes": 33295560,
+      "sha256": "cb5ed4f126c2bd632f842f8fbbdc12366f434447181ff2c5d9115ca72eb0e0b9"
+    },
+    {
+      "path": "trickroom-zanark-chibi/TrickRoomModelZanark-Chibi.blend",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 76195314,
+      "sha256": "934c28a1e6aaefe6d4d14e25d61964763d20f5c7d1af8269e583f9057d501f35"
+    },
+    {
+      "path": "trickroom-zanark-chibi/TrickRoomModelZanark-Chibi.glb",
+      "edition": "delivered",
+      "shelf": true,
+      "bytes": 43442248,
+      "sha256": "9cabc49a40b6c4ccf7095f8a279a607fde179ecce99b1640d44cb1668c78aeb9"
+    },
+    {
+      "path": "trickroom-zanark-fox-study/TrickRoomModelZanark-Chibi.blend",
+      "edition": "chibi-study",
+      "shelf": false,
+      "bytes": 14194546,
+      "sha256": "2145d669d0ca40ede019434ddbd3e5cc90f0957d27e5dee630169c9bb43282e4"
+    },
+    {
+      "path": "trickroom-zanark-fox-study/TrickRoomModelZanark-Chibi.glb",
+      "edition": "chibi-study",
+      "shelf": false,
+      "bytes": 6399132,
+      "sha256": "2c0d09d288e95c2827bb5b0edd7eb49065a9039a72b1283e48dbf11fd1588398"
+    },
+    {
+      "path": "trickroom-zanark-retro/TrickRoomModelZanark-Retro-Mouth.blend",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 3086032,
+      "sha256": "2e53e8aa08ecd731adac816fa015f9a6a1d4ef08f16f2ab73aa309fc51acfe67"
+    },
+    {
+      "path": "trickroom-zanark-retro/TrickRoomModelZanark-Retro-Mouth.glb",
+      "edition": "delivered",
+      "shelf": true,
+      "bytes": 3238868,
+      "sha256": "1963ba4d0d40ef39029d1c2316a99c84f83bdab92f63821f6aae6e71c8c68617"
+    },
+    {
+      "path": "trickroom-zanark-retro/TrickRoomModelZanark-Retro.blend",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 3039312,
+      "sha256": "cf7cad28d6b62383601ee6c4f6f192e40fd9f87dbd6d75960921aba21b49b8f9"
+    },
+    {
+      "path": "trickroom-zanark-retro/TrickRoomModelZanark-Retro.glb",
+      "edition": "delivered",
+      "shelf": true,
+      "bytes": 3227628,
+      "sha256": "0b60362cf8e5dda350a05f268adbc87aa4eec43c71e0b92482b5465d50a005e6"
+    },
+    {
+      "path": "trickroom-zanark/TrickRoomModelZanark-Mouth.blend",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 71621462,
+      "sha256": "c856088d08fd0ce3c5c79dec879eacef45f6502368f74c1d2ba6081a18003c9e"
+    },
+    {
+      "path": "trickroom-zanark/TrickRoomModelZanark-Mouth.glb",
+      "edition": "delivered",
+      "shelf": true,
+      "bytes": 50055084,
+      "sha256": "1fbcb7b000a4bd694128eb0f9c4b9a07b3d893807e11aecf60d369a5cafc7cc1"
+    },
+    {
+      "path": "trickroom-zanark/TrickRoomModelZanark.blend",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 71578902,
+      "sha256": "40ef984e2da8ce28401894ebc2488d59660fe6bd56a0c76985d0fe97ede9b086"
+    },
+    {
+      "path": "trickroom-zanark/TrickRoomModelZanark.glb",
+      "edition": "delivered",
+      "shelf": true,
+      "bytes": 50042020,
+      "sha256": "a9a7f514ec7632c84976407ebe5a00e5164ada98f5159038adf06b5cf6210732"
+    },
+    {
+      "path": "urban-assembly-updated-hoodie/Urban-Beat-Updated-Hoodie-animated.blend",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 90221498,
+      "sha256": "55a33a44e08f75b28fecd7b33a545991a6b532676c602592f809f35bf5a976b5"
+    },
+    {
+      "path": "urban-assembly-updated-hoodie/Urban-Beat-Updated-Hoodie-animated.glb",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 50400540,
+      "sha256": "d77e08a9ab50ab72f0090979c781c105dd39ade8f780d4cf8709ad98c883a21a"
+    },
+    {
+      "path": "urban-assembly-updated-hoodie/Urban-Beat-Updated-Hoodie.blend",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 75185114,
+      "sha256": "66d3e58e3750fbb786533e4033dde43d14b592c6dc0ef90b847964e9d845774d"
+    },
+    {
+      "path": "urban-assembly-updated-hoodie/Urban-Beat-Updated-Hoodie.glb",
+      "edition": "delivered",
+      "shelf": true,
+      "bytes": 47254128,
+      "sha256": "88d1e20df3f0bd6c970dad9d35aa75342205d1932e4aef869fd0012db8dc8066"
+    },
+    {
+      "path": "urban-assembly/Urban-Beat-Assembled-animated.blend",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 76113203,
+      "sha256": "2c7566917a986f86d855c8467b8dc7702ca68a8fb92a7495e7a366c913b214f8"
+    },
+    {
+      "path": "urban-assembly/Urban-Beat-Assembled-animated.glb",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 40571452,
+      "sha256": "ddd3014de235c981df72688915de35059a8874401a8999c73b40d9e2cb8a0bc8"
+    },
+    {
+      "path": "urban-assembly/Urban-Beat-Assembled.blend",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 63273175,
+      "sha256": "14dd3d2ed822d5f8525d552073cafe88f84f19cdcddfd1935337997c74408a21"
+    },
+    {
+      "path": "urban-assembly/Urban-Beat-Assembled.glb",
+      "edition": "delivered",
+      "shelf": true,
+      "bytes": 39263776,
+      "sha256": "aa3b5ca76a010fc73b50e98c7407f2bd346f75f6611e8a9d1855587d2d8978cc"
+    },
+    {
+      "path": "urban-avatar/Urban-Beat-Avatar-rigged-animated.blend",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 23279796,
+      "sha256": "19c221d9cb64ce31f0c371203bb40da935c383a07c45bff9a7f2b2cb88f74b16"
+    },
+    {
+      "path": "urban-avatar/Urban-Beat-Avatar-rigged-animated.glb",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 8505760,
+      "sha256": "b90e731df3d740460d0ae5d7e82e5ea5d0148736f1f31809ed36ed842410f9cc"
+    },
+    {
+      "path": "urban-avatar/Urban-Beat-Avatar-rigged.blend",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 17839187,
+      "sha256": "a5c20ec59606e9382785b312dad855f21f555fd8449ee5f4603ec7edae70737b"
+    },
+    {
+      "path": "urban-avatar/Urban-Beat-Avatar-rigged.glb",
+      "edition": "delivered",
+      "shelf": true,
+      "bytes": 7780968,
+      "sha256": "f1774d9d12813ba03ee70a90d845da8f66a3d2640de669557fca187df3ed133d"
+    },
+    {
+      "path": "urban-avatar/Urban-Beat-Studio-animated.blend",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 28682671,
+      "sha256": "388ac65860f97c3c6dd99ed9959ec5511997159b0d9d60abc82ec0eb5637a0ed"
+    },
+    {
+      "path": "urban-avatar/Urban-Beat-Studio-animated.glb",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 15857360,
+      "sha256": "fec4eb9987f1485888a1d6b57aa4c6e8b962c97dec299982e76fc44365837573"
+    },
+    {
+      "path": "urban-avatar/Urban-Beat-Studio.blend",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 22841611,
+      "sha256": "ddd4b5f7fb9f2b418374b461f9029b65131c27c81d630489af94356072e70c65"
+    },
+    {
+      "path": "urban-avatar/Urban-Beat-Studio.glb",
+      "edition": "delivered",
+      "shelf": true,
+      "bytes": 14317648,
+      "sha256": "ae721eb11f1a57695dbf31027b01f463dde0e3cb1db7b8dfe506c7171eb841ec"
+    },
+    {
+      "path": "urban-neck-clearance/Urban-Beat-Neck-Clearance-animated.blend",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 93778887,
+      "sha256": "cacd08db80f68b11bbb85cf90623d5f2116ffbbc78d322652487da1cbcc8c5e1"
+    },
+    {
+      "path": "urban-neck-clearance/Urban-Beat-Neck-Clearance-animated.glb",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 51786760,
+      "sha256": "315d2417eeb1a0221516d8afdff8b35bd793318743d1edff6069c69f424302e0"
+    },
+    {
+      "path": "urban-neck-clearance/Urban-Beat-Neck-Clearance.blend",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 83063424,
+      "sha256": "683277b11bc55935ab7ac77ec523792ef663d9c49c4cfa7a215a30b1bb7bcfc8"
+    },
+    {
+      "path": "urban-neck-clearance/Urban-Beat-Neck-Clearance.glb",
+      "edition": "delivered",
+      "shelf": true,
+      "bytes": 49008344,
+      "sha256": "e0d3f506099f55d21f2cf189a42f33d8d5209c655751a7fe7ec4053a04d22792"
+    },
+    {
+      "path": "urban-neck-expressions/Urban-Beat-Expressions-animated.blend",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 94964991,
+      "sha256": "9273006f192a538207a0bd3a17c3973442ecc81b925077c7af5510248d9ec866"
+    },
+    {
+      "path": "urban-neck-expressions/Urban-Beat-Expressions-animated.glb",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 57000096,
+      "sha256": "340746dd7a9a9045f61a75a68aff63236cc108f3a3b3d4a23a2478ae12472b0d"
+    },
+    {
+      "path": "urban-neck-expressions/Urban-Beat-Expressions.blend",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 72082074,
+      "sha256": "b6aa98aeacb5c36d1bd14032361ca50f476a31434cd2845c6cf594c685635e31"
+    },
+    {
+      "path": "urban-neck-expressions/Urban-Beat-Expressions.glb",
+      "edition": "delivered",
+      "shelf": true,
+      "bytes": 49913628,
+      "sha256": "2bed557fdd288c33a95aaccbd4aaecac645e759d1c2c3faf4d0f2e090fbcd8e5"
+    },
+    {
+      "path": "urban-neck-trickroom/Urban-Beat-Neck-Clearance-animated.blend",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 4848546,
+      "sha256": "05ce427aeb7de09e87002e36033bcf6626b397a22f50c6555915657d34933047"
+    },
+    {
+      "path": "urban-neck-trickroom/Urban-Beat-Neck-Clearance-animated.glb",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 1129152,
+      "sha256": "1988565d9c788ac6e9d4fc202e870e73b8c340e7372557f1b3e9bc84ac300535"
+    },
+    {
+      "path": "urban-neck-trickroom/Urban-Beat-Neck-Clearance.blend",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 2395808,
+      "sha256": "edd0a7902cf820a203d82e46fee7db941018288ce0585a391ec5789ef50567db"
+    },
+    {
+      "path": "urban-neck-trickroom/Urban-Beat-Neck-Clearance.glb",
+      "edition": "delivered",
+      "shelf": true,
+      "bytes": 759532,
+      "sha256": "6f294831ee9ebcb5a29a15f8dbabeaa7e84e6d597a6523385723bae0d97fc49d"
+    },
+    {
+      "path": "urban-ps1/Urban-Beat-PS1-animated.blend",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 4546119,
+      "sha256": "b677c198ca0e28bdf09cfd0e51246bec3e7a7b8d09439418e08714553d027ebe"
+    },
+    {
+      "path": "urban-ps1/Urban-Beat-PS1-animated.glb",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 1201872,
+      "sha256": "0cff45a588ecd9468e16520f7ca29eba605f2cd56379c0481196d577fd6b16a2"
+    },
+    {
+      "path": "urban-ps1/Urban-Beat-PS1.blend",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 8445399,
+      "sha256": "fb3c138c27182eb1013359a0ec0592fe6c65f00530291ec0e18080731c554664"
+    },
+    {
+      "path": "urban-ps1/Urban-Beat-PS1.glb",
+      "edition": "delivered",
+      "shelf": true,
+      "bytes": 865916,
+      "sha256": "68ba30c378a862f55e3eecccc4d57c95ec4b4f12b8f7f51273de750fee8823be"
+    },
+    {
+      "path": "urban-supplied-headphones/Urban-Beat-Supplied-Headphones-animated.blend",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 93778494,
+      "sha256": "87c3bd8e85f083f4edeae041e0ae611b637975f461490f46dd1d002b6a438e71"
+    },
+    {
+      "path": "urban-supplied-headphones/Urban-Beat-Supplied-Headphones-animated.glb",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 51913684,
+      "sha256": "67f2843f69824a059a21a7e584adebf2946dbc3882b3bc847e21a085202431e2"
+    },
+    {
+      "path": "urban-supplied-headphones/Urban-Beat-Supplied-Headphones.blend",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 83136488,
+      "sha256": "acc6255d5323398c0d458166971b9be59e281715577f3649428464bbcb33e59b"
+    },
+    {
+      "path": "urban-supplied-headphones/Urban-Beat-Supplied-Headphones.glb",
+      "edition": "delivered",
+      "shelf": true,
+      "bytes": 49007936,
+      "sha256": "85f0e1731af126cc2258ea2cb68fc8dbeb0aad4c8504c8986aecde63009a2483"
+    },
+    {
+      "path": "zanark-evidence/blender-bearded/zanark-bearded-qualified.blend",
+      "edition": "procedural",
+      "shelf": false,
+      "bytes": 8773198,
+      "sha256": "af8a2ebbf4de32e0c2e77c6adc13317b547ceafa4a315320b608dc888ff75b4e"
+    },
+    {
+      "path": "zanark-evidence/blender-clean/zanark-clean-qualified.blend",
+      "edition": "procedural",
+      "shelf": false,
+      "bytes": 8768943,
+      "sha256": "951fbd6553769f8b6b19b4f1a2b5653cdc2dbcaff4b007e6a6de519696d6b35a"
+    },
+    {
+      "path": "zanark-evidence/zanark-bearded.glb",
+      "edition": "procedural",
+      "shelf": false,
+      "bytes": 1951664,
+      "sha256": "6fefa7e59d68bb05298994b09f624549d8f44c0cfc49b7fbc46a7c2d847c71e1"
+    },
+    {
+      "path": "zanark-evidence/zanark-clean.glb",
+      "edition": "procedural",
+      "shelf": false,
+      "bytes": 1947372,
+      "sha256": "640582c19c14a62ad388fbbbcb7ae400f539cee8f97a6134844f3173fd79c4d6"
+    },
+    {
+      "path": "zanark-ink-final/Zanark-Ink-Final.blend",
+      "edition": "joint-fit",
+      "shelf": false,
+      "bytes": 96954883,
+      "sha256": "6259090c1f6d35d156bce0f5d6d10c9968362d8792dcc87dfee27aeae27428e1"
+    },
+    {
+      "path": "zanark-ink-final/Zanark-Ink-Final.glb",
+      "edition": "joint-fit",
+      "shelf": true,
+      "bytes": 33719948,
+      "sha256": "5b9a1fe5dce77c51f08459a88a8e40ecc9f7aa7076e4e1fe9aea73153208a693"
+    },
+    {
+      "path": "zanark-signature/Zanark-Signature.blend",
+      "edition": "delivered",
+      "shelf": false,
+      "bytes": 16163040,
+      "sha256": "30adc313199a53e5c673a87e31fdd0e4c72c11134b68e40585be5c023e34d14e"
+    },
+    {
+      "path": "zanark-signature/Zanark-Signature.glb",
+      "edition": "delivered",
+      "shelf": true,
+      "bytes": 10539108,
+      "sha256": "4349d14ffaa27a3a358f70fe132fe03f8e3180a7ab8ca1883b805062bcc217a3"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+Status: DONE
+Milestone: Color and gently clean a supplied avatar, with its own local shelf card
+Dependencies: 01_MODEL_ROOM_FOUNDATION.todo; 04_LOCAL_SHELF_AND_SHARED_MOTION.todo
+
+Purpose:
+Finish the user's supplied untextured mesh without replacing its silhouette or
+publishing its geometry. Make the finished local asset directly selectable.
+Keep this separate from unfinished procedural reference likeness in workstream05.
+Issue: https://github.com/Zanark/ModelRoom/issues/5
+Project: https://github.com/users/Zanark/projects/11
+
+Tasks:
+- [x] Inspect actual topology, bounds, materials and rig/animation availability.
+- [x] Preserve source bytes and triangle positions while improving normals.
+- [x] Add portable UV-baked colors and named standard PBR material roles.
+- [x] Add an optional private installed shelf card with cached switching/reload.
+- [x] Exercise failed/stale loads, downloads, native opening and texture retention.
+- [x] Update user/architecture/interchange/evidence guides and the development ledger.
+
+Acceptance criteria:
+Original source is unchanged; no decimation, remeshing or vertex movement.
+Finished GLB and editable native source retain the embedded 4K color image.
+The local shelf selects the asset and reopens it after reload by direct URL.
+Absent asset is omitted on clean checkout; errors preserve a usable workspace.
+No skeleton or animations are invented or implied for this unrigged mesh.
+No private source/reference images, runtime CDN, upload or public deployment.
+Technical finishing does not close workstream05 or imply aesthetic approval.
+
+Completion evidence:
+Preserved 112,208 triangles, 56,096 unique original positions, original bounds
+and T-pose; source SHA256 unchanged. Added normals/UVs, ten PBR roles and one
+4096x4096 embedded color image. Actual browser download/reimport retains the
+triangle fingerprint and exactly equal decoded texture pixels. Native
+Blender4.5.14 reopens the packed .blend and imports all three GLB variants.
+Finished/returned/production downloads validate with zero errors/warnings/info.
+Source/docs/TODO checks,18Node cases,build and actual optional-shelf browser
+paths pass. Initial workspace/rigging run passed14of15; corrected its only
+fixed-count assertion and reran that case. Reran the installed-avatar download
+case after preserving 4K export. Independent production-subpath and asset-absent
+builds execute in Edge without page errors/failed or external HTTP requests.
+Reports/native outputs remain private; no commit/push/public-site deployment.
+
+Completion log:
+- 2026-11-08: Whole-face color regions produced jagged triangle boundaries.
+  Baked position-based masks into a shared UV image instead, preserving all
+  source positions. Surface-depth probes separate projecting hair from skin.
+- 2026-11-08: Corrected empty factory-scene world and absolute output paths in
+  the private native authoring helper. Enabled nonzero Python error exit codes.
+- 2026-11-08: Installed the optional avatar through the existing retained-root
+  lifecycle. A clean checkout has no private asset/card; local builds with the
+  file installed do include it and are not cleared for public redistribution.
+- 2026-11-08: Native inspection exposed the existing 2K browser export cap.
+  Raised it to4K and verified actual embedded PNG dimensions and pixel equality.
+  Material primitive splitting changes imported object counts, not geometry.
+- 2026-11-08: Inspected the actual final production shelf; original geometry is
+  supplied, not newly authored. No rigging or exact-reference claim was made.

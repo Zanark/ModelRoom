@@ -1,0 +1,60 @@
+17 - Separate supplied-headphone character edition
+Status: DONE
+Milestone: Replace the rejected authored headset in a new, naturally worn edition.
+Dependencies: 11_UPDATED_HOODIE_EDITION.todo, 12_WAIST_FIT_AND_HEADPHONES.todo
+Workstream-ID: modelroom-17
+Issue: https://github.com/Zanark/ModelRoom/issues/16
+Project: https://github.com/users/Zanark/projects/11
+Purpose:
+Create an independent character using the owner's supplied headphone geometry,
+reference-led ivory shells and dark woven cushions. Prioritize physical ear-pad
+seating and headband placement; preserve the preceding character and originals.
+Tasks:
+- [x] Preserve the supplied headset and four references with exact-byte receipts.
+- [x] Inspect supplied topology, head/ear surfaces and reference wearing positions.
+- [x] Fit the supplied headset, retain its silhouette and bake portable cushion PBR.
+- [x] Rigidly bind the headset to Head without changing garments or body geometry.
+- [x] Qualify actual close front/side/top views, head contact and moving attachment.
+- [x] Verify portable source/export/reimport, bounded asset cost and prior editions.
+- [x] Add a distinct installed shelf model and prefer it at root startup.
+- [x] Update guides, tracking, development ledger and owned continuity.
+Acceptance criteria:
+The new edition uses the supplied headphone mesh, not the rejected procedural set.
+Ivory shells and dark fabric-covered cushions are separate paintable PBR roles.
+Both ear pads surround the actual ears and seat against the head without floating;
+the band follows the reference wearing direction and rests on the upper head/hair.
+Inspect front, both sides, top and three-quarter views; quantify actual contact
+and intersections, not only bone following. Retain practical shape/softness.
+The shared22-bone rig and six motions remain available, with independent resources.
+Original body, eyes, hoodie, cargo and shoe geometry/colors and prior editions remain.
+Only contact-region hair is tucked; preserve topology, weights, UVs/maps and front spikes.
+Portable embedded maps, finite geometry, positive transforms and model-only export.
+Remain within the existing50MiB import gate; no new frame loops or runtime CDN.
+Technical fit and reference-led appearance do not constitute owner approval.
+No uploads, private asset publication, downloads into the owner's tab or deployment.
+Completion evidence:
+Separate supplied-mesh edition:12surfaces/514239triangles/22bones and six motions.
+Rigid earcups and fitted padded arch; ivory shell/woven cushion PBR roles with
+embedded2Kcolor/1Knormal/512roughness maps and explicit tangents.
+Native/source/actual animated export head intersections0; native left/right/band
+head vertices within5mm:906/958/1170. Thirty motion samples intersection-free;
+maximum Head-follow error0.000221mm. Actual five close wearing views inspected.
+Hair tuck2855/22454vertices, maximum93.09mm, protected front spikes unchanged.
+Nine original roles' geometry/weights/material fingerprints and original UVs/images
+match the preserved master; previous installed source matches its earlier hash.
+Seven source GLBs/four references and originals match existing byte receipts.
+Source49007936bytes/export51913684bytes within50MiB; measured local moving cadence
+about59.9FPS. Two new and five retained actual Edge cases pass, including painting,
+Undo, shelf ownership, six motions, export/reimport, old links and settings.
+Source/docs/schema, all28Node contracts and production build pass.
+Private evidence is retained in the ignored authoring directory, not mirrored.
+Reference-led appearance is not exact likeness or owner aesthetic approval.
+Completion log:
+- 2026-11-08: Owner rejects the earlier headset and supplies a replacement mesh
+  plus four material/wearing references. Create a new edition, not a silent
+  replacement; cushion seating and organically worn placement are primary gates.
+- 2026-11-08: Kept earcups rigid after hair-driven cushion deformation failed.
+  Locally tucked concealed hair, fitted the band and baked over-under fabric PBR.
+  Native qualification caches body-role resolution and excludes Blender-created
+  bone-display helpers by armature ownership; contact/weight gates unchanged.
+  Installed a separate newest-default card with older deep links retained.

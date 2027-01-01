@@ -11,6 +11,799 @@ Entries separate plans, implementation, executed qualification and human approva
 Completion evidence:
 This ledger has no final completion state.
 Completion log:
+- 2027-01-01 / The cover and the checkout:
+  The owner asked for a push with animated pictures, then narrowed what
+  to keep: one current build per named model on both shelves and all the
+  chibi variants. Selecting the newest directory would have picked test
+  output. The shelf keys, actual rendered files and their hashes identified
+  what belonged. I removed superseded builds, trial exports and automatic
+  backups only after making a separate list of the files to protect.
+  All 450 protected hashes still matched. Shared template aliases were
+  checked against their external survivors and not counted as recovered
+  disk space.
+
+  Even the packed Blender files carried the location of a file browser.
+  The public copies now use relative path fields. I compared everything
+  else byte for byte and opened all 48 copies without running scripts.
+  A checkout with only LFS pointers kept the procedural box. Restoring the
+  real files produced 35 independent characters. The old assembly lighting
+  and bounds checks were still opening the default instead of the specific
+  hoodie they measure; they now select it directly.
+
+  The cover puts three individually captured figures together. The other
+  loops show the actual workbench, three versions of a blink and three
+  views of a folding box. The backgrounds and labels belong to the page,
+  not the exported models. A matching still lets someone see the point of
+  each picture without playing it.
+- 2027-01-01 / One black haircut, not black trousers:
+  The owner wanted black hair on the latest fixed Ink, not a replacement
+  of the older one. The front locks and the back had separate color areas.
+  The outline borrowed its dark pigment from the same area as the cargo
+  trousers. Instead of repainting that patch I moved only the hair outline
+  into an unused strip. Black fill and charcoal strokes now separate the
+  locks. The old and new characters still lift the same hand through the
+  cuff. The 178 unrelated binary views matched. I checked both sides of
+  the head, a closed blink, the wave, the actual stage file and returning
+  from the original to each of the two fitted Ink cards.
+- 2027-01-01 / The hand disappeared twice:
+  The owner preferred the earlier detailed TrickRoomModelZanark to
+  Signature. The side-by-side views showed different hair, face, sleeves
+  and trouser folds. I kept both, and started the joint correction on a
+  copy of the detailed one. Its hand folded back over the cuff when the
+  arm went up. The earlier comparison with Studio had passed because the
+  fingertips and wrist moved up by the same amount. The vector between
+  them still pointed down. In the adjusted preview the palm travels with
+  the forearm. The raw comparison still shows the old result.
+
+  From behind, raising one knee pulled the trousers up to the waistband.
+  I lowered and narrowed the two thigh sockets, shaped a fuller rear
+  contour and let the pelvis carry the center seam. Adding fingers did
+  not solve a gap at the older Assembled wrist. Lengthening the palm
+  reached fabric on one side, but the openings faced different directions.
+  Fitting each sleeve around its own forearm closed the gap.
+
+  For the Ink copy I wanted to keep the oversized black sleeves. The new
+  lining turns inside the cuff instead of sealing it. The mittens appeared
+  in the rehearsal. Then I tried Ari's wave. The other hand vanished.
+  With the camera fixed, hiding the mitten made no difference at all at
+  the middle of the clip. Its wrist was behind the head. A wider elbow
+  path worked on the cat, the crayon copy and Ink. The open eyes stayed
+  the same; both lids now arch when they close. The warm headset and dark
+  cushions use a separate part of the Ink texture.
+
+  The shelf now pairs each of 17 files with an independently editable
+  copy. Three earlier procedural studies have their own fitted links.
+  I checked both waves on the new chibi copies and the side and rear of
+  the lifted leg. A neutral file cannot fix a sender. I saved the adjusted
+  rehearsals separately and replayed them through the graphical Godot
+  stage for the eight compatible fits. A desktop cleanup error interrupted
+  one batch; the remaining models ran in separate processes. The static
+  reviewer then tripped over a malformed slider value. Using 0.5 let the
+  downloaded animation play on reimport. The separate local browser
+  check at 05:31:46 IST confirmed the wider clip left the stage samples
+  unchanged. No owner camera, public deployment or approval was involved.
+- 2027-01-01 / The pocket that floated:
+  The owner liked the way the cat had been made, but wanted a new full-body
+  Zanark. That meant keeping the method, not the cat's proportions or any
+  previous model. I used the eleven sheets to place the chin, shoulders,
+  waistband and shoes. The builder started from an empty scene. Blender
+  initially marked its unsaved startup scene as dirty, and the first knee
+  position failed the scale check. The new check admits the standalone
+  startup scene, clears it and verifies emptiness. Moving each knee up and
+  forward by a millimeter met the existing tolerance. The first wink also
+  failed: it was recorded before the second eye existed.
+
+  The first complete front view hid a bigger mistake. Turn the model and
+  the cargo pocket was a stack of plates hanging in the air. Its backing
+  now curves into the trouser leg. The two legs share a seam at the waist.
+  I reshaped the cuffs and traced the sneaker panels over the uppers. Moving
+  the hair off the ivory band revealed bare skin at the temple. Shaping the
+  undercut filled it without pushing hair back through the rigid shell.
+
+  Both files reopened in Blender. The graphical Godot stage raised an arm,
+  turned the head and drove the new face. In Edge the rehearsal matched
+  32 solved samples and 33 garment samples. A first production check lost
+  the default model's response to the browser inspector cache. Hashing
+  the bytes at the local server and checking the actual stage download
+  resolved the evidence gap. At 03:46:52 IST the production check recorded
+  all six motions and a working animated reimport. Signature has its own
+  card; the older files and root choice stayed intact. The owner has not
+  judged the new likeness. No live camera or public release was involved.
+- 2027-01-01 / The right style, the wrong character:
+  The small cat with glasses and a yellow hoodie captured the requested
+  chibi style. It did not look like Zanark. Instead of replacing the cat,
+  I kept it on the shelf and brought the original hair, headphones, clothes
+  and sneakers onto a copy of its rig. The owner wanted just one face for
+  that version: no blush, no mouth, simple black dots. A first texture
+  lookup hit the wrong row and drew pale eyes. Even the dark swatch still
+  reflected grey. Giving the dots their own black material changed only
+  the eye material, not the crayon image or geometry.
+
+  The next request was to keep that finish and make one more copy. On Ink,
+  the crayon belongs to the outlines. I fitted a much longer black hoodie
+  with balloon sleeves and used grey strokes for the outline, folds and
+  seams. A first measurement included the seam in the black fill. Sampling
+  them separately showed a black pocket and many shades of grey at its edge.
+  In a full wave the sleeves can cover a hand. All three copies now have
+  independent shelf entries and matching native-tested downloads. The
+  original models stayed intact. These were scripted performances, not a
+  camera test or new owner approval.
+- 2027-01-01 / Reading the rehearsal:
+  The source chapter docs/book/01-trickroom/chapter.md follows a reach
+  through the pose, the garment and back to the previous clip. The separate
+  private notebook covers November 9, December 31 and January 1. Its second
+  edition corrects the cover credit; all seven native pages were reviewed
+  and the three timeline destinations and return links checked. This is
+  one teaching chapter and a selected diary, not a full-project book or
+  publication. The asset archive and prior tracking gaps are separate.
+- 2027-01-01 / A pocket takes longer to stop:
+  The new stage's J key was not the same as the knee-lift drill. It drives
+  four joints over a 1.6-second cycle. C leaves those angles alone and
+  allows just the garment to trail behind. Sharing the skin corrections
+  with the rest of the character would have moved more than the trousers.
+  In the browser a private set of inverse binds now moves the folds while
+  the hip and ankle centers stay pinned. Losing the legs, seeking or leaving
+  rehearsal discards that motion instead of replaying it on the next pose.
+
+  The paired Godot tests accepted the four copies and correctly withheld
+  the garment controls from the single-mesh fixture. Four leg rotations and
+  four garment binds matched at 132 samples in the browser. Looking at the
+  feet revealed another problem: the toolbar covered up to 20 pixels of
+  the projected sole. It now occupies its own space below the canvas.
+  The original Expressions files and thumbnail still match the archive.
+  The early portrait was kept independently, not substituted for either
+  installed pair. A camera performance and artistic approval remain open.
+- 2026-12-31 / The sleeve that passed import:
+  Expressions already loaded on the new Godot stage. Then the demo raised
+  an arm and one shoulder twisted almost inside out. Both arms had been bound
+  perfectly straight. With no bend plane to distinguish their sides the solver
+  could rotate one upper arm by 180 degrees. A small rest bend, a more gradual
+  sleeve transition and a wider hip anchor gave the same gesture a different
+  silhouette. Looking only at the joint names would have missed all three.
+
+  The first face had the wrong character. Its rounded eyes even left a white
+  glint behind during a wink. After reviewing eleven reference images, the
+  revised versions use rectangular eyes, warm matte skin and stepped stubble.
+  The faceted clothing became the separate Retro pair. For the main pair we
+  went back to the real Expressions master and retained the earlier fitted
+  portrait's clothing, hair and headset geometry. A mouth is a moving surface
+  in one edition; in its partner the jaw and cheeks still move without a line.
+  The original shelf binding and files were not replaced. Browser regression
+  exports now go to the test runner, not the original delivery directory.
+
+  Bring it to life now distinguishes clips from a synthetic TrickRoom rehearsal.
+  A comparison at 6.2 seconds caught the partial modes stopping at six seconds.
+  They now cover the same eight-second window. All 128 sampled comparisons
+  passed. Two initial cold browser opens timed out; the full original export
+  and reimport passed in isolation with tracing off. All four new files passed
+  graphical Godot checks and per-channel motion sweeps. The evidence is for
+  scripted input, not the owner's camera, perfect rigging or visual approval.
+- 2026-11-09 / Unity export handoff:
+  Owner selected Unity6/URP. Add ZIP button reusing current GLB/rig-mode path;
+  embedded textures, setup script, dependency reference, inventory and guide.
+  Official glTFast6.19 installs only after confirmation, existing6.x/settings
+  preserved; no automatic Humanoid/gameplay/LOD or legacy GLB replacement.
+  Runtime expression helper maps each same-name shape across all carriers at
+  Unity0..100 weights; no mouth/geometry added. fflate0.8.2 is a pinned local
+  ZIP dependency, not a runtime CDN. Actual Edge box/full-detail/pose ZIPs and
+  validator pass;514243triangles/13surfaces/6images/12controls/6clips retained.
+  Exporter creates13same22joint skin records; tests correctly validate bone
+  counts rather than incorrectly requiring source's single skin-table entry.
+  Actual packaged C# compiles against Unity6000.3.28f1 assemblies. Native
+  isolated-project import/render attempt blocked by license exit198; GUI-launch
+  shell0 does not imply successful Unity execution. No license/owner-project
+  changes. Native verification pending; archive commit/push remains separate.
+- 2026-11-09 / Independent original-detail expression copy:
+  Owner requested a new Neck Clearance copy with facial controls/canonical
+  skeleton, and confirmed jaw/smile deformation without a drawn mouth.
+  Preserve original/default, existing simplified demo and PS1. Native hashes
+  of all12original surfaces remain exact; all6exported original image payloads
+  match byte-for-byte. Add4brow triangles only:514243triangles/13primitives/
+  22canonical bones/12actual controls. Jaw/smile deform existing skin.
+  Initial branch inherited omitted tangent/morph normals from reduced-mode
+  export; restoring full fidelity exceeds former50MiB. Visual inspection then
+  caught eye-only blink leaving original eye openings behind. Couple body/eye
+  blink and gaze with feathered existing-face deformation, preserving neutral
+  source surfaces/maps. Both carriers independently move/reset in actual Edge;
+  closed blink and coupled gaze inspected. Final source49913628/buffer49878364;
+  actual animated57000096/buffer56819788. Raise shared bounded intake to64MiB
+  rather than strip detail. Still incompatible with current TrickRoom limits.
+  Compact collapsed sliders/reset update all same-name primitive targets and
+  retain existing morph-aware pose/shelf/export state. Actual Edge all12vertex
+  deformations/reset/sixmotions/export/reimport pass; original/default514239/
+  12meshes, coupled demojaw, tenpreviews/mobile/one startupasset pass.
+  Native/source/actual animated native each pass12morphs;18skeletal samples/
+  sixfake-user actions survive reopen. Source/export validator0errors.
+  Neutral/blink/smile inspected; no owner art approval. Syntax/docs/TODO,
+  all28contracts/build/whitespace pass. New22same issue20/Project11identity
+  and managed body independently read back CLOSED/COMPLETED/Done at
+  01:27:29.597097+05:30, digest241f5869...5266c. Owned episodeep_1189read back;
+  pre-existing21tracking pending remains separate. No target/source-master
+  edits, dependency install, camera/owner-instance control or publication.
+- 2026-11-08 / Original preservation correction:
+  Wrongly replaced the Neck Clearance shelf binding while adapting for TrickRoom.
+  Owner required a separate copy. Restored original binding and thumbnail;
+  default and original-copy-original switching retain514239triangles/12meshes.
+  Protected original native/GLB SHA-256 fingerprints match. TrickRoom demo
+  now binds the separate original-derived8814triangle smooth copy, not PS1.
+  Shared smooth normals avoid duplicated flat-corner vertex overhead; bounded
+  geometry reserves animation capacity.256pxlinear unquantized maps,22bones,
+  12actual facial controls and six clips survive. Source/actual animated buffers
+  734240/961600pass the smaller1Mbound and unmodified target/native/browser.
+  PS1 and prior PS1-derived demo files preserved. Guides and dedicated browser
+  cases corrected; new workstream21remote tracking settlement still pending.
+- 2026-11-08 / Low-poly/TrickRoom settlement:
+  Source/document links/eight-field TODO schema, all28deterministic contracts,
+  production build and whitespace pass. Existing high-detail Neck Clearance
+  actual six-motion/export/reimport regression also passes after the general
+  exporter fix; original native/GLB protected. Workstreams19/20 use newly
+  discovered issue18/19 and single Project11items. Exact mapped issue identities,
+  managed digests and membership independently guarded before completion writes.
+  Public-safe descriptions/backlinks retained; final independent remote receipts
+  and owned continuity complete the settlement without commit or deployment.
+- 2026-11-08 / Independent PS1 copy and actual TrickRoom derivative:
+  Requested low-poly copy reduces514239to3968triangles (99.228374percent),
+  retaining12roles/22bones, small visible neck and headset arrangement.
+  Collapse precedes skinning; disconnected sneaker details retain an honest
+  total budget. Fixed copied images retaining stale packed4Kbytes by explicitly
+  unpacking before resized PNG save/repack. Flat face flags/zero custom normals
+  did not make exported garments flat; actual numeric GLB/browser checks led
+  to explicit per-polygon loop normals, not a relaxed assertion.
+  Actual TrickRoom rejected the original embedded buffer48984560against10M
+  generic integer cap; owner's screenshot shows1M, separate from64MiBfile rule.
+  Derived3982triangle/11941vertex/13primitive copy has canonical22bone rig,
+  12nonzero blink/gaze/jaw/smile/brow targets, diffuse materials/two128pxmaps.
+  Shared images still produced redundant texture records; deduplicated by
+  source/sampler. Source718404bytes/buffer691504passes actual Profile1
+  without mapping, warnings or importer modification.
+  First animated buffer1027372exceeded screenshot bound; lossless redundant
+  animation key removal yields900656. Three loader strips canonical .L/.R;
+  export restores unchanged imported bone names on temporary copy only.
+  Final actual target accepts six clips, all facial deltas and finite samples.
+  Owned Studio bind/scripted live images inspected with zero callbacks/no camera.
+  Corrected capture API: worker frame is ModelPresentation, not an ndarray.
+  Both native/source/actual animated native reopens retain roles/geometry/
+  weights/22bones; six actions need fake users to survive save/reopen.
+  Two final Edge cases pass models/motions/export/reimport; nine shelf images,
+  older links/root-default/phone/no-preload pass. Watched preview writes can
+  race Vite reloads, so one-time authoring runs separately from qualification.
+  Original Neck Clearance fingerprints unchanged. Guides updated; tracking
+  and owned continuity settlement follows. No artistic/live-camera guarantee,
+  dependency installation, owner-instance control, commit/push or deployment.
+- 2026-11-08 / Rejected head replacement, slight original-neck copy and shelf previews:
+  Owner rejected the replacement head and requested a small neck-only copy of
+  Supplied Headphones instead. Removed the failed card/binding/generated folder
+  and its four derivative authoring scripts; the unchanged input archive remains.
+  Extended the existing neck25mm with596transition vertices. Upper head, hair,
+  eyes and both worn headset surfaces rise together; all12roles preserve
+  topology/weights/UV/maps and seven garment/shoe roles preserve coordinates.
+  Head pivot rises25mm; Neck lengthens. No recoloring or garment reshaping.
+  Four actual Edge cases pass final source, six motions, model-only portable
+  export/reimport, previous edition navigation, seven real96x96previews and
+  phone layout. Startup fetches one binary GLB, not every high-detail model.
+  One-time static generation reuses the existing viewer in separate owned
+  Edge processes after an initial seventh-page stall; no runtime renderer/loop.
+  Corrected initially low closeup framing and inspected actual final neckline.
+  Native/source/actual exported native reopen passes12surfaces/514239triangles/
+  22bones/normalized weights/embedded PBR and30motion samples. Full rigid
+  head/hair-headset intersections0; max follow error0.000233mm. Source49008344/
+  animated51914044bytes fit50MiB. Original source/native and source receipts
+  remain intact. Source/docs/eight-field TODO schema, all28Node contracts,
+  production build and whitespace pass. Stable discovery found no prior18
+  identity; issue17/singleProject11item independently preverified, synchronized
+  and read back CLOSED/COMPLETED/Done2026-11-08T21:47:24.074851+05:30.
+  Final managed SHA2566c69053ffdae53a67ef64c69ec0616616df750a59d32f1d94e98a6f2df0755c5.
+  Guides and owned continuity updated; significant ep_1182 exact-ID read back.
+- 2026-11-08 / Direct toolbar stand visibility:
+  Owner requested a hide option beside Frame lights. Added a pressed Stands
+  button through existing studio.setVisible and central UI synchronization;
+  actual lamps keep illuminating the model. Settings/reset/frame stay coherent.
+  Two Edge cases pass visibility, unchanged lighting, active-handle cleanup,
+  Frame lights restoration and390pxphone wrapping; actual toolbar inspected.
+  Reused14/issue13; no additional fixtures, renderer or model/source asset edits.
+- 2026-11-08 / Cached actual imported-model previews:
+  Owner requested model images instead of local-card diamonds. Reuse the
+  existing renderer for one96x96model-only image per successful import, with
+  independent lighting and ACES/sRGB conversion; cache only on retained entries.
+  Restore scene ownership/order and render state; release temporary targets/pass.
+  Focused coverage caught capture accidentally wired to installed loading rather
+  than the local picker; fixed the actual call site before qualification.
+  Six actual Edge cases pass previews and retained/batch/error/cancellation
+  behavior; two strengthened cases also pass phone/readback-failure coverage.
+  Valid rigs survive preview failure with visible warnings. Camera/target/root/
+  target state and both target disposals checked; switching never recaptures.
+  Desktop/phone and supplied514239triangle96x96live preview inspected, no page
+  errors. No extra renderer/loop, dependency/model edits, downloads or deployment.
+- 2026-11-08 / Separate supplied-headphone edition:
+  Owner rejects the authored headset and provides replacement geometry with
+  wearing/material references. Archived the five inputs without altering the
+  existing six-source receipt. Inspected the connected untextured151340triangle
+  source and real head/crown. Conforming pads to every hair spike distorted them;
+  instead retain rigid reduced cups, fit the arch and tuck contact-region hair.
+  Changed2855/22454hair vertices, maximum93.09mm on concealed long spikes; front
+  spikes protected, topology/weights/maps unchanged. Nine other roles unchanged.
+  New ivory/woven PBR roles embed2K/1K/512maps with over-under yarn detail.
+  Reopened native/source/actual animated export have zero full head intersections;
+  left/right/band seating measured independently from Head weights. All30motion
+  samples pass, max following error0.000221mm; actual five wearing views inspected.
+  Corrected initial camera framing, quadratic verification scan and reopened
+  Blender bone-helper scoping rather than weakening geometry/contact gates.
+  Source49,007,936bytes/export51,913,684bytes under50MiB; local cadence59.9FPS.
+  Two new plus five retained Edge cases pass paint/Undo/ownership/motion/export/
+  reimport/default/older links/settings. All28Node contracts/source/docs/build pass.
+  Seven source GLBs/four references and originals match receipts; previous
+  installed source hash and native original roles/UVs/packed images match.
+  New optional shelf/root default retains every earlier edition and fallback.
+  No exact likeness/owner approval, original-source edit, dependency install,
+  owner-tab download/control, private publication, commit/push or deployment.
+- 2026-11-08 / Compact, independently scrolling settings:
+  Owner requested a right-panel scrollbar, collapsed startup and less text.
+  Bound desktop columns to available viewport height with independent scrolling;
+  inspector wheel containment leaves canvas/camera/center unchanged. Native
+  details preserve control IDs, hidden rig groups and keyboard operation; long
+  descriptions/limits are optional help, not removed warnings or hidden errors.
+  Mobile uses a simple stacked page. Three new Edge cases and five retained
+  interaction cases qualify real default, scroll, keyboard, short/phone layout,
+  posing, lights, box and whole-model restoration. Initial fractional-pixel
+  bottom-focus clipping corrected with scroll padding/margins; dedicated cases
+  pass afterward. Legacy fixtures explicitly expose initially hidden rig groups
+  too, so later imports do not strand controls. Source/docs/schema/build pass;
+  private screenshots inspected. No runtime library, model/source asset changes,
+  dependency install, export/download prompt, user-tab/listener control or deploy.
+  New16maps to discovered issue15/Project11 item; same managed body and
+  CLOSED/COMPLETED/Done independently read back2026-11-08T19:41:56.184861+05:30.
+- 2026-11-08 / Owner-controlled model geometry removal:
+  Added per-root part/model/triangle/brush/smart/island selection, gold review,
+  modifiers/grow/shrink/invert, actual compact deletion and bounded undo/redo/
+  reset. Mesh/bone/pivot identities and raw normalized/interleaved skin/morph/
+  texture attributes survive. Multi-part replacement is atomic; empty roots
+  remain restorable while strict export omits empty mesh payloads without
+  deleting descendants/bones. Paint/light/pose operations exclude selection;
+  box recipes cannot reproduce cuts. Originals are untouched; holes, geometric
+  smart-selection/triangle-resolution limits and session-memory retention explicit.
+  Cached posed proxies/AABBs and reused gold indices avoid recurring skin scans/
+  allocation. Five new deterministic cases bring Node contracts to28; four
+  actual Edge geometry and three lighting cases pass, including real clicks/
+  keys/exports/reimport/empty/history/independent rigs. GLB primitive splitting
+  initially invalidated a test fixture/mesh-count assumption; corrected tests
+  follow imported meshes, not invented preserved multi-material ownership.
+  Source/docs/schema/build pass. Actual static subpath gold selection/delete/
+  Undo/rig+six-clip export validates;390pxmobile and actual screenshots qualify.
+  Owner cancelled a download prompt; explained local GLB export and reused the
+  previously saved qualification file rather than opening more download prompts.
+  All four installed GLB/native hashes unchanged. Matched Radeon780M headed
+  1920x1150page/1243x745canvas/DPR1 clear/217-facegold/gold/clear median16.7ms/
+  p95 16.8-16.9ms, about60FPS. Helper adds1geometry/2draws, warmed counts stable
+  and clear returns baseline; camera intervals scans0/shadows0, idle stops.
+  Actual initial pointerdown243ms versus warm13.2ms includes one-time pose/cache
+  work, not pointermove RAF/GPU latency. A capture microtask and final diagnostic
+  snapshot initially polluted measurement; corrected timer/counter boundaries.
+  New15maps to the same discovered issue14/Project11 item; final managed sync/
+  body/lifecycle/item independently CLOSED/COMPLETED/Done at
+  2026-11-08T19:29:04.674022+05:30; continuity recorded in its owned store.
+  No private publication,
+  user-tab/listener control, dependency install, commit/push or native authoring.
+- 2026-11-08 / Visible photographic light controls:
+  The owner could not tell where preset illumination came from. Added labeled
+  minimal tripod/diffuser markers to the actual key/fill/rim direction sources,
+  independent lamp/target XYZ handles/meters, shape/strength/power and all-off
+  including hemisphere/environment. Ambient room illumination is explicitly
+  separate; directional distance/diffusers are not physical diffusion simulation.
+  Shared low-poly geometry, local labels and unlit surfaces add372triangles/
+  15draws, no fixture shadows or new shadow light. Guides do not intercept
+  model picks; light editing detaches for paint/model switches; root-only
+  GLB excludes the whole rig. Real view review tightened source positions
+  without changing direction and improved stand contrast/mobile toolbar wrapping.
+  Seven actual Edge cases pass, including real pointer lamp/aim drag and
+  unchanged camera, rendered blackout, power preservation, resource ownership,
+  zero static skin scans/shadow passes, fresh moved-light shadows and idle stops.
+  Initial drag/resource assertions used object origins/unwarmed lazy uploads;
+  corrected evidence measures visible geometry and stable warmed ownership.
+  Production harness corrected a guessed mood key/hash-switch assumption.
+  Static subpath controls/export and actual character/box/mobile review pass.
+  Alternating shown/hidden twice with identical current-model camera/canvas/
+  GPU gives16.7msmedian/16.9-17.0msp95, approximately60FPS on this Radeon780M.
+  Source/docs/schema/build pass; no new Node run, dependency installs, asset
+  edits, user-tab/listener control, commit/push or public deployment.
+  New bounded14workstream maps to discovered issue13/Project11 item; no
+  reference05reopening. Same managed issue/item/body independently read back
+  CLOSED/COMPLETED/Done at2026-11-08T18:54:04.022934+05:30; owned continuity
+  retains the private actual measurements/screenshots and earlier milestones.
+- 2026-11-08 / Multiple local GLBs, separate shelf ownership:
+  The single-file picker now accepts a batch. Snapshotting/resetting the file
+  list and decoding sequentially retains a distinct root/session for each valid
+  file, even duplicate names, without merging objects or concurrently decoding
+  the whole selection. Each success opens in turn; the last remains active.
+  Batch-owned installation refreshes its sequence, while a user selection/new
+  batch cancels only unfinished work and disposes stale decoded results.
+  Per-file failures remain visible in the final summary; one malformed file
+  does not discard valid siblings. Existing 50 MB/self-contained checks remain.
+  Seven focused Edge cases exercise independent rigs/edits/clips/removal,
+  mixed failures, cancellation, single-file preservation and rigged exports.
+  A first test invocation matched no tests because Windows file paths are
+  regex selectors; title filtering resolved that command issue, not a code bug.
+  Source/docs/schema/build pass. Actual production-subpath batch adds two
+  rigged cards and switches correctly, with no page errors/external requests;
+  actual screenshot inspected. Usage/architecture and existing04/index updated.
+  Existing issue3/Project11 were independently reopened In Progress, not
+  duplicated; same managed description/issue/item independently read back
+  CLOSED/COMPLETED/Done at2026-11-08T18:32:53.045651+05:30.
+  No geometry/maps/rig assets changed, dependency install, user-tab/listener
+  interference, commit/push or public deployment.
+- 2026-11-08 / Measured high-detail frame bottleneck:
+  Reported roughly10FPS reproduced at6-7.5FPS in an owned headed hardware-backed
+  Edge page. With467153skinvertices, unconditional sphere scans consumed about
+  130ms/frame; selected-hoodie exact boxes added32ms. Renderer submission was
+  about0.6-0.7ms, not a GPU completion timer. Thus reducing model quality or
+  changing drivers would not fix the observed CPU path.
+  Replaced repeated vertex skinning with cached bone-space influence boxes,
+  transformed/unioned per dirty pose; convex blend containment and floating-point
+  margins keep culling/picking safe. Morph/non-convex inputs retain exact bounds.
+  Selection follows pose envelopes instead of rescanning during orbit. Static
+  directional shadows are reused; animation/light direction/wireframe/model
+  changes explicitly refresh them. Full486743triangles, maps, rig and assets
+  unchanged. Matching orbit/selected/walking medians16.7ms/p95<=16.8ms, about60FPS.
+  Twenty-four browser cases and23Node contracts pass, including14014590actual
+  current-model vertex checks across30samples/sixmotions, shadows, idle, paint,
+  downloads, rig/export and retained shelf behavior. Inspected actual front;
+  all four installed delivery hashes remain exact. Initial idle baseline still
+  contained slow damping, not evidence of an idle loop; optimized settled idle
+  is0renders. Initial model/clip sampling and paint/export spikes are distinct
+  remaining costs, not hidden universal performance or aesthetic claims.
+  Exact final measured source fingerprints and baseline GPU/canvas/DPR/count
+  match. check/schema/build/actual production/fallbacks/expected404/live4173
+  pass; original before and initial after receipts are retained separately.
+  Public guides/13/index and owned records updated. One discovered issue12/
+  Project11item independently CLOSED/COMPLETED/Done read back at
+  2026-11-08T18:14:40.005670+05:30; exact managed digest retained in sync state.
+  Same identities/human outside text/other workstreams preserved. Owned full
+  offload/readback and checked publication qualify continuity separately from
+  runtime, asset qualification and public-site deployment.
+  No user-tab/listener interference, asset rebake, commit/push or deployment.
+- 2026-11-08 / Reference-led headset and actual head contact:
+  Owner close view exposed53-92mm cushion/head gaps after rigid Head-following
+  qualification. Reopened12/same issue11; preserved the entire bad-fit delivery.
+  Supplied Cream Headphones Model Sheet guides ivory#e4d6c6 rectangular bevels,
+  charcoal#302b2b woven cushions, short sliders and segmented padded band.
+  Real Body/Hair rays seat32native rim points with1.5mm compression. Tilted
+  planar caps remain distinct from conforming cushion seats. Deterministic
+  random grain replaces coherent cream wave patterns, preserving garment maps.
+  Close sides exposed band/hair overlap; sparse later browser rays passed but
+  exact native BVH caught36intersections at a narrow left hair spike. Increased
+  bounded lateral band bulge, leaving slider endpoints/head contact unchanged;
+  final master/source/download/reopened animated native pass zero upper-cream-
+  band/hair intersections. Motion rays use bind-space head triangles to avoid
+  raised arms masquerading as the head. All30contact/waist motion samples pass.
+  Source/download independently exercise12contacts per side,210mmheight/
+  150mmdepth and146upper-band samples. Inspected final close front/left/right
+  and actual production image. Four final source/animated/native deliveries
+  byte-verified before installation; source47254128bytes/download50400540bytes
+  validate0errors, unchanged50MiB gate. Both installed browser cases, paint/
+  undo/retention/reimport, check/21Node/build and production/default/reload/
+  deeplinks/older/partial/bare/expected404/live4173 pass. Existing shader/bundle
+  advisories retained; guard/test-selector errors corrected before success.
+  Six originals and all earlier recovery receipts still hash-match. Updated
+  guides and owned continuity; same default/shelfkey/rig and original hair.
+  No exact-reference/aesthetic acceptance, arbitrary cloth certificate, new
+  issue/card, user-tab/listener interference, commit/push or public deployment.
+  Same issue11/Project11 item independently readback CLOSED/COMPLETED/Done at
+  2026-11-08T17:45:22.740237+05:30. Final managed digest retained in sync receipt;
+  outside human text, other workstream states and object identities preserved.
+- 2026-11-08 / Updated Hoodie waistband and head-bound headphones:
+  Preserved all four old deliveries/maps/receipts in a separate before-fit
+  recovery and authored from that native master, not the mutable live file.
+  Measured944intersectionpairs; reduced only the upper cargo envelope with15mm
+  clearance, changing2732vertices while all geometry below0.80m stays exact.
+  Initial Run check caught raised upper-thigh collisions; blended cargo weights
+  into Hips over0.67-0.83m and matched the hoodie hem. All30lower-torso samples
+  across six actual browser-exported motions now have0intersections. Broader
+  measurements retain relaxed sleeve/trouser contacts, not a universal cloth
+  certificate. Headphone shell/cushions add592triangles with rigid Head weights;
+  actual posed attachment error<=1.20e-7m. Existing authored band/sliders/faceted
+  cups/pads and retained blueprint/render were references, not a supplied GLB.
+  Fixed missed explicit cap triangulation before tangents. An oversized4K
+  headset atlas exceeded50MiB; used appropriate2K/1K maps without relaxing the
+  importer, preserving garment/body4K/2K maps. New current486743triangles/12roles/
+  22bones; source45351364bytes and actual animated48475076bytes validate0errors.
+  Viewed actual Edge front/back/left/iso. Headphone paint/undo/retention, both
+  installed edition regressions and native source/master/animated reopen pass;
+  source/download regressions check rigid Head and common-Hips waistband.
+  Source/docs/21Node/build/production-subpath/reload/deeplinks/olderfallback/
+  partial/bare/expected404/live4173 pass. All six original archives, older
+  repaired/recovery deliveries and before-fit four hashes still match. Same
+  shelf key/defaultdark/T/older models, no new card, user-tab/listener control,
+  exact-reference/aesthetic claim, commit/push or public deployment.
+  New stable12identity discovered once as issue11/Project11item; same managed
+  description/lifecycle/status independently verified CLOSED/COMPLETED/Done
+  at2026-11-08T15:27:53.548134+05:30. No duplicate or changed earlier issue.
+- 2026-11-08 / Removed three unwanted shelf cards:
+  Owner screenshot selected clean-shaven Zanark, thin-beard Zanark and Meet Ari.
+  Removed their actual DOM controls and obsolete selection wiring, not model
+  sources or original files. Shelf base is one box; optional cards/imports add
+  to the count. Removing the active file-picker import returns to the box.
+  Updated Hoodie remains the root default; shared Ari motions/legacy links
+  and per-model paint/rig state remain intact. All 22 affected Edge cases pass
+  across broad and focused corrective runs: corrected test-only hash-navigation
+  and null-box-rig assumptions. check/21Node/build passed; actual production/
+  bare/partial/live4173 show5/1/3/5cards, absent deleted controls and no page errors
+  or remote requests. Reviewed the actual production image. Removed regression
+  copying into the installed animated delivery; all source/archive and prior
+  delivery/recovery hashes still match. Updated existing workstream04/issue3,
+  guides and owned continuity; no duplicate issue, rebake, user-tab/listener
+  interference, commit/push/public deployment or aesthetic claim.
+- 2026-11-08 / Separate updated-hoodie edition and verified original archive:
+  User supplied one new T-pose hoodie and requested another model plus retained
+  source copies. Prior derivatives existed, but a dedicated all-input archive
+  was not present; now six supplied GLBs are copied byte-for-byte into ignored
+  source-models with readback hashes, leaving Downloads untouched. Inspected
+  the actual new source:73448vertices/146932triangles, single T-pose garment.
+  Used its whole mesh, scale0.62/translation, not the older sleeve warp/cutters.
+  Rejected jagged coordinate-mask drawstring colors; reused crease-aware face
+  connectivity to label complete ecru cords. Shared rig and independent PBR
+  bake yield486151dressedtriangles/tenroles/22bones/max4weights. Corrected final
+  authoring-report tangent count capture; new source needs zero tangent repairs.
+  New optional card/root preference/deep link preserve old explicit links and
+  per-root paint state. Actual twoEdgecases pass paint/undo/motion/export/
+  reimport; source and actual43468596byte sixclipdownload validate0errors.
+  Blender opens allnewmaster/GLBs, saves/reopens animatednativeT and verifies
+  six deforming actions plus moving garment roles in Walk/Run. check/21Node/
+  build/production-subpath/root/reload/oldfallback/bare/expected404/live4173 pass.
+  Actual source42199980bytes; four-delivery receipts retained. All six source
+  archives and prior assembly/recovery deliveries independently hash-match.
+  Inspected actual textured front/iso and native Walk/Wave. Existing watcher
+  EBUSY during download-copy and shader/bundle advisories retained honestly.
+  No usertab/listener interference, commit/push/publication or aesthetic/cloth
+  collision claim. Workstream05/reference likeness remains unfinished.
+- 2026-11-08 / Closed hoodie sleeve repair after owner screenshots:
+  The previous assembly's technical checks missed visible triangular underarm
+  webbing. The connected lowered-sleeve warp pulled sleeve undersides too low.
+  Source measurement guided actual curved Boolean cuts, removing both wings
+  and constructing closed elliptical sleeve bottoms/rounded armpits. Rejected
+  the first flat stepped cut; skin-colored caps were cutter material inheritance,
+  fixed by explicitly assigning charcoal cotton. Recomputed normals, weights
+  and full portable maps before installing a separately authored candidate.
+  Preserved prior source/native/animated deliveries and receipts privately.
+  Repaired hoodie43251vertices/86530triangles/zero native boundary edges;
+  dressed425749triangles/tenroles/22bones/max4weights. All source hashes unchanged.
+  Actual browser export found seven zero Mikk tangents at near-collinear UV
+  corners; used prior Studio normal-orthogonal unit-basis method, preserving
+  topology/UVs/weights. Repeated focused Edge case passes paint/undo/retention,
+  moving skin and actual animated export/reimport. Source and downloadedGLB:
+  0errors/10parented-skinwarnings/0infos/explicit tangents. New geometric checks
+  reject old sleeve minima1.0838/1.0285m and accept1.1786/1.1800m in both bands.
+  Source39263776bytes, actual animated40571452bytes. Blender reopens master
+  and bothGLBs, verifies full hidden guide/maps/weights; regenerates and
+  reopens animated nativeT. Allsixactions deform; every hoodie/cargo/sneaker
+  role moves in Walk/Run. Inspected actual textured front/isometric and native
+  Walk/Wave/Run contact. check/21Node/build pass, as do production-subpath/
+  reload/deeplinks/assembly-absent/bare/expected404fallback. Live4173serves new
+  triangle count, listenerPID9532and usertab preserved. Actual cuts, not a
+  detached/restitched-sleeve workflow. No arbitrary cloth collision or exact
+  likeness/aesthetic approval claim;05staysopen, no commit/push/deployment.
+  Guarded10tracking independently discovered issue9 and its Project11item,
+  read back CLOSED/COMPLETED/Done with exact managed digest, retained receipt
+  and local backlinks. No duplicate card or private model/reference upload.
+- 2026-11-08 / Modular assembled character and installed startup default:
+  Combined supplied body, negative-X left/front hoodie component only, cargos
+  and paired sneakers as an independent third Urban Beat edition. Kept all
+  originals and earlier editions. Actual source inspection and measured fit
+  drove a sleeve warp into body T-pose, independent garment proportions and
+  depth alignment. First envelope bent the hem and exposed internal anatomy;
+  refined arm-only warp/depth and culled covered dressed-body faces. The native
+  master preserves full41772vertex weighted body as a hidden source guide,
+  deliberately not in dressed GLB or animated native. Foreground hair depth
+  probes corrected skin/eye labels. No headphones supplied/added in this task.
+  Final427259triangles/tenroles/22bones/max4normalizedweights, unique atlas,
+  4Kbase/2Knormal/roughness and explicit tangents. No tangent repair required.
+  All four source hashes unchanged. Actual browser animated40.62MBdownload
+  has sixclips/0errors/10parented-skinwarnings/0infos, no stage/guide.
+  Root defaults to assembly only when installed; explicit#box preserves box
+  reload and all older deep links still work. Missing/failed asset preserves
+  usable baseline and visible error. Source/docs/21Node/build/newEdgecase
+  plus separate19existing Edgecases pass. Actual production-subpath/default/
+  reload/deeplinks/assembly-absent/bare and injected404paths pass; no pageerrors,
+  unexpected HTTP or external requests. A helper's fragment-only navigation
+  was corrected to real distinct startup navigation; no app router added.
+  Actual existing4173root confirmed in an owned browser, usertab untouched.
+  Blender4.5.14 imports both GLBs, reopens authoring/nativeanimated, verifies
+  maps/weights/hierarchy/fullguide and allsixactions deform evaluated skin.
+  Every hoodie/cargo/sneaker surface moves in sampled Walk/Run. First native
+  floor assertion measured auto-selected animation; clear action/NLA and
+  reset pose before checking bind bounds. A transient Windows download-copy
+  watcher EBUSY and existing shader/bundle advisories are not hidden.
+  Reviewed actual textured browser T-pose and native Walk/Wave/Run contact.
+  Baggy reshaped sleeves, no individual fingers/facial rig, cloth/contactIK
+  or arbitrary-extreme intersection guarantee. Fitting is not exact reference
+  reconstruction or user aesthetic approval.05remainsopen; no commit/push/
+  deployment or private model/reference upload.
+  Guarded09tracking created actualissue8/Project11item, independently read back
+  CLOSED/COMPLETED/Done. Retained IDs/digest/receipt and local backlinks;
+  source projection excludes backlink metadata, preserving the verified body.
+- 2026-11-08 / Owner surface paint and independent Studio copy:
+  Added surface-local UV/world-distance brush painting, role recoloring and
+  per-root canvas/TextureSource ownership. Shared atlas pixels remain shared;
+  posed triangles/facing constrain strokes but are not perfect occlusion.
+  Captured pointer gestures avoid orbit/selection; animation pauses and rig
+  changes exit paint. Exact tiled undo/redo/reset is bounded12operations/32MiB,
+  retaining one oversized operation. GLB download is the only persistence.
+  Final role-fill wording explicitly discloses shared/mirrored UV effects.
+  Studio remains an independent optional card: planar cleanup reduces112208
+  triangles to102580, weighted creases sharpen shading, portable4Kcolor/2K
+  normal/roughness maps add cloth/canvas/suede/ivory/rubber detail. Original
+  rigged/native/source bytes stay unchanged. Both editions keep22bodybones,
+  pausedTstartup and six Ari motions. Explicit Detail lighting is viewer-only.
+  First cloth bump was coarse/hair shiny: reduced weave strength/roughened
+  hair before final baking/review. Tangent export on planar n-gons logged a
+  warning despite exit0. Triangulated before baking/export; one near-collinear
+  UV corner still produced zero tangent. A sub-texel UV trial did not fix it;
+  final pipeline preserves UVs and supplies one orthogonal unit basis for
+  that undefined corner. Actual final downloads have tangents and0errors/
+  10parented-skin warnings, not20warnings or an invalid zero tangent.
+  21Node pass; full19Edge initially17pass/twooldfixed-count failures. Dynamic
+  optional counts fixed both Zanark cases and both passed on rerun. Final
+  affected two paint/Studio cases pass: actual strokes, exact pixels/history,
+  retention/isolation, painted GLB roundtrip and real deformation. An early
+  async original-load assertion now waits for its actual title.
+  Actual final production-subpath and asset-absent builds pass without page/
+  HTTP/external-request failures; own helper processes close. Native Blender
+  imports both final GLBs, verifies materials/packed maps/normalized max4weights,
+  saves/reopens animated.blend and all six actions deform evaluated skin.
+  Reviewed final actual production viewport and refined native views.
+  Source silhouette remains supplied geometry, not an exact reference rebuild.
+  Actual issue7/Project11 were independently read back CLOSED/COMPLETED/Done;
+  retained exact IDs/digest and local backlinks. No aesthetic approval, public
+  asset publication, commit/push/deploy.05open.
+- 2026-11-08 / Supplied-avatar weighted rig and reported color repair:
+  User identified headphone ivory on hair, shoe taupe on cargo cuffs and
+  chestnut/charcoal mixing at the back collar. Earlier numerical/whole-model
+  qualification did not establish satisfactory detail placement.
+  Overlapping global position masks caused semantic misclassification;
+  increasing texture resolution alone could not fix it. Replaced them with
+  crease-weighted connected-surface labels, then interpolated winning-role
+  fields to cut inside triangles without blending palette colors. An actual
+  intermediate render still had a jagged cup border; confined a smooth cap
+  mask to the hardware and rebaked before requalification.
+  Authored22body joints using existing Ari role names, heat-derived body
+  weights and explicit Head/foot/toe ownership. All56096native vertices have
+  normalized weights with at most4influences. Original112208triangles, bind
+  positions/bounds/centered origin and original source SHA remain unchanged.
+  Kept prior unrigged derivatives; the same optional shelf now loads rigged
+  source in paused T-pose and automatically offers six Ari motions.
+  Actual Edge plays/scrubs all six, exports/reimports weighted six-clip GLB
+  and deforms its skin. Native Blender reopens authoring and animated projects;
+  imported actions all change evaluated vertices, including Walk0.583m.
+  Full decoded4Kpixels match development and production downloads. Validator
+  0errors/1parented-skin warning for native source;0errors/10for browser splits.
+  A qualifier initially counted Blender's bone-display Icosphere as asset
+  geometry; excluded actual pose_bone.custom_shape objects, not arbitrary
+  meshes. A private range-control probe rejected a floating-point timestamp
+  beyond its millisecond step; formatted the probe time, not the application.
+  Source/docs/18Node/build/twoaffected Edge cases and separate production/
+  asset-absent paths pass; own helper processes close. Reviewed the final
+  three boundary close-ups and actual T-pose/native Walk/Wave contact sheet.
+  Hands move as a unit: no individual fingers/facial rig, cloth/contact IK
+  or polished extreme-pose/retopology certification. No aesthetic acceptance
+  or exact-reference claim;05/issue4 remains open. Private assets stay local.
+  New07has its own actual issue6/Project11identity, separate from completed06.
+  No commit, push, source/reference upload or public-site deployment.
+- 2026-11-08 / Supplied-avatar finishing and installed private shelf:
+  Preserved the supplied closed mesh, original positions/bounds/T-pose and
+  source bytes. Added smooth/sharp normals, UVs, ten named PBR roles and one
+  embedded4Kimage. Whole-face material masks made jagged color boundaries;
+  baking spatial masks into the UV image removed that triangle limitation.
+  Native surface-depth probes prevented the front hair from becoming skin.
+  Corrected an empty Blender scene's missing world and relative output paths;
+  Python failures now produce nonzero exit codes. No remeshing/decimation.
+  Added optional Urban Beat through retained-root ownership, lazy validated
+  loading, stale-result disposal, direct startup URL and installed-card counts.
+  File-picker imports remain session-only; this installed file reopens on
+  reload. Bare builds omit it; included private files are not publication-safe.
+  The first retained-import regression assumed four initial cards. Replaced
+  fixed counts with observed baseline changes; that case then passed.
+  Native reimport caught the browser exporter silently reducing4Kto2K.
+  Raised its cap to4096and asserted actual downloaded PNG dimensions.
+  Geometry fingerprints, decoded4Kpixels and original source SHA256 agree.
+  Native .blend reopening and three GLB imports confirm packed texture/UVs/
+  ten materials/no armature. Standard material splitting changes object count,
+  not triangles. Final GLBs have0validator errors/warnings/info. Source/docs/
+  18Node/build and installed-avatar download regression pass; both new private
+  browser cases executed. Separate production-subpath and asset-absent builds
+  select/reload/download/reimport or explicitly report absence, preserving a
+  usable room without external HTTP/page errors/failed requests. Own helper
+  server/browser closed. Inspected actual final production shelf.
+  No rig added, exact likeness promised, aesthetic approval inferred, asset
+  publication, commit/push or deployment. Workstream05/issue4 stays unfinished.
+- 2026-11-08 / Reference-character revisions, not likeness approval:
+  Authored independent clean/bearded 52-bone variants with articulated fingers,
+  nine semantic skins and embedded face/cloth maps. The user rejected the first
+  visual result. Reworked silhouette, hair, hood, pockets, fabric and shoes
+  against private multi-angle comparisons rather than treating moving vertices
+  as fidelity. Corrected reversed pocket lean/hidden pocket panels and excessive
+  lace height. Workstream05/issue4 remains open/In Progress.
+  Added dark startup with sun/moon control semantics and paused T-pose for
+  authored humans only; retained/imported models keep existing state behavior.
+  Native Blender4.5.14 imports both variants: one armature/52bones/nine weighted
+  meshes/52groups each/thirteen materials/six actions. Evaluated walk changes
+  vertices by about0.650m. Actual returned GLBs play/scrub in Edge with52bones,
+  six original plus six adapted Ari clips;0validator errors/9parented-skin
+  warnings. Private images/reports/reference files stay outside publication.
+  Source/docs/TODO checks,18Node cases,build and15Edge cases pass; final
+  visibility-only cleanup reran18Node/build/twocharacter browser/native return.
+  Removed belt loops/buckle protruding through cloth and lowered the bright
+  headband crown beneath the hair after reviewing actual renders.
+  No exact reference match, aesthetic acceptance, commit/push or deployment.
+- 2026-11-08 / Imported shelf and reusable Ari motion:
+  Removed lilac/ink shelf shortcuts, retained the box color picker and added
+  session-local imported cards/count/removal. Application owns retained roots
+  and RigSessions; switching pauses/detaches instead of disposing them. Clips,
+  edits, maps, speed/loop and paused time survive. Reload still clears memory;
+  GLB download is the explicit persistence path. Safe textContent filenames and
+  separate IDs preserve duplicate imports without injecting HTML.
+  Canonical Ari source motions now adapt as six Ari / clips on compatible rigs,
+  automatically when mapped or by the visible action after manual mapping.
+  Existing embedded clips remain; library names are a reserved replaceable set.
+  Anatomical rest directions compensate T/A poses; semantic forward kinematics
+  and baked major-joint position tracks support independent thighs and feet.
+  Pose presets/direct generation retain stricter chain requirements.
+- 2026-11-08 / Why numerical motion was not enough:
+  Initial independent-foot comparison sampled between baked keys and wrongly
+  demanded exact arc following from linear position interpolation. Baked keys
+  now assert tight agreement; midpoint deviation is separately bounded below
+  4mm for the human-derived Walk/Jump/Dance fixture, not promised universally.
+  Raw dotted Robot bone names were also sanitized by GLTFLoader; corrected
+  browser selectors to real imported labels. Actual visual review then found
+  the robot sideways despite finite/changing tracks. Recovered joint world binds
+  using mesh.matrixWorld * inverse(mesh.bindMatrix) * inverse(boneInverse),
+  preserving its100x mesh scale and axis conversion. Added transformed-root,
+  upright external stance and actual skin deformation assertions.
+- 2026-11-08 / Shelf/motion qualification:
+  16Node contracts and13actual Edge cases pass without skips. External robot
+  retains14original clips/morphs plus6Ari clips; duplicate imports, retained
+  edits/maps/timeline, removal and manual unknown-name mapping are exercised.
+  Shared-motion GLB has0errors/4parented-skin warnings/2informational degenerate
+  triangle-accessor notices; preserved fixture geometry is not rewritten.
+  Existing native Blender evidence belongs to03; no new native run is claimed.
+  Source/docs checks and~770kB/199kBgzip production build pass; final subpath
+  delivery/animation/file evidence is recorded separately under.local.
+  Source remains local/uncommitted/unpushed; no public-site deployment.
+- 2026-11-08 / Shared-motion delivery record:
+  Actual production-subpath download/reimport also animates the returned skin;
+  no page errors, failed responses or runtime external HTTP requests. Bounded
+  server closes. Refreshed README images show the actual two-entry starter
+  shelf and imported shared-motion example. Workstream04 maps to issue3 and
+  actual Project11item; final body/state/status readback is retained alongside
+  earlier per-workstream timestamps. Own continuity is refreshed separately.
+- 2026-11-08 / Rigging and native interchange:
+  Built original Ari:22bones, normalized real skinning, lathed shirt, capsule/
+  ellipsoid body and five named PBR materials. Added five poses, skeleton/joint
+  overlays, bind-relative rotations, constant saved-pose clips, six sampled
+  motions, playback/pause/seek/step/speed/loop and playing-clip crossfade.
+  Import retains embedded clips/morph tracks; export uses SkeletonUtils.clone
+  plus UUID target rebinding and explicit all-clips/current-posed-rig modes.
+  Major-joint world-delta transfer aligns anatomical frames/rest orientations
+  and scales hip translation; no claim of universal retargeting/foot IK.
+- 2026-11-08 / Rigging failures and executed evidence:
+  External CC0 RobotExpressive plays/re-exports14clips and morphs. Its independent
+  feet correctly block generated target motion, but recognized source motion
+  transfers to Ari. Standard target hierarchy checks are not relaxed to pretend
+  unsupported rigs work. Multi-material GLB primitives can become multiple
+  Three skinned meshes/skins; test joint/pose invariants rather than assuming
+  a fixed reimport mesh count. Consolidated original material groups tofive.
+  Found existing Blender4.5.14 through prior-session evidence after foundation
+  PATH checks missed it. Actual import:1armature,22bones,1mesh,22groups,5materials,
+  6actions; evaluated walk changes vertices0.785659m. Its six-clip GLB returns
+  and plays on the page. Excluded Blender-generated custom bone-shape Icosphere
+  from asset assertions/export. Fixed zero-weight nonzero joint slots; remaining
+  parented-skin warning is explicitly disclosed for both Ari/Blender outputs.
+- 2026-11-08 / Rigging qualification and handoff:
+  Source/docs checks,13Node deformation/transport/clone/mapping cases and11real
+  Edge cases pass without skips; box workflow retained. Production763kB/196kB
+  gzip advisory retained. Actual production-subpath playback has no failed
+  responses/pageerrors/externalruntimeHTTP. Desktop/poses/dark/phone inspected;
+  no user aesthetic approval inferred. README embeds actual Ari capture and
+  linked rigging/Blender guides explain compatibility, export and persistence.
+  Workstream03mapsissue2andactualProject11item, separate fromfoundationissue1.
+  Local rigging edits remain uncommitted/unpushed; no public-site deployment.
 - 2026-11-08 / Foundation publication authorization:
   User explicitly requests "first add commit and push" before the newly
   requested rigged-human, pose, animation and imported-rig implementation.

@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f5f4ef" />
+    <meta name="theme-color" content="#202225" />
     <meta name="description" content="Model Room. A shared workbench for your ideas and agent-authored 3D models. Inspect, refine and take them into Blender." />
     <link rel="icon" type="image/svg+xml" href="./logo.svg" />
     <title>Model Room - A little space for big ideas</title>
@@ -17,7 +17,7 @@
       </a>
       <div class="topbar-center"><span class="live-dot"></span> Local workspace <span class="separator">/</span> <span>Untitled collection</span></div>
       <div class="header-actions">
-        <button id="theme" class="icon-button" aria-label="Switch to dark theme" title="Switch theme"><span id="theme-icon" aria-hidden="true">&#9789;</span></button>
+        <button id="theme" class="icon-button" aria-label="Switch to light theme" title="Switch theme"><span id="theme-icon" aria-hidden="true">&#9728;</span></button>
         <button id="help-open" class="quiet-button">How it works <span aria-hidden="true">&#8599;</span></button>
       </div>
     </header>
@@ -27,23 +27,38 @@
         <div class="section-eyebrow">THE WORKBENCH <span>01</span></div>
         <h1>A place to<br />shape things<span class="accent">.</span></h1>
         <p class="intro">You bring the idea.<br />Your agent brings it to life.</p>
-        <div class="library-heading"><h2>On the shelf</h2><span class="count-pill">3 studies</span></div>
+        <div class="library-heading"><h2>On the shelf</h2><span class="count-pill" id="shelf-count">1 model</span></div>
+        <div id="edition-switch" class="player-modes" role="group" aria-label="Model editions" hidden>
+          <button id="shelf-original" type="button" aria-pressed="true">Originals</button>
+          <button id="shelf-fit" type="button" aria-pressed="false">Joint fit</button>
+        </div>
+        <div id="fit-models" hidden></div>
+        <button id="trickroom-zanark-chibi-ink-model" class="model-card human-card" aria-pressed="false" hidden><img class="shelf-preview" alt="" width="96" height="96" hidden /><span><strong>Zanark / Ink</strong><small>Black hoodie / grey outlines</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span></button>
+        <button id="trickroom-zanark-chibi-model" class="model-card human-card" aria-pressed="false" hidden><img class="shelf-preview" alt="" width="96" height="96" hidden /><span><strong>Zanark / Chibi</strong><small>Crayon / no mouth</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span></button>
+        <button id="chibi-cat-model" class="model-card human-card" aria-pressed="false" hidden><img class="shelf-preview" alt="" width="96" height="96" hidden /><span><strong>Chibi Cat</strong><small>Round glasses / sunshine hoodie</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span></button>
+        <button id="trickroom-zanark-model" class="model-card human-card" aria-pressed="false" hidden><img class="shelf-preview" alt="" width="96" height="96" hidden /><span><strong>TrickRoom<wbr>ModelZanark</strong><small>Expressions / no mouth</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span></button>
+        <button id="trickroom-zanark-mouth-model" class="model-card human-card" aria-pressed="false" hidden><img class="shelf-preview" alt="" width="96" height="96" hidden /><span><strong>TrickRoom<wbr>ModelZanark</strong><small>Expressions / mouth</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span></button>
+        <button id="trickroom-zanark-retro-model" class="model-card human-card" aria-pressed="false" hidden><img class="shelf-preview" alt="" width="96" height="96" hidden /><span><strong>Zanark / Retro</strong><small>Faceted / no mouth</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span></button>
+        <button id="trickroom-zanark-retro-mouth-model" class="model-card human-card" aria-pressed="false" hidden><img class="shelf-preview" alt="" width="96" height="96" hidden /><span><strong>Zanark / Retro</strong><small>Faceted / mouth</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span></button>
+        <button id="zanark-signature-model" class="model-card human-card" aria-pressed="false" hidden><img class="shelf-preview" alt="" width="96" height="96" hidden /><span><strong>Zanark / Signature</strong><small>Full body / TrickRoom rig</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span></button>
+        <button id="trickroom-demo-model" class="model-card human-card" aria-pressed="false" hidden><img class="shelf-preview" alt="" width="96" height="96" hidden /><span><strong>TrickRoom-DemoModelRoom</strong><small>TrickRoom rig / facial controls</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span></button>
+        <button id="urban-ps1-model" class="model-card human-card" aria-pressed="false" hidden><img class="shelf-preview" alt="" width="96" height="96" hidden /><span><strong>Urban Beat / PS1</strong><small>Low-poly facets / pixel textures</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span></button>
+        <button id="urban-neck-clearance-model" class="model-card human-card" aria-pressed="false" hidden><img class="shelf-preview" alt="" width="96" height="96" hidden /><span><strong>Urban Beat / Neck Clearance</strong><small>Original head / slightly longer neck</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span></button>
+        <button id="urban-supplied-headphones-model" class="model-card human-card" aria-pressed="false" hidden><img class="shelf-preview" alt="" width="96" height="96" hidden /><span><strong>Urban Beat / Supplied Headphones</strong><small>Ivory headset / woven cushions</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span></button>
+        <button id="urban-updated-hoodie-model" class="model-card human-card" aria-pressed="false" hidden><img class="shelf-preview" alt="" width="96" height="96" hidden /><span><strong>Urban Beat / Updated Hoodie</strong><small>New supplied hoodie / humanoid rig</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span></button>
+        <button id="urban-expressions-model" class="model-card human-card" aria-pressed="false" hidden><img class="shelf-preview" alt="" width="96" height="96" hidden /><span><strong>Urban Beat / Expressions</strong><small>Original detail / facial controls</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span></button>
+        <button id="urban-assembly-model" class="model-card human-card" aria-pressed="false" hidden><img class="shelf-preview" alt="" width="96" height="96" hidden /><span><strong>Urban Beat / Assembled</strong><small>Fitted separate parts / humanoid rig</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span></button>
+        <button id="urban-avatar-model" class="model-card human-card" aria-pressed="false" hidden><img class="shelf-preview" alt="" width="96" height="96" hidden /><span><strong>Urban Beat</strong><small>Rigged local avatar / T-pose</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span></button>
+        <button id="urban-studio-model" class="model-card human-card" aria-pressed="false" hidden><img class="shelf-preview" alt="" width="96" height="96" hidden /><span><strong>Urban Beat / Studio</strong><small>Sharper facets / detailed PBR</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span></button>
         <div class="model-cards" role="group" aria-label="Cardboard box studies">
           <button class="model-card active" data-preset="kraft" aria-pressed="true">
-            <span class="mini-box kraft" aria-hidden="true"><i></i><b></b></span>
+            <img class="shelf-preview" alt="" width="96" height="96" hidden />
             <span><strong>The everyday box</strong><small>Kraft paper / original</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span>
           </button>
-          <button class="model-card" data-preset="lilac" aria-pressed="false">
-            <span class="mini-box lilac" aria-hidden="true"><i></i><b></b></span>
-            <span><strong>A softer delivery</strong><small>Lilac / color study</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span>
-          </button>
-          <button class="model-card" data-preset="ink" aria-pressed="false">
-            <span class="mini-box ink" aria-hidden="true"><i></i><b></b></span>
-            <span><strong>After hours</strong><small>Ink / color study</small></span><span class="card-arrow" aria-hidden="true">&#8599;</span>
-          </button>
         </div>
-        <label class="import-button" for="model-file"><span aria-hidden="true">+</span> Open a local .glb<input id="model-file" type="file" accept=".glb,model/gltf-binary" /></label>
-        <p class="small-note">Your files stay in this browser.<br />No uploads. No account. Just making.</p>
+        <div id="local-models" class="model-cards" role="group" aria-label="Local models"></div>
+        <label class="import-button" for="model-file"><span aria-hidden="true">+</span> Open local .glb files<input id="model-file" type="file" accept=".glb,model/gltf-binary" multiple /></label>
+        <p class="small-note">Imported files stay here until reload.<br />Download to keep edits. No uploads.</p>
         <div class="library-bottom"><span class="tiny-cube" aria-hidden="true">&#9671;</span><p>A small room.<br /><strong>Endless possibilities.</strong></p><span class="edition">VOL. 001</span></div>
       </aside>
 
@@ -64,11 +79,56 @@
             <button id="rotate" aria-pressed="false" title="Toggle automatic rotation"><span aria-hidden="true">&#10227;</span> Orbit</button>
             <button id="grid" aria-pressed="true"><span aria-hidden="true">&#9638;</span> Grid</button>
             <button id="wireframe" aria-pressed="false"><span aria-hidden="true">&#11041;</span> Wire</button>
+            <button id="light-visibility" aria-pressed="true" title="Hide light stands and aim lines"><span aria-hidden="true">&#9728;</span> Stands</button>
+            <button id="light-frame" title="Frame the model and all studio light stands"><span aria-hidden="true">&#9728;</span> Frame lights</button>
             <span class="toolbar-divider"></span>
             <button id="snapshot" title="Download the viewport as a PNG"><span aria-hidden="true">&#9678;</span> Capture</button>
           </div>
           <div class="viewport-footer"><span>DRAG TO ORBIT <b>&middot;</b> SCROLL TO ZOOM <b>&middot;</b> RIGHT-DRAG TO PAN</span><span><i class="axis-x">X</i> <i class="axis-y">Y</i> <i class="axis-z">Z</i> &nbsp; METERS</span></div>
         </div>
+        <section id="animation-panel" class="animation-panel" hidden aria-label="Animation player">
+          <div class="section-title player-title"><h3>Bring it to life</h3>
+            <div class="player-modes" role="group" aria-label="Playback source">
+              <button id="clip-mode" type="button" aria-pressed="true">Clips</button>
+              <button id="trickroom-mode" type="button" aria-pressed="false" aria-controls="trickroom-panel">TrickRoom</button>
+            </div>
+            <span id="rig-summary"></span>
+          </div>
+          <label id="clip-label" for="animation-clip">Animation</label><select id="animation-clip"></select>
+          <div id="trickroom-panel" hidden>
+            <div class="rehearsal-bar">
+              <select id="trickroom-motion" aria-label="TrickRoom rehearsal"></select>
+              <button type="button" id="trickroom-body">Full body</button>
+              <button type="button" id="trickroom-face">Face</button>
+              <button type="button" id="trickroom-skeleton" aria-pressed="false">Skeleton</button>
+              <button type="button" id="trickroom-cloth" aria-pressed="false" aria-controls="trickroom-garment" title="Toggle the jogger spring on a separate pants mesh" hidden>Cloth off</button>
+            </div>
+            <div id="trickroom-garment" class="rehearsal-bar" hidden>
+              <label for="trickroom-strength">Jogger strength <output id="trickroom-strength-value">1.00</output></label>
+              <input id="trickroom-strength" type="range" min="0.25" max="1.75" step="0.05" value="1" />
+              <span id="trickroom-cloth-state"></span>
+            </div>
+            <div id="trickroom-joints" class="rehearsal-bar" hidden>
+              <select id="trickroom-joint" aria-label="Joint to rehearse"></select>
+              <select id="trickroom-axis" aria-label="Rotation axis"><option>X</option><option selected>Y</option><option>Z</option></select>
+              <label for="trickroom-range">Range <output id="trickroom-degrees">35°</output></label>
+              <input id="trickroom-range" type="range" min="1" max="120" step="1" value="35" />
+            </div>
+            <div class="rehearsal-readout"><span id="trickroom-summary"></span><span id="trickroom-signal"></span></div>
+          </div>
+          <div class="playback-row"><button id="animation-play" type="button" aria-label="Play animation">Play</button><button id="animation-rewind" type="button">Rewind</button><button id="animation-step" type="button" title="Advance one thirtieth of a second">Step</button><label>Speed <select id="animation-speed"><option value="0.25">0.25x</option><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="1.5">1.5x</option><option value="2">2x</option></select></label><label><input id="animation-loop" type="checkbox" checked /> Loop</label></div>
+          <label class="range-label" for="animation-time">Timeline <output id="animation-time-label">0.00 / 0.00 s</output></label><input id="animation-time" type="range" min="0" max="1" step="0.001" value="0" />
+          <p class="rig-note" id="clip-note">Playback starts only when you press Play. Motion transfer is approximate, not foot-contact IK.</p>
+          <details id="trickroom-checks" hidden>
+            <summary>Joint map &amp; face checks</summary>
+            <label class="check-label"><input id="trickroom-raw" type="checkbox" /> Use raw Studio targets</label>
+            <p class="rig-note">The default wave follows the forearm. Knee lifts keep the model's stance. Raw targets restore the original solver, including Studio's downward fingertip target. Changing this pauses the preview.</p>
+            <p class="rig-note">Synthetic preview, not a Godot import test or camera feed. Switch to Clips to restore your pose. Aliases can rehearse here but the stage needs exact names and direct parents.</p>
+            <p class="rig-note" id="trickroom-cloth-note"></p>
+            <div id="trickroom-warnings"></div>
+            <div class="rehearsal-maps"><ol id="trickroom-bones"></ol><ol id="trickroom-shapes"></ol></div>
+          </details>
+        </section>
         <form class="brief-card" id="brief-form">
           <div class="brief-heading"><label for="prompt"><span class="spark" aria-hidden="true">&#10035;</span> What should we make next?</label><span>THE HUMAN + AGENT LOOP</span></div>
           <textarea id="prompt" rows="2" maxlength="8000" placeholder="A tiny cardboard box, softly rounded edges, warm kraft paper, four flaps that open..." required></textarea>
@@ -80,34 +140,106 @@
 
       <aside class="inspector" aria-label="Model inspector">
         <div class="section-eyebrow">MAKE IT YOURS <span aria-hidden="true">&#9881;</span></div>
-        <h2 id="model-title">The everyday box</h2><p class="model-description" id="model-description">A little study in folded paper. Built from real, separate panels, not a hollow-looking cube.</p>
-        <div class="tag-row"><span>PROCEDURAL</span><span id="material-tag">KRAFT PAPER</span></div>
-        <section class="inspector-section" id="box-controls">
-          <div class="section-title"><h3>The form</h3><span>LIVE PARAMETERS</span></div>
+        <h2 id="model-title">The everyday box</h2>
+        <details class="model-info"><summary>About this model</summary><p class="model-description" id="model-description">A little study in folded paper. Built from real, separate panels, not a hollow-looking cube.</p>
+        <div class="tag-row"><span id="origin-tag">PROCEDURAL</span><span id="material-tag">KRAFT PAPER</span></div>
+        </details>
+        <details id="expression-panel" class="inspector-section" aria-label="Face expressions" hidden>
+          <summary class="section-title"><h3>Face expressions</h3></summary>
+          <div id="expression-sliders"></div>
+          <button id="reset-expressions" type="button" class="rig-button">Reset expressions</button>
+        </details>
+        <details id="geometry-panel" class="inspector-section geometry-panel" aria-label="Geometry removal">
+          <summary class="section-title"><h3>Remove geometry</h3><span id="geometry-count">0 selected</span></summary>
+          <button id="geometry-toggle" type="button" class="rig-button" aria-pressed="false">Select geometry on model</button>
+          <label for="geometry-tool">Selection tool</label><select id="geometry-tool"><option value="part">Whole mesh / part</option><option value="triangle">Single triangle / fine detail</option><option value="brush">Surface brush / drag to select</option><option value="smart" selected>Smart patch / angle + material</option><option value="island">Connected island / all joined triangles</option></select>
+          <label class="range-label" for="geometry-radius">Brush radius <output id="geometry-radius-value">18px</output></label><input id="geometry-radius" type="range" min="1" max="120" step="1" value="18" />
+          <label class="range-label" for="geometry-angle">Smart patch angle <output id="geometry-angle-value">45 deg</output></label><input id="geometry-angle" type="range" min="0" max="180" step="1" value="45" />
+          <label class="check-label"><input id="geometry-material" type="checkbox" checked /> Stop smart patches at material boundaries</label>
+          <label class="check-label"><input id="geometry-backfaces" type="checkbox" /> Brush includes back-facing triangles</label>
+          <label for="geometry-part">Named mesh / part</label><select id="geometry-part"></select>
+          <button id="geometry-select-part" type="button" class="rig-button">Select this whole part</button>
+          <div class="geometry-actions"><button id="geometry-select-all" type="button" class="rig-button">Select entire model</button><button id="geometry-invert" type="button" class="rig-button">Invert in this part</button></div>
+          <div class="geometry-actions"><button id="geometry-grow" type="button" class="rig-button" disabled>Grow selection</button><button id="geometry-shrink" type="button" class="rig-button" disabled>Shrink selection</button><button id="geometry-clear" type="button" class="rig-button">Clear</button></div>
+          <button id="geometry-delete" type="button" class="rig-button geometry-delete" disabled>Delete selected triangles</button>
+          <div class="geometry-actions"><button id="geometry-undo" type="button" class="rig-button" disabled>Undo removal</button><button id="geometry-redo" type="button" class="rig-button" disabled>Redo removal</button></div>
+          <button id="geometry-reset" type="button" class="text-button" disabled>Restore loaded geometry &amp; clear history</button>
+          <p id="geometry-state" class="rig-note" role="status"></p>
+          <details class="control-help"><summary>Selection help &amp; limits</summary><p class="rig-note">Review the gold selection before Delete. Shift adds; Ctrl/Cmd subtracts. Smart patches follow edges, angles and materials, not anatomy. Brushes can include hidden folds; rotate to review. Triangles are the smallest unit. Cuts leave open edges, without automatic caps. Originals are untouched. Download before reload. Undo keeps up to 12 removals with a 64 MB history target; one large removal is retained.</p></details>
+        </details>
+        <details id="paint-panel" class="inspector-section paint-panel" aria-label="Surface coloring">
+          <summary class="section-title"><h3>Color corrections</h3><span id="paint-count">0 undo</span></summary>
+          <label class="range-label color-label" for="paint-color">Brush color <input id="paint-color" type="color" value="#6e7550" /></label>
+          <button id="paint-toggle" type="button" class="rig-button" aria-pressed="false">Paint on model</button>
+          <label class="range-label" for="paint-size">Brush radius <output id="paint-size-value">2%</output></label><input id="paint-size" type="range" min="0.2" max="6" step="0.2" value="2" />
+          <label class="range-label" for="paint-opacity">Opacity <output id="paint-opacity-value">100%</output></label><input id="paint-opacity" type="range" min="10" max="100" step="5" value="100" />
+          <div class="paint-actions"><button id="paint-undo" type="button" class="rig-button" disabled>Undo</button><button id="paint-redo" type="button" class="rig-button" disabled>Redo</button></div>
+          <label for="paint-material">Material to recolor</label><select id="paint-material"></select>
+          <button id="paint-fill" type="button" class="rig-button">Recolor this material</button>
+          <button id="paint-reset" type="button" class="text-button" disabled>Reset paint &amp; history</button>
+          <p id="paint-state" class="rig-note" role="status"></p>
+          <details class="control-help"><summary>Paint limits</summary><p class="rig-note">UV0 color images only, up to 4K. Strokes stay in their starting material; shared or mirrored UVs share paint. Normal/roughness detail is preserved. Reset clears this model's history. No autosave.</p></details>
+        </details>
+        <details id="ari-motion-panel" class="inspector-section" hidden>
+          <summary class="section-title"><h3>Ari's motion library</h3></summary>
+          <p id="ari-motion-status" class="rig-note" role="status"></p>
+          <button id="ari-motions" type="button" class="rig-button" disabled>Use Ari animations</button>
+        </details>
+        <details class="inspector-section" id="box-controls">
+          <summary class="section-title"><h3>The form</h3></summary>
           <label class="range-label" for="openness">Open the flaps <output id="openness-value">72%</output></label>
           <input id="openness" type="range" min="0" max="100" value="72" />
           <div class="range-ends"><span>Closed</span><span>Unfolded</span></div>
           <div class="dimension-inputs"><label>Width <span><input id="width" type="number" min="100" max="600" step="10" value="320" aria-label="Width in millimeters" /> mm</span></label><label>Height <span><input id="height" type="number" min="100" max="600" step="10" value="240" aria-label="Height in millimeters" /> mm</span></label><label>Depth <span><input id="depth" type="number" min="100" max="600" step="10" value="260" aria-label="Depth in millimeters" /> mm</span></label></div>
           <label class="range-label color-label" for="paper-color">Paper color <input id="paper-color" type="color" value="#b68b57" /></label>
           <button class="text-button" id="reset-model" type="button">Reset this study <span aria-hidden="true">&#8634;</span></button>
-        </section>
-        <section class="inspector-section">
-          <div class="section-title"><h3>Set the mood</h3><span>VIEWER ONLY</span></div>
-          <div class="lighting-presets" role="group" aria-label="Studio lighting"><button data-light="studio" aria-pressed="true"><span class="light-swatch studio"></span>Studio</button><button data-light="warm" aria-pressed="false"><span class="light-swatch warm"></span>Golden</button><button data-light="cool" aria-pressed="false"><span class="light-swatch cool"></span>Cool</button></div>
-          <label class="range-label" for="light-angle">Light direction <output id="light-angle-value">35&deg;</output></label><input id="light-angle" type="range" min="0" max="360" value="35" />
-          <label class="check-label"><input id="floor" type="checkbox" checked /> Ground &amp; shadows <small>Off to inspect underneath</small></label>
-        </section>
-        <section class="inspector-section anatomy">
-          <div class="section-title"><h3>Under the surface</h3><button class="text-button" id="clear-selection">Clear</button></div>
+        </details>
+        <details id="rig-controls" class="inspector-section rig-controls" hidden>
+          <summary class="section-title"><h3>Pose &amp; rig</h3></summary>
+          <label class="check-label"><input id="show-skeleton" type="checkbox" /> Show skeleton overlay</label>
+          <label for="pose-preset">Humanoid pose</label><select id="pose-preset"><option value="">Choose a pose</option><option>Standing</option><option>T-pose</option><option>Sitting</option><option>Crouching</option><option>Waving</option></select>
+          <button id="bind-pose" type="button" class="rig-button">Restore bind pose</button>
+          <label for="bone-select">Joint to edit</label><select id="bone-select"></select>
+          <p class="rig-note">Local rotation offsets from bind pose. Editing pauses animation; X/Y/Z axes appear at the joint.</p>
+          <label class="range-label" for="bone-x">X <output id="bone-x-value">0&#176;</output></label><input id="bone-x" type="range" min="-180" max="180" step="1" value="0" />
+          <label class="range-label" for="bone-y">Y <output id="bone-y-value">0&#176;</output></label><input id="bone-y" type="range" min="-180" max="180" step="1" value="0" />
+          <label class="range-label" for="bone-z">Z <output id="bone-z-value">0&#176;</output></label><input id="bone-z" type="range" min="-180" max="180" step="1" value="0" />
+          <label for="pose-name">Keep this pose as a clip</label><input id="pose-name" type="text" maxlength="80" placeholder="My wave" /><button id="save-pose" type="button" class="rig-button">Save pose to model</button>
+          <details class="humanoid-mapping"><summary>Humanoid mapping &amp; motion transfer</summary><p id="mapping-status" class="rig-note"></p><div id="bone-mapping"></div><button id="generate-motion" class="rig-button" type="button">Add six starter animations</button><p class="rig-note">Maps deforming bones, not Blender IK controls. Original imported clips need no humanoid mapping.</p><label for="motion-file" class="import-button motion-import">Load motion from another GLB<input id="motion-file" type="file" accept=".glb" /></label><label for="motion-source-clip">Source animation</label><select id="motion-source-clip" disabled><option>Load a rigged animation GLB first</option></select><button id="transfer-motion" class="rig-button" type="button" disabled>Transfer selected motion</button></details>
+        </details>
+        <details class="inspector-section lighting-controls" id="lighting-controls" aria-label="Studio light stands">
+          <summary class="section-title"><h3>Photo studio</h3></summary>
+          <label class="check-label"><input id="lights-enabled" type="checkbox" checked /> All lights on</label>
+          <label class="check-label"><input id="light-ambient" type="checkbox" checked /> Ambient light &amp; reflections</label>
+          <label class="check-label"><input id="light-stands" type="checkbox" checked /> Show stands &amp; aim lines</label>
+          <div class="lighting-presets" role="group" aria-label="Studio lighting"><button data-light="studio" aria-pressed="true"><span class="light-swatch studio"></span>Studio</button><button data-light="warm" aria-pressed="false"><span class="light-swatch warm"></span>Golden</button><button data-light="cool" aria-pressed="false"><span class="light-swatch cool"></span>Cool</button><button data-light="detail" aria-pressed="false"><span class="light-swatch studio"></span>Detail</button></div>
+          <label class="range-label" for="light-angle">Rotate whole studio <output id="light-angle-value">35&deg;</output></label><input id="light-angle" type="range" min="0" max="360" value="35" />
+          <label for="light-source">Light stand</label><select id="light-source"><option value="key">Key / main light</option><option value="fill">Fill / front light</option><option value="rim">Rim / rear edge light</option></select>
+          <label class="check-label"><input id="light-enabled" type="checkbox" checked /> This light on</label>
+          <label class="range-label" for="light-strength">Strength <output id="light-strength-value">100%</output></label><input id="light-strength" type="range" min="0" max="200" step="5" value="100" />
+          <label for="light-diffuser">Lamp / diffuser</label><select id="light-diffuser"><option value="bare">Bare reflector / no diffuser</option><option value="softbox">Rectangular softbox</option><option value="octabox">Octagonal softbox</option><option value="umbrella">Diffusion umbrella</option></select>
+          <label for="light-edit">Position controls</label><select id="light-edit"><option value="none">Inspect / orbit normally</option><option value="move">Move lamp / drag arrows</option><option value="aim">Aim diffuser / drag arrows</option></select>
+          <div class="range-label" id="light-coordinates">Lamp position / meters</div>
+          <div class="light-position"><label>X<input id="light-x" type="number" step="0.05" aria-label="Light X in meters" /></label><label>Y<input id="light-y" type="number" step="0.05" aria-label="Light Y in meters" /></label><label>Z<input id="light-z" type="number" step="0.05" aria-label="Light Z in meters" /></label></div>
+          <button id="light-reset" type="button" class="text-button">Reset stands &amp; power</button>
+          <p id="light-state" class="rig-note" role="status"></p>
+          <label class="check-label"><input id="floor" type="checkbox" checked /> Ground &amp; shadows</label>
+          <details class="control-help"><summary>Light help &amp; limits</summary><p class="rig-note">Key is the main light, fill lights the front, and rim lights the rear edge. Aim lines show direction; Frame lights shows all stands. Ambient light has no stand. Diffusers adjust the key's shadow softness, not physical cloth simulation. Moving directional lights does not dim them. Stands are excluded from exports.</p></details>
+        </details>
+        <details id="model-anatomy" class="inspector-section anatomy">
+          <summary class="section-title"><h3>Under the surface</h3></summary>
+          <button class="text-button" id="clear-selection">Clear selection</button>
           <dl class="model-stats"><div><dt>Triangles</dt><dd id="triangles">-</dd></div><div><dt>Meshes</dt><dd id="meshes">-</dd></div><div><dt>Size (W &times; H &times; D)</dt><dd id="bounds">-</dd></div></dl>
           <details><summary>Explore the parts <span id="part-count"></span></summary><div id="parts" class="parts"></div></details>
           <p id="selection" class="selection-note">Click a part to inspect it.</p>
-        </section>
-        <div class="export-card"><span class="export-icon" aria-hidden="true">&#8600;</span><h3>Made here. Goes anywhere.</h3><p>Editable meshes, materials and textures.<br />Packed into one Blender-ready file.</p><button id="export-glb" class="primary-button" disabled>Download model <span>.GLB &#8595;</span></button><button id="export-recipe" class="secondary-button" disabled>Save construction recipe <span>.JSON</span></button><a id="blender-help" href="#help-dialog">How to open it in Blender <span aria-hidden="true">&#8599;</span></a><small>Current shape and colors. No studio clutter.</small></div>
+        </details>
+        <details id="export-controls" class="export-card"><summary class="section-title"><h3>Export model</h3></summary><label id="export-mode-label" hidden>Rig export <select id="export-mode"><option value="animated">Rig + all animation clips</option><option value="pose">Rig + current pose only</option></select></label><button id="export-glb" class="primary-button" disabled>Download model <span>.GLB &#8595;</span></button>
+          <a id="export-stage" class="secondary-button" hidden download>TrickRoom stage <span>Unedited .GLB &#8595;</span></a>
+          <button id="export-unity" class="secondary-button" disabled>Download for Unity <span>.ZIP &#8595;</span></button><small>Unity 6 / URP. Import setup included.</small><button id="export-recipe" class="secondary-button" disabled>Save construction recipe <span>.JSON</span></button><a id="blender-help" href="#help-dialog">How to open it in Blender <span aria-hidden="true">&#8599;</span></a><small>Edits last until reload. Download to keep them.</small></details>
       </aside>
     </main>
     <div id="status" class="status-toast" role="status" aria-live="polite" hidden></div>
-    <dialog id="help-dialog"><form method="dialog"><button class="dialog-close" aria-label="Close help">&times;</button></form><span class="section-eyebrow">WELCOME TO MODEL ROOM</span><h2>From a thought<br />to a thing.</h2><ol><li><strong>Bring an idea.</strong> Describe the object, style, dimensions and moving parts. Attach local image references and save a brief.</li><li><strong>Make it with your agent.</strong> Give the brief and original reference files to your coding agent in this project. The brief stores filenames, not your images.</li><li><strong>Look closer.</strong> Orbit, zoom, unfold the starter box, change the lighting and explore individual parts.</li><li><strong>Take it with you.</strong> Download a GLB, then in Blender choose File &gt; Import &gt; glTF 2.0. Meshes and materials remain editable; JavaScript construction logic doesn't become Blender modifiers.</li></ol><p>All three shelf entries are color studies of the same original cardboard box. New objects are authored by your agent, not generated from arbitrary text by this page.</p><p><kbd>Drag</kbd> orbit &nbsp; <kbd>Right-drag</kbd> pan &nbsp; <kbd>Scroll</kbd> zoom<br /><kbd>F</kbd> fit &nbsp; <kbd>Arrow keys</kbd> orbit &nbsp; <kbd>+</kbd> / <kbd>-</kbd> zoom when the viewport is focused.</p></dialog>
+    <dialog id="help-dialog"><form method="dialog"><button class="dialog-close" aria-label="Close help">&times;</button></form><span class="section-eyebrow">WELCOME TO MODEL ROOM</span><h2>From a thought<br />to a thing.</h2><ol><li><strong>Bring an idea.</strong> Describe the object, style, dimensions and moving parts. Attach local image references and save a brief.</li><li><strong>Make it with your agent.</strong> Give the brief and original reference files to your coding agent in this project. The brief stores filenames, not your images.</li><li><strong>Look closer.</strong> Orbit, zoom, unfold the box, or choose an installed character. Local GLBs join the shelf; switch between them without losing edits. Compatible mapped humanoids receive Ari's six motions automatically. Unknown joint names need manual mapping; unrigged meshes need rigging first.</li><li><strong>Take it with you.</strong> Download a GLB before reloading. In Blender choose File &gt; Import &gt; glTF 2.0. Export rig + all clips or the current posed rig. Bake Blender motion when exporting back; IK controls and constraints do not become Three.js controls.</li></ol><p>The shelf contains the everyday box and any installed models. Local shelf entries last until reload and can be removed individually. New objects are authored by your agent, not generated from arbitrary text by this page. Only self-contained core GLB files are supported, not direct .blend/FBX/BVH imports. Shared humanoid motions are approximate, not universal rig conversion or foot-contact IK.</p><p><kbd>Drag</kbd> orbit &nbsp; <kbd>Right-drag</kbd> pan &nbsp; <kbd>Scroll</kbd> zoom<br /><kbd>F</kbd> fit &nbsp; <kbd>Arrow keys</kbd> orbit &nbsp; <kbd>+</kbd> / <kbd>-</kbd> zoom when the viewport is focused.</p></dialog>
     <noscript>Model Room needs JavaScript and WebGL2 to display and export 3D models.</noscript>
     <script type="module" src="./src/main.js"></script>
   </body>

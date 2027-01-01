@@ -5,6 +5,11 @@
   "type": "module",
   "description": "A local-first workspace for agent-authored 3D models.",
   "scripts": {
+    "package:models": "node scripts/package-models.mjs",
+    "models:restore": "node scripts/restore-model-shelf.mjs",
+    "predev": "npm run models:restore",
+    "prebuild": "npm run models:restore",
+    "pretest:browser": "npm run models:restore",
     "dev": "vite --host 127.0.0.1 --port 4173 --strictPort",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
@@ -13,6 +18,7 @@
     "test:browser": "playwright test"
   },
   "dependencies": {
+    "fflate": "0.8.2",
     "three": "0.186.1"
   },
   "devDependencies": {

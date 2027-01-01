@@ -1,0 +1,54 @@
+27 Chibi Cat and Zanark
+Status: DONE
+Milestone: Three independent chibi shelf entries sharing a performance rig.
+Dependencies: 25_TRICKROOM_MODEL_ZANARK.todo, 26_TRICKROOM_REHEARSAL.todo
+Workstream-ID: modelroom-27
+Issue: https://github.com/Zanark/ModelRoom/issues/24
+Project: https://github.com/users/Zanark/projects/11
+Purpose:
+Keep the orange, bespectacled Chibi Cat. Duplicate it and restore Zanark's
+dark hair, ivory headphones, warm complexion, charcoal hoodie, olive cargos
+and light sneakers. Use the same large face and expressive chibi proportions.
+Zanark gets solid black dot eyes, unblushed skin and no mouth. Keep the
+separate cat's expressive face and its own colors. Preserve the all-over
+crayon Zanark and make a further copy with bold textured outlines, smooth
+color fields and an oversized, solid black hoodie with grey crayon outlines.
+Tasks:
+- [x] Duplicate the rig into a fresh master and fit the new proportions.
+- [x] Author the cat's face, hair, ears, tail, clothes and expression controls.
+- [x] Retain the cat and fit the character-specific surfaces to its duplicate.
+- [x] Bake the crayon strokes and remove the duplicate's mouth and anime eyes.
+- [x] Fit the new Ink edition and put the crayon grain on the outlines only.
+- [x] Inspect the silhouette, turns, blinks and facial controls on all three.
+- [x] Install all three entries and check each exact export in Godot.
+- [x] Record the result, limitations and original-asset preservation.
+Acceptance criteria:
+Each entry has an independent source, thumbnail, GLB and edit session.
+Keep canonical joint parents and twelve moving expression channels. Confirm
+native and browser behavior under synthetic input; do not infer live tracking
+or appearance approval from a successful import.
+Completion evidence:
+All three entries open on the running local shelf and have separate
+previews, GLBs, Blender masters and retained edits. Their direct downloads
+match the graphical Godot inputs. The original assets remain unchanged.
+The 22 joints, twelve channels, 96 Studio pose comparisons and 99 step
+samples passed on synthetic input. In the Ink edition the pocket interior
+and both eyes rendered black, while its seam had multiple neutral greys.
+The loose cuffs can cover the hands. Live input and final appearance
+acceptance remain unverified.
+Completion log:
+- 2027-01-01: Selected the detailed moving-mouth edition as the protected
+  donor. The new illustration direction applies only to the duplicate.
+- 2027-01-01: The illustration references guided the style, not the identity
+  of the requested character. Retain Chibi Cat separately, then use the
+  original character's appearance on a second copy.
+- 2027-01-01: The first Zanark fit inherited the cat's illustrated eyes and
+  speaking face. Supersede that draft with just one mouthless, dot-eyed
+  crayon edition. Do not replace or restyle the cat.
+- 2027-01-01: Preserve the all-over crayon treatment with true black eyes.
+  The extra copy should have a softer, oversized garment and bold crayon
+  lines rather than the all-over texture. Keep both Zanarks mouthless.
+- 2027-01-01: Separated black cloth from grey pencil marks on the collar,
+  shoulders, cuffs, pocket and hem. Installed Ink beside Crayon and Cat.
+  A cold default load timed out once and passed separately without
+  changing its deadline. Rechecked all three in the production preview.

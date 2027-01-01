@@ -1,0 +1,46 @@
+28 Zanark Signature
+Status: DONE
+Milestone: One independently authored, full-body character for the local shelf.
+Dependencies: 26_TRICKROOM_REHEARSAL.todo
+Workstream-ID: modelroom-28
+Issue: https://github.com/Zanark/ModelRoom/issues/25
+Project: https://github.com/users/Zanark/projects/11
+Purpose:
+Build a new proportioned Zanark from an empty scene. Use the turnaround and
+individual construction sheets for the face, hair, headset, pullover, cargos
+and shoes. The polished character treatment is not a chibi or PS1 edition.
+Tasks:
+- [x] Compare all eleven supplied views and identify the common proportions.
+- [x] Construct a new armature, fitted meshes, materials and face controls.
+- [x] Inspect front, profile, rear, close-ups and deformed poses.
+- [x] Verify the exact stage file, browser presentation and editable master.
+- [x] Add a distinct local card, guide, evidence and handoff.
+Acceptance criteria:
+Do not open or reuse any prior character mesh, texture or armature as input.
+Build the recognizable outfit and silhouette in three dimensions. Preserve
+earlier models and their links. Keep the canonical direct skeleton and all
+twelve facial controls, inspect the actual performance and separate that
+evidence from live-camera behavior and human approval.
+Completion evidence:
+Local Signature card with its own thumbnail, model, editable master and
+turnaround. Both model files reopened with 28 meshes, 22 bones, 12 controls
+and one packed atlas. The hard headset clears the hair and face; the soft
+pads meet both sides and the crown. The 143638-triangle stage download
+matches the graphical Godot input. Browser comparisons covered 32 solved
+poses and 33 step and garment samples. All 55 protected files matched.
+The six-clip browser export reloaded with moving skin. The two Signature
+cases also passed without any earlier GLB installed in the test viewer.
+This is technical delivery with synthetic motion. Human appearance approval,
+physical camera qualification and public deployment are not claimed.
+Completion log:
+- 2027-01-01: Selected the repeated full-body stance, layered swept locks,
+  upright eye marks, padded over-ear cups, hood, flap pockets and paneled
+  lace-ups. Follow the forms, not the old console rendering treatment.
+- 2027-01-01: Started in an empty Blender scene without opening a prior
+  master. Corrected the rest knee alignment and created both eyes before
+  capturing either blink. Replaced floating cargo panels, folded the cuffs
+  back on aligned rings and fitted the shoe stripes to the shoe surface.
+- 2027-01-01: Separated hard headset clearance from cushion contact.
+  Reviewed the actual stage, all twelve expressions and their resets,
+  tracking loss and return, and clothed motion. Installed a separate card
+  and verified the existing default, local links and built site.

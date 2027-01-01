@@ -1,0 +1,337 @@
+# 01. Why a sleeve can twist on a rig that loads
+
+Open a humanoid, pause its wave and look at the seam above the elbow.
+The wrist can arrive in the right place while the sleeve turns inside out.
+Which part of the system would you change?
+
+This chapter follows one performance from a resting model to a displayed
+frame and back. You need only the distinction between a **mesh**, the
+surface you see, and a **joint**, a movable coordinate system. For the
+buttons, follow [the stage walkthrough](../../USER-GUIDE.md#trickroom-godot-stage).
+For a failing integration, jump to [isolating the layer](#isolating-the-layer)
+or the [source register](#source-register).
+
+```mermaid
+flowchart TD
+  A[Rest positions and parent axes] --> P{Which question?}
+  P -->|Match Studio| R[Original solver targets]
+  P -->|Inspect a gesture| N[Adjusted palm and leg motion]
+  R --> B[Fit a synthetic observation to the rig]
+  N --> B
+  B --> C[Apply local rotations and facial controls]
+  C --> D{Legs available?}
+  D -->|Yes| E[Optional step test and garment response]
+  D -->|No| F[Restore garment skin and hide unavailable regions]
+  E --> G[View from any angle]
+  F --> G
+  G --> H[Exit and restore the paused model]
+```
+
+*MR01-F1. Only the rehearsal owns the changes between the resting rig and
+the displayed frame. Moving the camera does not feed a new observation to
+the performer. The stage download takes the original GLB instead of any
+frame in this diagram.*
+
+## From the wrist back to the shoulder
+
+The **bind pose** is the reference that connects the skin to its skeleton.
+An inverse bind matrix takes a point on the resting model into a joint's
+space. Applying the joint's current world transform takes it back out, now
+posed. A sleeve vertex near the elbow can mix the results of two joints.
+That is why you must inspect the seam as well as the hand.
+
+The arm on the model and the arm in a camera observation need not have the
+same length. Model Room uses the observed wrist distance **as a fraction of
+the observed arm length**. It applies this fraction to the authored lengths,
+not to the vertex positions. That keeps a short stylized forearm short.
+
+### MR01-W1. A measured reach
+
+Consider an illustrative upper arm of 0.30 m and forearm of 0.25 m. The
+observed hand is 80% of a fully extended arm away. The model should reach
+`0.8 * (0.30 + 0.25) = 0.44 m`. The elbow lies on both a 0.30 m sphere
+around the shoulder and a 0.25 m sphere around the wrist. Subtract the
+two squared-distance equations. The elbow's distance **along** the reach
+is `(0.30² - 0.25² + 0.44²) / (2 * 0.44) = 0.25125 m`. Its distance
+**off** that line is `sqrt(0.30² - 0.25125²)`, about 0.164 m.
+
+That still leaves a circle of solutions. The direction of the observed
+bend selects a side. The solver uses an oriented plane to carry the upper
+arm's twist, limits elbow flexion to 145 degrees in the adjusted preview
+or 170 degrees with raw targets, and keeps joint translations from the
+bind. There is no iterative search: two fixed-length segments take
+constant work. A longer chain or a foot planted on a sloping floor would
+be a different problem.
+
+<a id="mr01-q1"></a>
+**MR01-Q1.** Change the bind pose to a perfectly straight T. Can mirroring
+the wrist targets alone guarantee mirrored sleeves? [Check your reasoning](#mr01-a1).
+
+### MR01-W3. A correct answer to the wrong question
+
+Open [the detailed fit](../../USER-GUIDE.md#joint-fit) and stop the demo
+at 1.36 seconds. Switch **Use raw Studio targets** on and off. The wrist
+reaches almost the same point. Why do the fingers change direction?
+
+Call the wrist position `W`, the fingertip position `F` and the wave's
+upward displacement `d`. Studio's scripted sample adds `d` to both
+points. The new palm vector is `(F + d) - (W + d) = F - W`. It still
+points down. A solver can match that vector perfectly while folding
+the hand back across the raised arm.
+
+For the adjusted exercise, take the resting vector from elbow to wrist,
+rotate it by the solved forearm rotation, then add a small sideways
+wave. Carry the hand's own resting orientation through
+the same motion. This works even when local Y points out of a hand's
+side. It also explains why relocating a wrist or adding fingers alone
+would not fix the performance. The neutral model contains neither the
+original observation nor the correction.
+
+<a id="mr01-r3"></a>
+**MR01-R3.** The hand now points up, but a chibi wave still shows only
+fabric. How would you distinguish a sealed sleeve from a hand behind
+the character's head? [Try changing one layer](#mr01-ar3).
+
+## Who owns each motion?
+
+The live stage receives parent-local rotations that already include rest.
+The browser instead constructs world-space goals from synthetic vectors.
+To reach the same result it applies the inverse of the **posed** parent's
+world rotation to the desired child's world rotation, parent first. Applying
+rest again would rotate some joints twice. The exact names, direct parents
+and optional bones are listed in [the rig reference](../../RIGGING.md#trickroom-rehearsal).
+
+A face control has another kind of ownership. A **morph** is a set of
+changes to a mesh's resting vertices. A single name can identify changes
+on several meshes. On the detailed pair the left blink has to move the
+eye and the surrounding skin together. Looking up only the first hit leaves
+an opening behind. A map from name to a list of mesh/target pairs makes
+each update proportional to the number of bindings, not the vertex count.
+The one-time check for empty targets does inspect vertex data.
+
+Try **Studio demo** at **0.72 s**. The measured jaw and smile weights round
+to **0.37** and **0.45** in the inspector. The mouthless model does not
+acquire a line: its cheek and jaw are the visible result. On the mouth
+edition, the extra surface follows those same two weights. Compare the
+turned face, reset the expressions, then scrub again. Scrubbing samples
+the exercise anew; it does not keyframe the manual correction.
+
+### Why the outline moves with the hoodie
+
+Compare [the two chibi finishes](../../USER-GUIDE.md#see-the-chibi-copies)
+at the same instant. On the first Zanark the crayon strokes pass through
+the fabric. On Ink the pocket interior is black; the grain belongs to its
+grey edge. These are separate models, not two levels of scene brightness.
+
+An outline around the outside and a seam across the middle need different
+solutions. The outer edge is a slightly expanded copy of the surface with
+the triangles facing inward. The camera sees the far side of that shell
+only where it extends beyond the original. The sleeve carries its shell
+on the same skin weights. Across the front, the pocket and shoulder lines
+are painted into the garment's texture instead. A silhouette alone cannot
+draw a pocket inside a solid shape.
+
+The same distinction matters when recoloring one part. **Ink Final**
+keeps the fitted Ink Cuffs model. The fringe and back of the hair have
+their own color areas, but the crayon outline shares its pigment with
+the trousers. Recoloring the dark pigment everywhere would change the
+cargos too. The new copy moves only the hair outline's texture coordinates
+to an unused strip and fills the hair black. The eyelid movement, joints
+and sleeve openings do not need to be rebuilt.
+
+<a id="mr01-q3"></a>
+**MR01-Q3.** The pocket looks grey in a front view. Is the black fill
+wrong? Predict what happens if the sampled rectangle straddles its top
+seam. [Compare the actual failure](#mr01-a3).
+
+### The second motion at the knee
+
+First watch the ordinary **Knee lifts and foot aim** drill from behind.
+On the original detailed figure both thighs began at the same height as
+the pelvis control. On the fitted copy the pivot is 107 mm lower than
+that old hinge and 24 mm closer to the middle on each side. The center
+seam stays with the pelvis as the thigh swings underneath. A stable
+waist and moving knee are separate requirements. Check a patch at the
+back of the trousers as well as the height of the knee.
+
+The **Godot step test** changes the local thigh and shin angles. **Cloth**
+changes neither. It follows a point between knee and ankle, takes away
+motion along the leg, then integrates a damped offset. A fold can keep
+moving for a moment as the knee slows. A separate pair of inverse binds
+per leg makes that offset strongest at the knee and zero at the hip and
+ankle centers. The shoes keep the ordinary skeleton.
+
+To see the difference, play from zero with cloth off and repeat with it on.
+At 0.4 s the left knee reaches its peak; at 1.2 s the right does. Watch a
+pocket edge near the reversal, not the height of the shoe. Scrubbing straight
+to a time is not equivalent to playing up to it: a spring has a history.
+The preview deliberately discards that history on seek rather than inventing
+the missing movements.
+
+<a id="mr01-r1"></a>
+**MR01-R1.** A cropped shot still includes both thighs but loses the shins.
+Should the previous cloth offset remain until tracking returns? What should
+be visible after **Clips**? [Try the changed condition](#mr01-ar1).
+
+## A new character, not a resized rig
+
+Open [Zanark / Signature](../../USER-GUIDE.md#zanark-signature). Look
+along the outside of one thigh and lift the knee. How can a pocket
+follow every step and still be unattached?
+
+A **skin weight** says which joint moves a point. It says nothing about
+where that point started. The first pocket sat on a plane beside the leg.
+From the front, it covered the right patch of trousers. From an angle
+there was daylight between the layers. Giving that plane more accurate
+thigh weights would only move the gap more faithfully.
+
+```mermaid
+flowchart TD
+  A[Height and position around the leg] --> B[Evaluate the curved trouser section]
+  B --> C[Leg surface]
+  B --> D[Inset backing and raised pocket face]
+  C --> E[Blend hip, thigh and shin weights]
+  D --> E
+  E --> F[Inspect from the side at rest and during a step]
+```
+
+*MR01-F2. Both layers use the same shape function before posing. The
+back of the pocket enters the cloth slightly; its outer face and flap
+stand proud. These are modeled layers, not a sewing simulation.*
+
+### MR01-W2. Where two legs become one waist
+
+A **ring** is an ordered circuit of points. To build a tube, connect
+corresponding points on two rings, wrapping the last edge back to the
+first. That costs one quad per edge per step. The number of edges has to
+match. Now try connecting two 48-edge trouser legs to one 72-edge waist.
+
+At the top of each leg, reserve 12 inner edges for the join between
+the legs. The remaining 36 edges run from the front center around the
+outside to the back center. Combine those two outer paths, reversing
+one so the circuit continues around the body. The result has
+`2 * (48 - 12) = 72` edges. The inner paths use the **same 13 vertex
+IDs**, not two lists of coordinates that happen to coincide. One
+vertex can only have one set of weights. That keeps the seam together
+as the thighs rotate in opposite directions.
+
+The head has a different fit problem. Its outer headset shell must
+clear the hair, but each cushion needs contact. A triangle intersection
+test between the *whole* headset and the head cannot distinguish the
+two. Signature reserves a path between the front and rear locks, then
+checks the rigid shell separately from the soft lining. Finally, rotate
+Head and compare evaluated headset points to their expected rigid
+positions. The contact test answers **where**; the rotation test answers
+**what follows**.
+
+<a id="mr01-r2"></a>
+**MR01-R2.** Make each leg ring 56 edges without changing the 72-edge
+waist. How many inner edges and shared vertex IDs are needed? What
+should you check if the leg now looks right but the pocket drifts?
+[Try the changed pattern](#mr01-ar2).
+
+## Isolating the layer
+
+First match the **file**. The original Expressions model, the detailed stage
+pair and the Retro pair are different assets. A similarly named browser
+export may include edits and six clips. For comparison, the downloaded
+stage file and the native receipt must have the same SHA-256.
+
+Then match the **time and input**. Turn on **Use raw Studio targets** to
+compare with the sender. For the corrected movement use the matching
+recorded take instead. Compare the joint rotations for the same
+frame, remembering that a quaternion and its negative represent the same
+rotation. If they agree, inspect the garment's actual inverse binds. If
+those agree too, compare rendered views at the same angle with one variable
+changed. A nonzero weight is not evidence that a target moved visible
+pixels. A different camera is not evidence that it did.
+
+<a id="mr01-q2"></a>
+**MR01-Q2.** A blink slider reads 1. The eye closes, but a bright point
+remains. What observation would distinguish a missed carrier from bad
+lighting? [Compare an investigation](#mr01-a2).
+
+## Explanations
+
+<a id="mr01-a1"></a>
+**MR01-A1.** No. Parallel resting segments have a zero cross product.
+The solver needs a fallback plane, and the same world direction need not
+mean the same anatomical side for mirrored arms. In the initial demo,
+one upper arm rotated about 180 degrees from bind and the other about 57.
+With small mirrored rest bends the detailed pair measured about 92.74
+degrees on each side at the opening sample. That is a rotation difference,
+not the elbow's flexion angle. Compare both sleeves under motion before
+changing the weights. [Return to Q1](#mr01-q1).
+
+<a id="mr01-ar1"></a>
+**MR01-AR1.** No. Without the shins there is no measured segment for the
+spring. Discard the temporary skin and its history. The mixed body surface
+needs a finer decision than showing or hiding the entire mesh: look up
+each corner's strongest skin slot, then its bone and role. Model Room keeps
+a triangle only when all three corners qualify. Leaving the preview restores
+the original geometry, skin and previous paused pose. [Return to R1](#mr01-r1).
+
+<a id="mr01-a2"></a>
+**MR01-A2.** Hold the lighting and view fixed. List every binding, inspect
+each target's vertex displacement at 0 and 1, then compare the rendered
+blink and the reset to neutral. A highlight mesh that remains stationary
+while the eye shrinks is a geometry or binding problem. If every surface
+moves correctly, repeat under a changed light to isolate a reflection.
+Neither a slider value nor a single still decides that question.
+[Return to Q2](#mr01-q2).
+
+<a id="mr01-ar3"></a>
+**MR01-AR3.** Hold the time and camera fixed. Render once with the
+mittens and once without them. If removing a mitten changes no pixels,
+it was not visible. Orbit or isolate the occluding surface to find out
+why. Ink needed a real opening in both the fabric and its outline.
+But in **Ari / Wave** even the open sleeve put the other hand behind
+the head. Moving the elbow outward, not enlarging the opening again,
+revealed it. Repeat at both extremes and check the **Waving** preset
+as well. [Return to R3](#mr01-r3).
+
+<a id="mr01-a3"></a>
+**MR01-A3.** Grey can be correct at the boundary. In a first browser
+measurement the rectangle included a row of the collar. Instead, project
+two landmarks from the neutral rig: the pocket center at about 0.50 m and
+its upper seam at 0.586 m. The first should be solid black. The second
+should have multiple grey values with almost equal red, green and blue.
+An entirely black image would pass only the first test. Turn the model to
+check the outer shell separately. [Return to Q3](#mr01-q3).
+
+<a id="mr01-ar2"></a>
+**MR01-AR2.** Keep 36 outer edges on each leg. That leaves `56 - 36 = 20`
+inner edges and 21 shared points including the two ends. This is a
+design exercise, not a second exported model. Re-map the old section
+indices as angles before evaluating the pocket; index 16 is not the
+same fraction of a 56-point ring. Inspect the backing edge-on in bind
+pose. If the gap appears only under motion, compare the weight fields
+and check that the pocket participates in the garment's temporary
+skin, not just the same skeleton. [Return to R2](#mr01-r2).
+
+## Source register
+
+First teaching chapter, working-tree cut **2027-01-01**. IDs below are
+local SHA-256 prefixes, not commit IDs. They identify the sources reviewed
+for this chapter, not a frozen book edition. The [model archive](../../../models/README.md)
+includes the current editions but not the raw references or motion captures.
+
+| ID | Location and reviewed mechanism | Scope |
+|---|---|---|
+| MR01-S1 | [Authoring](../../../scripts/author-trickroom-zanark.py) `prepare`, `detailed`, `export` (`e228b9520b1a`) | Source identity, joint layout and separate copies |
+| MR01-S2 | [Motion](../../../src/rig/trickroom-motion.js) `solveLimb`, `stagePose`, `demoFace` (`1f98629a1557`) | MR01-W1, W3 and Q1; raw versus adjusted observations |
+| MR01-S3 | [Rehearsal](../../../src/rig/trickroom.js) `stageProfile`, `skinRegions`, `setRaw`, `apply`, `dispose` (`754a91fdd014`) | MR01-F1, R1 and Q2; mapped roles, switching and temporary masks |
+| MR01-S4 | [Joggers](../../../src/rig/trickroom-joggers.js) `step`, `simulate`, `bend` (`f32cbbe00393`) | R1; two damped offsets rather than a fabric simulation |
+| MR01-S5 | [Native actor exercise](../../../tests/godot/rehearsal.gd) (`f87f1b46fc16`) and [browser comparison](../../../tests/browser/trickroom.spec.mjs) (`a4a057236c65`) | Raw rotation, bind and weight comparisons; posed seat, mitten visibility, blink and portrait checks |
+| MR01-S6 | [Chibi copies](../../../scripts/author-trickroom-chibi.py) `zanark_copy`, `ink_copy` (`88f542589fdd`) | Distinct masters and the same refitted skeleton |
+| MR01-S7 | [Illustration](../../../scripts/chibi_ink.py) `outline`, `hoodie_ink` (`836ae3ac3d64`) | Q3; physical contour and textured seams, not a screen effect |
+| MR01-S8 | [Pattern](../../../scripts/signature/wardrobe.py) `trouser`, `patch_pocket`, `cargos` (`b373118c48cf`) and [surface](../../../scripts/signature/surface.py) `stitch` (`c9e4756353f3`) | F2, W2 and R2; the actual 48-point pattern and its shared seam |
+| MR01-S9 | [Portrait](../../../scripts/signature/portrait.py) `band_slot`, `haircut`, `headset` (`0c963e8dd782`) and [builder](../../../scripts/author-zanark-signature.py) `skeleton`, `check_headset` (`ffcae26a0999`) | New rest rig and separate cushion and shell checks; [Signature evidence](../../VERIFICATION.md#zanark-signature) |
+| MR01-S10 | [Rest frames](../../../scripts/joint_fit/asset.py) `set_binds` (`046c4f28d97f`), [trousers](../../../scripts/joint_fit/body.py) `seat`, `fit` (`26cf9cc108ea`) and [hands](../../../scripts/joint_fit/hands.py) `fingers` (`1dd77f5c2d7c`) | MR01-W3 and the knee; authored measurements, not population norms |
+| MR01-S11 | [Cuffs](../../../scripts/author-zanark-ink-cuffs.py) `fit` (`e56abbcf270b`), [lids](../../../scripts/joint_fit/chibi.py) `curve_lids` (`f83cb09ce880`) and [Wave](../../../src/rig/humanoid.js) `motion` (`36db8890e8d8`) | MR01-R3; material opening versus an occluded pose |
+| MR01-S12 | [Ink Final](../../../scripts/author-ink-final.py) `black_hair` (`d8ab0d3a324c`) | Separate the hair silhouette from the shared trouser pigment |
+
+[Verification and reproduction](../../VERIFICATION.md#trickroom-godot-stage)
+distinguishes the actual Godot runs from this browser exercise. The next
+question for a new model is not whether it opens, but which of those
+observations still holds for its own proportions and surfaces.

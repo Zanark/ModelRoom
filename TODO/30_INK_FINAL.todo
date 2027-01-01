@@ -1,0 +1,32 @@
+30 Black-haired Ink Final
+Status: DONE
+Milestone: Separate final black-haired Ink character on the Joint fit shelf.
+Dependencies: 29_CHARACTER_JOINT_FIT.todo
+Workstream-ID: modelroom-30
+Issue: https://github.com/Zanark/ModelRoom/issues/28
+Project: https://github.com/users/Zanark/projects/11
+Purpose:
+Make the hair black on the corrected Ink Cuffs character. Keep the crayon
+outline, warm headset, curved blinks, raised mittens, outfit and rig.
+Tasks:
+- [x] Verify the fitted source and isolate hair color from the shared atlas.
+- [x] Make an independent GLB, packed master, thumbnail and shelf entry.
+- [x] Compare the rendered hair, face, outfit, motion and stage download.
+Acceptance criteria:
+The hair reads black from front and back with visible strand contours.
+Original Ink and Ink Cuffs remain independently selectable and unchanged.
+The final copy retains the same skeleton, weighted surfaces and face controls.
+Completion evidence:
+Ink Final is a distinct entry. All 178 buffer views outside the PNG and
+hair UVs matched Ink Cuffs. The hair fill is black with graphite crayon
+lines; the trousers and other colors are unchanged. The 774957-triangle
+GLB has 22 joints and 18 bindings for twelve facial controls. The packed
+master reopened in Blender. The graphical Godot stage and browser used
+the same file. The raised mitten, both waves, blink and black hair were
+checked in real views. These synthetic poses do not imply owner approval.
+Completion log:
+- 2027-01-01: Confirmed that the fitted Ink Cuffs is the base and that the
+  hair outline and cargo trousers share pigment on the original atlas.
+- 2027-01-01: Isolated the hair outline in unused texture space. Compared
+  both editions from the face, side and elevated wave. Verified front
+  and rear hair, the stage download and return to the last selected fit.

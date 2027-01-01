@@ -1,0 +1,48 @@
+15 - Undoable whole-part and triangle removal
+Status: DONE
+Issue: https://github.com/Zanark/ModelRoom/issues/14
+Project: https://github.com/users/Zanark/projects/11
+Milestone: Local geometry selection/removal from entire models to individual triangles.
+Dependencies: 04_LOCAL_SHELF_AND_SHARED_MOTION.todo, 13_VIEWER_PERFORMANCE.todo
+Purpose:
+Let the owner remove unwanted geometry from any supported loaded triangle mesh,
+with explicit selection previews, fine tools and topology-aware smart patches.
+Tasks:
+- [x] Inspect model/rig/paint/shelf/export ownership and preserve original files.
+- [x] Add whole-part/model, triangle, brush, smart patch and island selection.
+- [x] Add additive/subtractive selection, grow/shrink/invert, deletion and undo/reset.
+- [x] Preserve vertex attributes, rigs, materials, morphs and editable empty models.
+- [x] Qualify actual selection/deletion/undo/retention/export and high-detail cost.
+- [x] Update guides, ledger, issue/Project and owned continuity with evidence.
+Acceptance criteria:
+Selections are highlighted before deletion. The owner can remove all surfaces,
+an entire mesh or individual triangles and undo/redo/reset per retained model.
+Smart selection uses shared-edge connectivity, angles and optional material
+boundaries, not invented semantic recognition. Fine detail stops at authored
+triangle resolution; open cuts are disclosed, not falsely claimed watertight.
+Original files are untouched; exported GLB actually omits deleted vertices/faces
+while preserving remaining attributes and bone/animation hierarchy. Empty
+models remain editable/restorable but cannot export an invalid empty primitive.
+Painting, lights, camera controls and model switching do not collide with edits.
+No continuously running CPU skin scans, external service or private publication.
+Completion evidence:
+All28Node contracts, including five focused geometry cases, pass. Four actual
+Edge geometry plus three retained lighting cases pass real clicks/keys/history/
+independent sessions/empty models and validator-clean rigged exports/reimport.
+Source/document/TODO checks and build pass. Actual static-subpath selection,
+deletion/Undo/export and narrow mobile layout qualify; original deliveries
+unchanged. Matched headed high-detail clear/217-facepreview/preview/clear gives
+16.7msmedian/16.8-16.9msp95, no recurring skin scans/shadow passes, stable warmed
+helper resources and settled idle. Initial cache/dab243ms versus warm13.2ms:
+not a universal frame/input guarantee. Limits documented in README/user guide/
+architecture/verification; ledger and owned technical continuity updated.
+Same issue14/Project11 identity and independent managed/lifecycle readback are
+retained in the tracking receipts. No asset publication or Blender claim.
+Completion log:
+- 2026-11-08: User requested full deletion, fine detail and smart part-like polygon
+  selection. Chose explicit undoable triangle editing, including compact vertex
+  attributes and retained bones; no AI inference, automatic caps or subdivision.
+- 2026-11-08: Implemented and qualified actual compact geometry editing, retained
+  rig/morph/material attributes, per-model history and empty export handling.
+  Gold preview/keyboard/pointer/paint/light isolation and original preservation
+  exercised in real browsers. Public-safe guides/tracking and owned records updated.

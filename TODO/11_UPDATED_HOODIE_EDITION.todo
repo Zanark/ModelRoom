@@ -1,0 +1,54 @@
+11 - Updated hoodie character edition and source preservation
+
+Status: DONE
+Milestone: Separate updated-hoodie shelf model with preserved originals.
+Dependencies: 09_ASSEMBLED_CHARACTER.todo; existing rig/motion/paint contracts.
+Issue: https://github.com/Zanark/ModelRoom/issues/10
+Project: https://github.com/users/Zanark/projects/11
+
+Purpose:
+Fit the newly supplied T-pose hoodie to the existing modular character as an
+independent edition, without replacing the repaired older hoodie model.
+Keep byte-verified private copies of all six supplied source GLBs in this base.
+
+Tasks:
+- Preserve and verify all supplied source GLBs without modifying Downloads.
+- Inspect the new hoodie, fit its actual silhouette and retain its source mesh.
+- Color/bake portable clothing maps and bind the shared humanoid rig.
+- Add an independent shelf/deep link with paused T-pose and retained painting.
+- Qualify actual browser interactions, downloads and native Blender deformation.
+- Update affected guides, ledger, tracking and owned private continuity.
+
+Acceptance criteria:
+- Existing model editions and their source/export deliveries remain intact.
+- A new installed model uses the updated hoodie with the original body/cargos/shoes.
+- Actual rigged skin deforms; colors/maps/export remain portable and independent.
+- Source copies match supplied bytes; no private assets published or committed.
+- Technical qualification is not aesthetic approval or cloth-collision proof.
+
+Completion evidence:
+Actual fitted source uses all73448hoodie vertices/146932triangles without
+the older warp/cutters; dressed486151triangles/tenroles/22bones/max4weights.
+Packed4Kcolor/2Knormal/roughness and explicit tangents; no tangent repair needed.
+Both exercised Edge edition cases pass painting/undo/session independence,
+moving skin, actual sixclip download and returned GLB deformation. Source and
+download validate0errors; actual byte/hash receipts match all four new deliveries.
+Blender reopens master/bothGLBs and saves/reopens animatednative in bindT;
+all six actions deform and every garment role moves in Walk/Run.
+Source/docs/21Node/build pass. Actual production root/reload/deeplinks/new-absent
+older-default/bare/expected404fallback/live4173 paths pass with no page errors
+or external requests. Existing source/native/animated and recovery hashes match.
+All six copied source GLBs independently match Downloads bytes/hashes.
+Inspected actual textured front/isometric plus native Walk/Wave frames.
+No user aesthetic approval, cloth-collision certification or public deployment.
+
+Completion log:
+2026-11-08: User supplied a new hoodie and requested another model plus retained
+copies. Archived six actual source GLBs with exact byte/hash readback. Source
+inspection shows one T-pose hoodie, not the older two-copy lowered-sleeve file.
+2026-11-08: Rejected clipped/jagged drawstring coordinate masks. Reused
+crease-aware face-graph propagation for full ecru cords and clean charcoal fabric.
+Built a separate edition and retained all older delivery files. Corrected final
+authoring-report tangent count capture; actual regenerated report records zero.
+Windows watcher EBUSY during the new download copy and existing shader/bundle
+advisories disclosed; actual interactions, exports and live server still pass.

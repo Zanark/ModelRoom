@@ -1,29 +1,34 @@
-import { Box3, Vector3 } from 'three';
+import { Box3, PropertyBinding, Vector3 } from 'three';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { cloneAsset, disposeSkeletons } from './rig/asset.js';
 
-export const MAX_GLB_BYTES = 50 * 1024 * 1024;
+export const MAX_GLB_BYTES = 64 * 1024 * 1024;
 
-export function inspectModel(root) {
+export function inspectModel(root, { allowEmpty = false } = {}) {
   root.updateMatrixWorld(true);
   const box = new Box3().setFromObject(root, true);
-  if (box.isEmpty()) throw new Error('The model has no visible mesh bounds.');
-  const size = box.getSize(new Vector3());
-  if (![...size, ...box.min, ...box.max].every(Number.isFinite) || size.length() <= 0) throw new Error('The model has invalid or empty dimensions.');
   let meshes = 0;
   let triangles = 0;
   root.traverse((node) => {
     if (!node.isMesh) return;
+    const count = (node.geometry.index?.count ?? node.geometry.attributes.position?.count ?? 0) / 3;
+    if (!count) return;
     meshes++;
-    triangles += (node.geometry.index?.count ?? node.geometry.attributes.position?.count ?? 0) / 3;
+    triangles += count;
   });
-  if (!meshes) throw new Error('The model does not contain any meshes.');
-  return { box, size, meshes, triangles: Math.round(triangles) };
+  const empty = !meshes;
+  if (empty && !allowEmpty) throw new Error('The model has no remaining triangles or mesh bounds. Undo geometry removal before downloading.');
+  if (empty) box.set(new Vector3(-0.5, 0, -0.5), new Vector3(0.5, 1, 0.5));
+  if (box.isEmpty()) throw new Error('The model has no visible mesh bounds.');
+  const size = box.getSize(new Vector3());
+  if (![...size, ...box.min, ...box.max].every(Number.isFinite) || size.length() <= 0) throw new Error('The model has invalid or empty dimensions.');
+  return { box, size, meshes, triangles: Math.round(triangles), empty };
 }
 
 export function readGLBManifest(buffer) {
   if (!(buffer instanceof ArrayBuffer) || buffer.byteLength < 20) throw new Error('Not a valid binary glTF (.glb) file.');
-  if (buffer.byteLength > MAX_GLB_BYTES) throw new Error('Please use a GLB smaller than 50 MB.');
+  if (buffer.byteLength > MAX_GLB_BYTES) throw new Error(`Please use a GLB no larger than ${MAX_GLB_BYTES / 1024 / 1024} MiB.`);
   const view = new DataView(buffer);
   if (view.getUint32(0, true) !== 0x46546c67 || view.getUint32(4, true) !== 2 || view.getUint32(8, true) !== buffer.byteLength) {
     throw new Error('Not a valid glTF 2.0 binary file.');
@@ -39,11 +44,15 @@ export function readGLBManifest(buffer) {
   return manifest;
 }
 
-export async function importGLB(buffer) {
+export async function importGLB(buffer, { motionOnly = false } = {}) {
   readGLBManifest(buffer);
   const gltf = await new GLTFLoader().parseAsync(buffer, '');
   try {
-    inspectModel(gltf.scene);
+    if (!motionOnly) inspectModel(gltf.scene);
+    if (motionOnly && !gltf.animations.length) throw new Error('This GLB has no animation clips to transfer.');
+    gltf.scene.animations = gltf.animations;
+    const validationCopy = cloneAsset(gltf.scene).root;
+    disposeSkeletons(validationCopy);
     gltf.scene.traverse((node) => { if (node.isMesh) { node.castShadow = true; node.receiveShadow = true; } });
     return gltf.scene;
   } catch (error) {
@@ -52,17 +61,39 @@ export async function importGLB(buffer) {
   }
 }
 
-export async function exportGLB(root) {
+export async function exportGLB(root, { includeAnimations = true } = {}) {
   inspectModel(root);
   // Clone the hierarchy so exporting never changes the live model's parent or pose.
-  const clone = root.clone(true);
-  clone.updateMatrixWorld(true);
-  const result = await new GLTFExporter().parseAsync(clone, { binary: true, trs: true, onlyVisible: true, maxTextureSize: 2048 });
-  if (!(result instanceof ArrayBuffer)) throw new Error('The exporter did not produce a binary model.');
-  return result;
+  const { root: copy } = cloneAsset(root, includeAnimations ? root.animations : []);
+  try {
+    copy.updateMatrixWorld(true);
+    const removed = new Set();
+    copy.traverse((node) => {
+      if (node.isBone && typeof node.userData.name === 'string' && node.name === PropertyBinding.sanitizeNodeName(node.userData.name)) {
+        node.name = node.userData.name;
+      }
+      if (!node.isMesh || (node.geometry.index?.count ?? node.geometry.attributes.position.count)) return;
+      removed.add(node.uuid);
+      // Retain the transform/bone hierarchy without serializing a zero-vertex primitive.
+      node.isMesh = false; node.isSkinnedMesh = false; node.type = 'Object3D';
+    });
+    copy.animations = copy.animations.filter((clip) => {
+      clip.tracks = clip.tracks.filter((track) => {
+        const path = PropertyBinding.parseTrackName(track.name);
+        return !removed.has(path.nodeName) || path.propertyName !== 'morphTargetInfluences';
+      });
+      clip.optimize();
+      return clip.tracks.length;
+    });
+    const result = await new GLTFExporter().parseAsync(copy, { binary: true, trs: true, onlyVisible: false, maxTextureSize: 4096, animations: copy.animations });
+    if (!(result instanceof ArrayBuffer)) throw new Error('The exporter did not produce a binary model.');
+    return result;
+  } finally { disposeSkeletons(copy); }
 }
 
 export function disposeModel(root) {
+  root.dispatchEvent({ type: 'dispose' });
+  disposeSkeletons(root);
   const resources = new Set();
   const bitmaps = new Set();
   root.traverse((node) => {

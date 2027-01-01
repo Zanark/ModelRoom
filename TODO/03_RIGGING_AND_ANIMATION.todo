@@ -1,0 +1,49 @@
+Model Room rigging and animation
+Status: DONE
+Milestone: Inspect, pose, animate and exchange real skinned characters
+Issue: https://github.com/Zanark/ModelRoom/issues/2
+Project: https://github.com/users/Zanark/projects/11
+Dependencies: 01_MODEL_ROOM_FOUNDATION.todo
+Purpose:
+Extend the local-first static workbench with an original weighted human,
+external-rig playback, explicit humanoid mapping and portable animation.
+Tasks:
+- [x] Build original Ari with 22 bones, normalized skin weights and named materials.
+- [x] Add poses, local joint offsets, skeleton overlay and saved-pose clips.
+- [x] Add six sampled starter motions, playback, seeking, speed and loop controls.
+- [x] Retain imported clips/morph tracks and use skeleton-aware export cloning.
+- [x] Transfer selected recognized humanoid motion with bind-axis compensation.
+- [x] Verify real external rig playback and explicit unsupported hierarchy errors.
+- [x] Execute native Blender import, evaluated deformation and return GLB playback.
+- [x] Finish focused regressions, production qualification and affected documentation.
+- [x] Verify actual issue/Project tracking and refresh owned continuity.
+Acceptance criteria:
+The box workflow remains usable. Ari and imported core GLBs have real deforming
+skins; pose/playback controls change them. All-clips and current-pose downloads
+retain skinning without viewer helpers. Actual Blender roundtrip is tested,
+not inferred from format support. Mapping failures are explicit; no promise of
+universal retargeting, transferred IK/Rigify controls or realistic hand/face rigs.
+Completion evidence:
+Source/docs checks, 13 Node cases, 11 real Edge cases and production build pass.
+Actual production-subpath playback and native Blender interchange are qualified.
+Tracking maps to issue 2 and its actual Project 11 item; retained remote readback
+is in github-sync-state.json. Owned continuity records the verified handoff.
+Human aesthetic approval and publication are separate. No rigging commit/push
+or public-site deployment is authorized here.
+Completion log:
+- 2026-11-08: Began rigging after verified foundation commit 650b23f.
+  Added weighted Ari, rig session, mapped poses/motions and GLB clip retention.
+  External CC0 RobotExpressive retained 14 clips and facial morph channels.
+  Its independent feet correctly block generated target motion, while its
+  recognized source joints can transfer sampled world-space motion to Ari.
+- 2026-11-08: Located existing Blender 4.5.14 LTS outside PATH; ran it without
+  modifying the sibling tool installation. Imported one armature, 22 bones,
+  one weighted mesh, 22 groups, five materials and six actions. Evaluated
+  walking deformation changed vertices by 0.785659 m. Exported six clips back
+  to GLB, imported and played them in Model Room. Validator: zero errors and
+  one NODE_SKINNED_MESH_NON_ROOT warning on Blender's parented skin node.
+- 2026-11-08: Final Node/browser/build gates pass without skips. Actual human
+  and returned Blender GLBs have zero errors and one disclosed parented-skin
+  warning each. Zero-weight joint slots corrected and regression-tested.
+  Inspected real desktop, pose, dark and phone captures. Production-subpath
+  playback has no page errors, failed responses or runtime external requests.

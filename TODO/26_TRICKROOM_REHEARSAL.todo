@@ -1,0 +1,39 @@
+26 TrickRoom joint and motion rehearsal
+Status: DONE
+Milestone: Add an independent TrickRoom rehearsal to Bring to life.
+Dependencies: 03_RIGGING_AND_ANIMATION.todo, 22_FULL_DETAIL_EXPRESSIONS.todo
+Workstream-ID: modelroom-26
+Issue: https://github.com/Zanark/ModelRoom/issues/23
+Project: https://github.com/users/Zanark/projects/11
+Purpose:
+Inspect any model against the actual stage joint and facial contract. Rehearse
+the expected motion before opening a separate capture application.
+Tasks:
+- [x] Expose joint hierarchy and morph diagnostics for the selected model.
+- [x] Exercise the stage motion, individual channels, combinations and reset.
+- [x] Verify real browser behavior, including missing capabilities and switching.
+- [x] Compare the Godot step test and optional garment spring on eligible rigs.
+- [x] Explain what is simulated versus exercised on the native stage.
+Acceptance criteria:
+Keep existing pose and clip controls. The rehearsal must not silently substitute
+library animation, change a rest rig or claim that unsupported models are ready.
+Retain authored lengths, apply shared face names on every carrier and make
+returning from rehearsal predictable. Do not require input devices or a service.
+Completion evidence:
+128 time-matched browser comparisons across four native-tested rigs passed
+for full demo, cropped legs, face-only and no-face states. The player shares
+playback, speed, loop and scrub controls, but not model animation tracks.
+Mapped aliases remain distinct from canonical names. Tests exercise mixed
+skin visibility, clip restoration, per-joint controls, shelf switching and
+phone width. Four native rigs matched another 132 time samples of the Godot
+step test and garment inverse binds. The independent 23-role fixture has
+no eligible trousers; a face-only GLB can exercise a lone channel. These
+are synthetic exercises, not a live capture guarantee.
+Completion log:
+- 2026-12-31: Opened a separate workstream for a reusable rehearsal, not a
+  character-specific animation baked into the source files.
+- 2026-12-31: Parity checks exposed truncated partial-mode timelines and a
+  non-unit quaternion test assumption. Aligned the sample windows and compared
+  hidden joints directly to their stored bind values. Final comparisons pass.
+- 2027-01-01: Matched the stage's J and C controls without changing the shared
+  skeleton. Moved the toolbar clear of the shoes at compact viewport heights.

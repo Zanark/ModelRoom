@@ -1,0 +1,60 @@
+29 Character joint fit
+Status: DONE
+Milestone: Natural arm and leg motion on independently inspectable copies.
+Dependencies: 25_TRICKROOM_MODEL_ZANARK.todo, 26_TRICKROOM_REHEARSAL.todo, 27_CHIBI_ZANARK.todo, 28_ZANARK_SIGNATURE.todo
+Workstream-ID: modelroom-29
+Issue: https://github.com/Zanark/ModelRoom/issues/26
+Project: https://github.com/users/Zanark/projects/11
+Purpose:
+Preserve the original models. Use detailed TrickRoomModelZanark as the
+principal full-body reference. Correct the wrist fold, move the thigh
+pivots inside the pelvis and support the seat during knee lifts. Address
+the chibi closed-eye arches and the separate Ink cuff and headset request.
+Tasks:
+- [x] Identify the installed humanoids and inspect joint and garment placement.
+- [x] Correct the synthetic wrist aim and joint behavior, with an explicit
+      way to compare the original Studio signal.
+- [x] Build separate fitted copies and check the raised knees from behind.
+- [x] Open the Ink cuffs without losing the loose silhouette. Recolor only
+      that copy's headphones. Curve the chibi blinks without changing open eyes.
+- [x] Exercise the shelf, joint motion, actual downloads and native stage.
+- [x] Record visual evidence, checks and limits.
+Acceptance criteria:
+The corrected palm follows the raised forearm instead of folding back into
+it. The waist and seat remain supported above a moving thigh. Use real
+deformed views of every installed character, not just joint names or file
+counts. Preserve the older shelf, assets and editable sessions. Keep the
+exact input comparison distinct from a deliberately corrected demonstration.
+Completion evidence:
+17 independent rigged GLB and packed Blender pairs on Joint fit, plus
+three link-only procedural fits. All 76 protected files matched. The
+detailed copy uses shaped palms, fingers and thumbs. Its thigh sockets
+are 107 mm lower and 24 mm farther in than before. The adjusted wave
+keeps the hand upright, and the raised knee moves beneath a supported
+seat. The original Studio signal remains available as a separate check.
+
+Inspected posed views for all 20, including side and rear knee lifts.
+Exercised 21 mapped roles per fit and sampled 15455 rehearsal frames.
+Zero GLB validation errors; warnings retained. All 17 editable masters
+reopened. The eight new stage GLBs ran in graphical Godot, with separate
+raw sender comparisons and 5600 adjusted take samples replayed. All three
+chibi fits have curved blinks and a wider Ari wave. Ink Cuffs keeps black
+fills, grey lines, open sleeve ends and a separate headset palette.
+
+Live local links, retained edits, original startup, paired downloads,
+two six-clip export round trips and the static build were exercised.
+Synthetic input only. No claim of live camera behavior, collision-free
+arbitrary poses, individual finger control, human approval or publication.
+Completion log:
+- 2027-01-01: Confirmed the sample finger target still points down as the
+  forearm rises. Inspected the different proportions and weighted clothing
+  on all 17 installed humanoid files. Started an independent Ink cuff pass.
+- 2027-01-01: Separated the fitted rehearsal from the original comparison.
+  Reshaped the trouser seat and bound the rear seam to the pelvis. Refit
+  the asymmetric sleeve openings rather than stretching the palm. Added
+  lining to the reduced shoe copy and toe weights to the Ari fit.
+- 2027-01-01: Matched all eight stage downloads to the graphical inputs.
+  Saved and replayed corrected gestures separately from neutral GLBs.
+  A second disappearing hand in the Ari wave was behind the chibi head,
+  not inside the sleeve. Moved the elbow out and checked visible pixels
+  in both wave directions, the Waving preset and the closed-eye portraits.

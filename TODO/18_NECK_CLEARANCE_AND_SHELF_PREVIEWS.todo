@@ -1,0 +1,62 @@
+18 - Slight neck clearance and installed shelf previews
+Status: DONE
+Milestone: A minimally extended-neck copy of the existing supplied-headphones model.
+Dependencies: 17_SUPPLIED_HEADPHONES_EDITION.todo, 04_LOCAL_SHELF_AND_SHARED_MOTION.todo
+Workstream-ID: modelroom-18
+Issue: https://github.com/Zanark/ModelRoom/issues/17
+Project: https://github.com/users/Zanark/projects/11
+Purpose:
+Copy Urban Beat / Supplied Headphones, exposing a little of its existing neck
+above the hoodie without replacing its head, hair or headphone geometry.
+Replace the remaining installed-model shelf icons with real model previews.
+Tasks:
+- [x] Remove the rejected replacement-head edition from the website.
+- [x] Dispose of its generated derivative files, preserving the supplied original archive.
+- [x] Copy the qualified supplied-headphones master and slightly lengthen its neck.
+- [x] Preserve the head's appearance and worn headset arrangement; keep garments unchanged.
+- [x] Qualify visible clearance, weighted head/neck motion and portable export/reimport.
+- [x] Generate static installed-model previews without runtime model preloading.
+- [x] Replace every installed-card glyph, keeping imported-card cached previews.
+- [x] Update guides, ledger, issue/Project tracking and owned continuity.
+Acceptance criteria:
+The rejected replacement-head edition is absent from the website and its
+generated candidate directory is removed; original supplied source archives remain.
+The new edition is a copy of Supplied Headphones with only a small neck
+extension. Face, eyes, hair, headset materials and relative wearing arrangement
+remain unchanged. Existing hood, clothes, shoes and older editions are preserved.
+The slight neck exposure is inspected in real front/side views and the neck/head
+remain attached across the shared six motions and actual GLB/native roundtrip.
+Every installed shelf model has a real static image rather than a symbolic icon.
+Previews do not preload high-detail models or add another renderer/animation loop.
+Finite weighted geometry, named roles, embedded standard PBR and model-only
+export remain within the 50 MiB import gate. No public asset publication.
+Technical completion is not aesthetic approval; the rejected candidate is not
+represented as an approved or completed model.
+Completion evidence:
+The owner rejected the replacement-head candidate and redirected work to a
+small neck-only modification of the existing Supplied Headphones edition.
+The copy extends its existing neck 25 mm, with 596 neck-transition vertices.
+Seven garment/shoe roles match exact coordinates/topology/weights/UV/maps.
+Hair, eyes and both headset roles translate rigidly with the unchanged upper
+head; all twelve roles keep topology, weights, UVs and packed images.
+Native/source/actual animated export reopen: 12 surfaces, 514239 triangles,
+22 bones, finite positive transforms, normalized weights, zero head/headset
+intersections and 30 successful motion samples. Maximum headset-following
+error is 0.000233 mm. Actual front/side neck and shelf images inspected.
+Four actual Edge cases pass static asset generation, six motions, portable
+export/reimport, original-edition navigation, seven actual 96x96 previews,
+phone layout and only one binary model request at startup.
+Source is 49008344 bytes; actual animated export 51914044 bytes, below 50 MiB.
+Source syntax, documentation links, eight-field TODO schema, all 28 deterministic
+contracts, production build and whitespace checks pass. Existing Vite
+large-chunk advisory remains; no dependencies, commit/push or deployment.
+Completion log:
+- 2026-11-08: Removed the rejected candidate card and source binding; preserved
+  the unchanged supplied head archive. Began the requested existing-model copy.
+- 2026-11-08: Qualified the small existing-neck copy and static shelf images.
+  Initial preview generation reused one Edge process too long; separate owned
+  generation processes resolved the final-page stall. Vite URL-module requests
+  are not binary model preloads. Corrected capture framing exposes the neckline.
+- 2026-11-08: Updated guides, ledger and owned continuity. Stable-marker
+  discovery found no earlier identity; created issue17 and its single Project11
+  item, independently read back before final lifecycle synchronization.

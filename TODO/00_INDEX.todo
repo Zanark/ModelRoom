@@ -4,6 +4,74 @@ Model Room workstream index
 agent brief workflow, procedural box, Blender-compatible export and local hosting.
 
 02_DEVELOPMENT_LEDGER.todo is the perpetual development journal, not a finite issue.
+03_RIGGING_AND_ANIMATION.todo - DONE: original skinned human, posing,
+animation playback, mapped motion transfer and actual Blender roundtrip.
+04_LOCAL_SHELF_AND_SHARED_MOTION.todo - DONE: cached model previews,
+multiple-file picker and retained imported-model
+shelf and shared Ari animation library, with explicit humanoid compatibility;
+requested Zanark/Ari cards removed while installed models and motions remain.
+05_REFERENCE_CHARACTER.todo - IN_PROGRESS: reference-led faceted character,
+clean-shaven and bearded variants, weighted rig, articulated hands and downloads.
+06_PRIVATE_AVATAR_FINISH.todo - DONE: supplied mesh coloring/shading cleanup,
+private installed shelf card, preserved geometry and actual 4K/native roundtrip.
+07_AVATAR_RIG_AND_PAINT_REPAIR.todo - DONE: weighted supplied humanoid,
+geometry-aware paint boundaries, Ari motions and rigged shelf interchange.
+08_SURFACE_PAINT_AND_STUDIO.todo - DONE: owner surface corrections,
+undo/export and a separate enhanced private rigged avatar edition.
+09_ASSEMBLED_CHARACTER.todo - DONE: separate fitted modular character,
+shared weighted rig, reference-led PBR and installed root startup default.
+10_HOODIE_SLEEVE_REPAIR.todo - DONE: remove hanging hoodie underarm
+webbing with closed rounded reconstruction and retained rig/export behavior.
+11_UPDATED_HOODIE_EDITION.todo - DONE: independent updated-hoodie
+assembly and byte-verified private preservation of supplied model sources.
+12_WAIST_FIT_AND_HEADPHONES.todo - DONE: correct Updated Hoodie waistband,
+reference-led ivory headset, physical cushion contact and hair-band clearance.
+13_VIEWER_PERFORMANCE.todo - DONE: measured high-detail inspection,
+deformation-safe cached skin bounds and change-driven shadows.
+14_STUDIO_LIGHT_STANDS.todo - DONE: qualified minimal labeled light stands,
+independent move/aim/diffuser/power, complete illumination shutoff and bounded cost.
+15_GEOMETRY_REMOVAL.todo - DONE: undoable whole-model/part/triangle removal,
+surface brush, topology/angle/material-aware smart selection and original preservation.
+16_SETTINGS_USABILITY.todo - DONE: independently scrolling desktop inspector,
+collapsed keyboard-accessible sections and optional, concise tool help.
+17_SUPPLIED_HEADPHONES_EDITION.todo - DONE: independent supplied-headset
+edition with woven PBR, contact-only hair tuck and qualified worn/moving attachment.
+18_NECK_CLEARANCE_AND_SHELF_PREVIEWS.todo - DONE: small neck-only
+copy of Supplied Headphones and actual static previews for all installed cards.
+19_PS1_LOW_POLY_EDITION.todo - DONE: separate 3968-triangle,
+flat-faceted pixel-textured copy; actual native/browser qualification. Issue18.
+20_TRICKROOM_COMPATIBLE_DEMO.todo - DONE: independently qualified
+canonical-rig derivative with twelve facial controls and target-compatible export. Issue19.
+21_ORIGINAL_NECK_TRICKROOM.todo - IN_PROGRESS: restored unchanged original;
+separate original-source smooth TrickRoom copy qualified and installed on the demo
+card. Tracking settlement remains pending.
+22_FULL_DETAIL_EXPRESSIONS.todo - DONE: independent original-detail
+Neck Clearance copy, canonical skeleton and twelve real facial controls without
+an added mouth. Preserved PBR/tangents; bounded 64 MiB intake supports its export.
+Technical qualification, guides/ledger and owned continuity complete.
+Same issue/single Project item independently verified CLOSED/COMPLETED/Done.
+Issue: https://github.com/Zanark/ModelRoom/issues/20
+
+24_UNITY_EXPORT.todo - IN_PROGRESS: Unity 6 / URP ZIP, explicit importer setup
+and all-carrier expression component implemented; actual browser/C# checks pass.
+Native Unity validation blocked by unactivated Editor license.
+23_MODEL_ARCHIVE_PUBLICATION.todo - IN_PROGRESS: publish the delivered
+models and workbench with a GIF-first guide and reduced-motion stills. Issue27.
+25_TRICKROOM_MODEL_ZANARK.todo - DONE: detailed and Retro pairs with/without
+a mouth; graphical Godot qualification, protected original. Issue22.
+26_TRICKROOM_REHEARSAL.todo - DONE: reversible Bring it to life stage rehearsal,
+joint and facial diagnostics, Studio pose comparison. Issue23.
+27_CHIBI_ZANARK.todo - DONE: separate Chibi Cat, mouthless crayon Zanark
+and Ink with a solid black oversized hoodie and grey outlines. Issue24.
+28_ZANARK_SIGNATURE.todo - DONE: independent full-body Zanark, new geometry
+and rig, local shelf and graphical TrickRoom rehearsal. Issue25. The owner
+prefers the earlier detailed model; technical delivery is not art approval.
+29_CHARACTER_JOINT_FIT.todo - DONE: 17 separate joint-fit cards, three
+procedural fits, adjusted gestures and native replays, seated hip pivots,
+curved chibi blinks and open Ink cuffs with a new headset palette. Issue26.
+30_INK_FINAL.todo - DONE: black hair on a new copy of the fixed Ink Cuffs
+edition. Both earlier Ink models and their links are unchanged. Issue28.
+
 Each workstream retains Status, Milestone, Dependencies, Purpose, Tasks,
 Acceptance criteria, Completion evidence and Completion log.
 Technical completion is distinct from human aesthetic approval/public deployment.

@@ -1,0 +1,67 @@
+Status: DONE
+Issue: https://github.com/Zanark/ModelRoom/issues/9
+Project: https://github.com/users/Zanark/projects/11
+Milestone: Closed rounded hoodie underarms without stretched webbing
+Dependencies: 09_ASSEMBLED_CHARACTER.todo
+
+Purpose:
+Remove the stretched triangular underarms reported on the assembled character,
+keeping its T-pose, colors, rig, painting, shelf identity and older editions.
+
+Tasks:
+- [x] Inspect the supplied hoodie and diagnose the fitted underarm webbing.
+- [x] Cut both wings and reconstruct closed rounded sleeve undersides.
+- [x] Recompute shading, weights and portable texture maps; preserve the old delivery.
+- [x] Install the corrected model and exercise real motion, painting and export.
+- [x] Finish current verification receipts, guides and ledger.
+
+Acceptance criteria:
+The large hanging underarm wings are removed from both sleeves, with closed
+charcoal surfaces rather than open holes or skin-colored caps. The installed
+model remains paused in T-pose and both sleeves retain weighted deformation.
+Actual animated export and reimport preserve the repaired geometry, colors
+and six motions. Original supplied files and the prior assembled delivery
+remain unchanged in their original and recovery locations. The user's local
+listener and browser tab are not stopped or controlled. No private asset or
+reference upload, exact-likeness claim, commit, push or public deployment.
+
+Completion evidence:
+Repaired hoodie: 43251 native vertices, 86530 triangles, zero boundary edges
+before UV/normal splitting. Dressed character: 425749 triangles, ten roles,
+22 bones and maximum-four normalized weights. Rebuilt 4K color/2K normal/
+roughness maps. Actual focused Edge case passes: both source and animated
+download have sleeve underside heights above 1.175m in both sampled bands;
+paint/undo/retention, weighted motion and actual GLB reimport remain usable.
+Source and actual animated download validate with zero errors, ten disclosed
+parented-skin warnings and zero infos; explicit tangents, no generated-tangent
+warning. Old sampled lows 1.0838/1.0285m fail the new geometric threshold;
+repaired lows 1.1786/1.1800m pass without changed exported position data.
+Native Blender opens the master and both GLBs, saves/reopens animated native
+in T-pose, and all six actions deform evaluated geometry; each hoodie/cargo/
+sneaker role moves in walking/running samples. Reviewed actual textured front/
+isometric views and native Walk/Wave/Run contact sheet. Source/docs/schema
+checks,21Node tests and build pass. Production-subpath/default/reload/explicit
+links, assembly-absent/bare and injected404fallback pass. Actual live4173root
+serves the425749triangle revision; original listener/tab preserved.
+Private source/animatedGLB/native/recovery bytes and receipts are retained;
+remote lifecycle tracking is recorded in the separate verified tracking receipt.
+
+Completion log:
+2026-11-08: User screenshots exposed triangular webs missed by earlier broad
+fit/motion checks. The lowered-sleeve warp blended connected underarm geometry
+too low. Measured the source and removed the unwanted surfaces with closed
+curved Boolean cutters; reconstructed elliptical sleeve bottoms and rounded
+armpits. This is actual mesh cutting, not a claim of detached/restitched sleeves.
+2026-11-08: Rejected the first flat stepped trim. Initial cap faces inherited
+the skin material; mapped the cutter to charcoal cotton before recalculating
+normals, rigging and full texture baking. Preserved the previous source/native/
+animated deliveries before installing the separate qualified candidate.
+2026-11-08: First browser export exposed seven zero tangents at near-collinear
+UV corners. Reused the earlier Studio approach: preserve UVs/topology/weights
+and supply normal-orthogonal unit bases only for those undefined directions.
+Actual browser rerun and native qualification passed; original inputs unchanged.
+2026-11-08: Final source and animatedGLB receipts validate0errors/10warnings/
+0infos. Actual animated download40571452bytes; source39263776bytes.
+Native animated delivery regenerated and reopened. Focused checks/build and
+production/live default pass; inspected textured T-pose and native motions.
+Technical repair is not exact reference identity or user aesthetic approval.

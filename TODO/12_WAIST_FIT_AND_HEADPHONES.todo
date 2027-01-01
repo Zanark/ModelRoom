@@ -1,0 +1,86 @@
+12 - Updated Hoodie waistband fit and headphones
+Status: DONE
+Milestone: Correct garment overlap and fit the supplied reference-led headset.
+Dependencies: 11_UPDATED_HOODIE_EDITION.todo
+Issue: https://github.com/Zanark/ModelRoom/issues/11
+Project: https://github.com/users/Zanark/projects/11
+Purpose:
+Correct cargo waistband protrusion through the Updated Hoodie and add faceted
+cream headphones based on the authored design and the supplied headset sheet.
+Preserve the previous delivered model and all supplied originals.
+Tasks:
+- [x] Measure and correct actual waistband intersection without moving the feet.
+- [x] Add separate portable headphone surfaces rigidly bound to the head.
+- [x] Correct the owner's reported physical cushion/head gap and inspect close views.
+- [x] Adapt cap shape, palette, woven cushions and segmented band to the supplied sheet.
+- [x] Check actual upper cream-band/hair triangle intersections, not just sparse rays.
+- [x] Preserve prior deliveries and use a separate candidate before installation.
+- [x] Verify real browser views, paint, animation, downloads and native reopen.
+- [x] Update relevant guides, tracking, development ledger and owned continuity.
+Acceptance criteria:
+No lower-torso waistband intersection in the bind pose and qualified motion samples.
+Headphones follow the head, have independent cream/padding roles and export.
+Both cushion seat rims contact the actual head surface; rigid motion alone
+does not establish wearable fit. Inspect close front/side views.
+Warm ivory beveled rectangular caps, charcoal woven pads and a segmented padded
+band are reference-led; the tested upper cream band does not intersect hair.
+Updated Hoodie remains the default; other shelf models and originals are unchanged.
+Actual visual/interchange evidence is distinct from user approval or universal
+cloth-collision certification. No private source publication or model uploads.
+Completion evidence:
+Historical first fit delivery:
+Actual previous native asset has 944 hoodie/cargo triangle intersections.
+The retained headphone blueprint and cream render were inspected; no separate
+supplied headphone GLB was found. The procedural Zanark source already contains
+the band, sliders, faceted cups and cushions, all head-weighted.
+Previous delivered candidate has486743triangles/12roles/22bones and rigid Head headphones.
+Corrected2732waist vertices; geometry below0.80m is unchanged. Thirty native
+waist samples across six actual exported clips have zero intersections;
+headphone following error <=1.20e-7m. Relaxed sleeve/trouser contacts are
+separately recorded, not hidden or certified as collision-free cloth.
+Actual front/back/left/iso reviewed; headphone paint/undo/retention and both
+installed assembly browser cases pass. Source45351364bytes/download48475076bytes
+validate0errors/explicit tangents, with original4K/2K garment maps and2K/1K
+headphone maps. Before-fit four deliveries, older assembly/recovery and six
+input archives independently hash-match. Source/docs check,21Node tests, build,
+production subpath/default/reload/links/fallbacks and live4173 all pass.
+Relevant guides, development ledger and owned continuity record the correction.
+The owner subsequently identified floating earcups. Previous motion checks
+prove bone following, not physical fit; the headphone fit is reopened.
+Final installed physical-fit/reference correction:
+Both seat rims trace actual Body/Hair with 1.5mm compression. Independent
+source and actual six-motion download each have twelve contacts per side,
+approximately210mm height/150mm depth coverage, plus146upper-band samples.
+Native32seat points and all thirty motion samples pass contact. Full native
+BVH found36hair/band intersections in a candidate that passed sparse rays;
+widened the band around the actual hair tip. Final reopened master/source/
+animatedGLB/animatednative pass zero upper-cream-band/hair intersections.
+Final source47254128bytes and actual animated50400540bytes validate0errors,
+explicit tangents and the unchanged50MiB gate. Four installed deliveries
+byte-match the qualified candidate; all six archives, earlier assembly/
+recovery and pre-fit/pre-contact deliveries retain their receipt hashes.
+Close front/left/right and production views inspected. Paint/undo/retention,
+six motions/reimport, both installed assembly cases, check/21Node/build and
+production subpath/default/reload/deeplinks/older/partial/bare/expected404/
+live4173 pass. Same shelf/defaultkey, rig and garment/body maps; no new card,
+hair deletion, listener/user-tab control, publication or aesthetic approval.
+Completion log:
+- 2026-11-08: Owner reported waistband clipping and requested headphones on the
+  current model. Measured actual native surfaces; preserve feet/legs and fix
+  the concealed waist plus shared garment motion, not just a color cover-up.
+- 2026-11-08: Triangulated new headphone caps before tangent export; reduced
+  their atlas rather than bypassing the50MiB import gate. Native motion
+  inspection caught raised-thigh hem contacts; retuned the cargo Hips blend
+  and verified all thirty waist samples plus actual rigid headphone following.
+- 2026-11-08: Owner's close screenshot exposes a physical cushion/head gap.
+  Reopen the same workstream; preserve the delivered version and add actual
+  contact/close-view checks rather than repeat bone-following claims.
+- 2026-11-08: Supplied headset sheet guides ivory chamfered rectangular caps
+  and charcoal weave. Native triangle checks caught a narrow hair tip missed
+  by browser samples; widened the fitted segmented band without cutting hair.
+  Qualified a separate final candidate before byte-verified installation.
+  Installation guard first rejected a PowerShell property-count expression;
+  corrected array counting before copying. Playwright filename selectors are
+  regexes: a backslash path found no tests; the filename-only selector ran and
+  both cases passed. Preserve actual failures rather than infer qualification.
+  Reuse issue11/Project11 identity, not another card; reference05 stays open.

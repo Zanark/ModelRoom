@@ -1,72 +1,84 @@
-<p align="center"><img src="public/logo.svg" width="72" alt="Model Room: an open geometric room with a lime spark" /></p>
-<h1 align="center">Model Room</h1>
-<p align="center">A little space for big ideas.<br />A local-first workbench for human ideas and agent-authored 3D models.</p>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/showcase/model-room.png">
+  <img src="docs/showcase/model-room.gif" width="100%" alt="Model Room — a 3D workbench. Detailed Zanark waves beside black-haired Ink Final and Chibi Cat.">
+</picture>
 
-**Describe it with your agent. Inspect it in your room. Take it into Blender.**
+<p align="center">
+  <a href="#open-the-room"><strong>Get started</strong></a> &nbsp; · &nbsp;
+  <a href="models/README.md">Model library</a> &nbsp; · &nbsp;
+  <a href="docs/USER-GUIDE.md">User guide</a> &nbsp; · &nbsp;
+  <a href="docs/BLENDER.md">Blender</a> &nbsp; · &nbsp;
+  <a href="docs/UNITY.md">Unity</a>
+</p>
 
-![Model Room's live cardboard-box workbench](docs/images/workspace.png)
+**Model Room** is a local 3D workbench for inspecting, posing and editing models in your browser. Bring a GLB, pick a character from the shelf, or build a new object with your coding agent. No accounts, uploads or hosted inference.
 
-*The original procedural box in the actual workbench: articulated panels, studio
-lighting, live dimensions and model-only GLB export. No imported finished asset.*
-
-Model Room is a static Three.js website, not a hosted AI service. Your coding
-agent builds original procedural models in this repository from your prompt and
-references. You inspect them here and download real, editable meshes as a
-self-contained **GLB**.
+*On the cover: three separate WebGL captures composited together. The workbench opens one model at a time.*
 
 ## Open the room
 
-```powershell
-cd C:\devdesk\homedesk\ModelRoom
+Use **Node.js 22.12+**, npm, Git LFS and a WebGL2 browser. The full library is about **3.3 GiB**. [Start with just a few models](models/README.md#smaller-checkout) if you want a smaller download.
+
+```sh
+git clone https://github.com/Zanark/ModelRoom.git
+cd ModelRoom
 npm ci
 npm run dev
 ```
 
-Open **http://127.0.0.1:4173/**. Node.js 22.12+ is required; the supported
-Vite 8 Node ranges also include 24+ (Node 26 is used in this workspace).
-The server binds to loopback, not your network. Stop that terminal with Ctrl+C.
+Open **[Model Room](http://127.0.0.1:4173/)** or jump straight to **[Ink Final](http://127.0.0.1:4173/#zanark-ink-final)**. These links open your local server. If you see only the box, [fetch the GLBs](models/README.md#smaller-checkout) and restart the server.
 
-## On the workbench
+## See how a character moves
 
-| Look closer | Make it yours | Take it with you |
-|---|---|---|
-| Full orbit, zoom and pan | Four hinged box flaps | Blender-compatible `.glb` |
-| Seven camera presets, including underneath | Actual dimensions and paper color | Reproducible box recipe `.json` |
-| Wireframe, grid, selectable parts | Three lighting setups and movable light direction | Viewport `.png` |
-| Light/dark interface | Kraft, lilac and ink color studies | Prompt/reference brief `.json` |
-| Local self-contained GLB import | Keyboard and touch navigation | No account, upload or runtime CDN |
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/showcase/workbench.png">
+  <img src="docs/showcase/workbench.gif" width="100%" alt="The Model Room interface showing a knee lift from changing angles, with the character shelf, timeline and expression controls.">
+</picture>
 
-All three starter studies are variations of **one original cardboard-box model**,
-not three independently generated objects. The page cannot generate arbitrary
-models from text. [The agent workflow](docs/AGENT-WORKFLOW.md) explains how new
-objects get built and added.
+*The actual workbench, scrubbing a knee lift on [TrickRoomModelZanark / Fit](http://127.0.0.1:4173/#trickroommodelzanark-fit). Orbit to see whether the thigh moves under the waistband.*
 
-**Controls:** drag to orbit; right-drag to pan; wheel/pinch to zoom. Touch:
-one finger orbits, two fingers pan/pinch. Focus the viewer for arrow-key orbit,
-`+`/`-` zoom and `F` fit. Bottom view hides the ground and grid so the underside
-isn't occluded. Automatic rotation starts off.
+Choose **Bring it to life → TrickRoom**. Pause the wave at **1.36 s**, or select **Knee lifts and foot aim** and compare **0 s** with **3 s**. Switch between **Originals** and **Joint fit** without sharing edits. The rehearsal uses synthetic motion, not a camera.
 
-**Blender:** click **Download model**, then **File > Import > glTF 2.0 (.glb/.gltf)**.
-[Import guide and format limits](docs/BLENDER.md).
+## One blink, three finishes
 
-## Keep making
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/showcase/expressions.png">
+  <img src="docs/showcase/expressions.gif" width="100%" alt="Three animated portraits: textured Crayon, black-haired Ink Final with charcoal outlines, and Chibi Cat in round glasses wink and blink.">
+</picture>
 
-[User guide](docs/USER-GUIDE.md) ·
-[Agent modeling workflow](docs/AGENT-WORKFLOW.md) ·
-[Architecture](docs/ARCHITECTURE.md) ·
-[Research and source receipts](docs/RESEARCH.md) ·
-[Development journal](TODO/02_DEVELOPMENT_LEDGER.todo) ·
-[Workstreams](TODO/00_INDEX.todo) ·
-[Verification](docs/VERIFICATION.md) ·
-[Contributing](AGENTS.md)
+*The same facial controls on [Crayon](http://127.0.0.1:4173/#trickroommodelzanark-chibi-fit), [Ink Final](http://127.0.0.1:4173/#zanark-ink-final) and [Chibi Cat](http://127.0.0.1:4173/#chibi-cat-fit). Watch the dots become arches. The two Zanarks have no drawn mouth.*
 
-```powershell
+Try **Face** at **2 s** in the demo. Compare [original Ink](http://127.0.0.1:4173/#trickroommodelzanark-chibi-ink) with [Ink Cuffs](http://127.0.0.1:4173/#zanark-ink-cuffs) and Ink Final. The two fitted versions keep the mittens visible when the oversized sleeves lift.
+
+## Fold a box
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/showcase/folds.png">
+  <img src="docs/showcase/folds.gif" width="100%" alt="Four kraft cardboard flaps open and close together, shown from an angle, overhead and in profile.">
+</picture>
+
+*Three views of [the everyday box](http://127.0.0.1:4173/#box). Each flap rotates around its own crease. Change the dimensions, paper color or opening, then export the mesh or its construction recipe.*
+
+## Make it yours
+
+| Task | Where to start |
+| --- | --- |
+| Inspect the surface | Drag to orbit, right-drag to pan, scroll to zoom. Press **F** to frame. **Stands** hides the fixtures without turning off the lights. |
+| Edit a model | [Paint a surface](docs/USER-GUIDE.md#correct-surface-colors), recolor a material or [select and remove triangles](docs/USER-GUIDE.md#remove-model-geometry). Undo and reset are per model. |
+| Animate your own GLB | [Map a weighted humanoid](docs/RIGGING.md#use-aris-animations-on-your-model) to try Ari's idle, walk, run, wave, jump and dance. |
+| Take it elsewhere | Download the posed rig or all clips for [Blender](docs/BLENDER.md), prepare a [Unity 6 URP ZIP](docs/UNITY.md), or get the unedited [TrickRoom stage model](docs/USER-GUIDE.md#rehearse-and-download). |
+
+**Download edits before reloading.** Imports and edits live only in the current tab. Saving a brief records your idea and reference filenames for your agent; it does not generate a mesh.
+
+## For contributors
+
+[Modeling workflow](docs/AGENT-WORKFLOW.md) · [Architecture](docs/ARCHITECTURE.md) · [Why a sleeve can twist](docs/book/01-trickroom/chapter.md) · [Research](docs/RESEARCH.md) · [Verification](docs/VERIFICATION.md) · [Workstreams](TODO/00_INDEX.todo) · [Development ledger](TODO/02_DEVELOPMENT_LEDGER.todo) · [Contributing](AGENTS.md)
+
+```sh
 npm run check
 npm test
-npm run build
 npm run test:browser
+npm run build
 ```
 
-`npm run build` creates the deployable static site in `dist`. This task does not
-publish it. Prompts/references are not uploaded or automatically persisted:
-download your brief and retain your original image files.
+Browser tests use Edge on an isolated loopback server. The static build in `dist` includes installed models, including local replacements. Review its contents before sharing. Neither a build nor a Git push deploys a website.

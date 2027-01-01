@@ -1,0 +1,40 @@
+21 - Original Neck Clearance TrickRoom compatibility
+Status: IN_PROGRESS
+Milestone: A separate copy of the original Neck Clearance works in TrickRoom without PS1 styling.
+Dependencies: 18_NECK_CLEARANCE_AND_SHELF_PREVIEWS.todo, 20_TRICKROOM_COMPATIBLE_DEMO.todo
+Workstream-ID: modelroom-21
+Purpose:
+Adapt a copy of the original Neck Clearance master directly for TrickRoom, retaining
+smooth shading and original colors instead of using the PS1-derived demo.
+Preserve the high-detail original shelf edition and archive; leave the PS1 edition unchanged.
+Tasks:
+- [x] Prepare bounded smooth geometry and linearly sampled unquantized color maps.
+- [x] Preserve the neck/headset arrangement and canonicalize the original humanoid rig.
+- [x] Supply twelve actual facial controls and supported embedded materials.
+- [x] Validate actual target import/deformation/Studio, browser export and native reopen.
+- [x] Restore the original Neck Clearance shelf link and preview; install its adapted copy as TrickRoom-DemoModelRoom.
+- [ ] Update guides, causal ledger, guarded issue/Project tracking and owned continuity.
+Acceptance criteria:
+The original-source copy, not the PS1 derivative, is installed at
+trickroom-demomodelroom. The original urban-beat-neck-clearance remains unchanged
+and remains the default. The adapted copy loads in actual TrickRoom
+without a mapping file, including the six-clip actual browser export, within
+the smaller reported embedded-buffer bound. Smooth source normals and linear,
+unquantized color maps survive; necessary interchange simplification is not
+presented as retaining all original polygons. Original source/native and PS1
+asset archives retain their fingerprints. Named roles, canonical 22-bone rig,
+twelve nonzero facial controls and finite four-influence skinning survive.
+Technical compatibility and visual inspection are distinct from art approval,
+live-camera accuracy and arbitrary-pose collision certification.
+Completion evidence:
+The preceding TrickRoom-DemoModelRoom was derived from the PS1 copy. The owner
+explicitly corrected that choice and requested a copy of the original Neck Clearance
+edition instead. A mistaken original-card replacement was reverted. The original
+shelf edition, archival asset and previous derivative remain separate.
+Actual source/animated buffers734240/961600; 8814triangles/13primitives,
+22canonical bones, twelve nonzero controls, smooth normals and256pxlinear maps.
+Actual target/native/browser qualifications pass; original-copy-original shelf
+switching confirms the original retains514239triangles/twelve meshes.
+Completion log:
+- 2026-11-08: Began direct original-source adaptation; no PS1 asset modification.
+- 2026-11-08: Owner corrected the shelf replacement: adapt a separate copy, not the original. Restored the original asset binding and moved the adapted binding to TrickRoom-DemoModelRoom.

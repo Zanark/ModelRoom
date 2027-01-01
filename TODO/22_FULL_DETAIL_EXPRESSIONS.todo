@@ -1,0 +1,54 @@
+22 Full-detail Neck Clearance expression copy
+Status: DONE
+Milestone: Independent original-detail copy with canonical skeleton and twelve expressions, no added mouth.
+Dependencies: 18_NECK_CLEARANCE_AND_SHELF_PREVIEWS.todo
+Workstream-ID: modelroom-22
+Issue: https://github.com/Zanark/ModelRoom/issues/20
+Project: https://github.com/users/Zanark/projects/11
+Purpose:
+Prepare a separate copy of the original Neck Clearance with facial expression
+controls and canonical TrickRoom bone names. Preserve original geometry,
+normals, skinning, UVs and PBR textures. Do not simplify the model to satisfy
+the current target importer. Do not replace original or existing demo editions.
+Tasks:
+- [x] Preserve all twelve original surfaces and material/texture detail.
+- [x] Rename the existing skeleton without altering rest transforms or weights.
+- [x] Add blink, gaze, brow, jaw and smile controls without drawing a mouth.
+- [x] Install a separate shelf card and usable expression controls.
+- [x] Qualify final full-fidelity export/reimport and native reopen.
+- [x] Update guides, causal ledger, guarded issue/Project tracking and owned continuity.
+Acceptance criteria:
+The original 514239 triangles are retained, with only four eyebrow triangles
+added. Original surface fingerprints, packed texture content and protected
+original/demo files remain unchanged. Twelve named controls move finite
+geometry; jaw/smile deform skin without adding mouth geometry or pixels.
+The 22-bone hierarchy uses canonical names with unchanged bind transforms.
+Expression edits survive shelf switching and actual export/reimport.
+The original remains the default. The high-detail copy is explicitly not
+ready for the current TrickRoom importer; target support requires separate work.
+Technical qualification is not owner aesthetic approval or natural facial tracking.
+Completion evidence:
+Native authoring retains exact fingerprints of all twelve original surfaces.
+Six original exported image payloads match byte-for-byte; original normal-map
+tangents and facial deformation normals remain. Source has 514243 triangles,
+13 primitives and 22 canonical bones. All twelve controls change real geometry.
+Blink/gaze couple existing eyes and surrounding face geometry, verified by
+independent changes/reset on both carriers and actual closed-blink/gaze images.
+Original/default and earlier demo/PS1 files remain protected. The full-fidelity
+animated export is 57000096 bytes: above the previous 50 MiB intake, so the
+shared bounded intake becomes 64 MiB instead of stripping original detail.
+Actual Edge verifies twelve changing finite vertex controls, reset, retained
+edits, six motions and actual download/reimport with preserved expression weights,
+canonical bones and PBR channels. Source/export GLB validator errors: zero.
+Native/source/actual animated reopen each pass twelve morphs; eighteen skeletal
+samples deform skin and all six actions survive native save/reopen.
+Original/default preservation, coupled demo targets, ten cached shelf previews,
+one startup model and mobile behavior pass. Source/docs/TODO checks, all
+28 deterministic contracts, production build and whitespace pass.
+Guides, causal ledger and owned continuity persisted with exact episode readback.
+Mapped issue and single Project item independently guarded before final sync.
+Completion log:
+- 2026-11-09: Owner requested a new original-source model and confirmed jaw/smile deformation without a drawn mouth. Began an independent full-detail edition.
+- 2026-11-09: Final original-detail source, actual twelve-control/six-motion browser export/reimport, native reopen and bounded 64 MiB intake qualified. Current TrickRoom import restrictions remain explicit.
+- 2026-11-09: Visual inspection caught incomplete eye-only blinks. Coupled existing body/eye morphs close and move the eye openings, without neutral-source edits or a drawn mouth; strengthened carrier checks and actual browser/native roundtrip pass.
+- 2026-11-09: Guides/ledger and owned continuity persisted; exact episode readback succeeds. Completed managed description/lifecycle sync uses the independently guarded existing issue and single Project identity.

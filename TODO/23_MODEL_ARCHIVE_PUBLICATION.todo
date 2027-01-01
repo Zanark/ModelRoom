@@ -1,0 +1,50 @@
+23 Model archive publication
+Status: IN_PROGRESS
+Milestone: Push the model workbench and approved archive with a GIF-first README.
+Dependencies: 22_FULL_DETAIL_EXPRESSIONS.todo
+Workstream-ID: modelroom-23
+Issue: https://github.com/Zanark/ModelRoom/issues/27
+Project: https://github.com/users/Zanark/projects/11
+Purpose:
+Publish the latest build of every named shelf model, including all chibi
+variants, GLBs, editable Blender masters and current animated deliveries.
+Remove obsolete local builds and superseded backups, not protected originals,
+source material or private work. Do not publish raw references, debug/test
+exports, private context, local motion recordings or superseded versions.
+Tasks:
+- [x] Package and hash-verify the explicit model allowlist with Git LFS.
+- [x] Remove machine-specific path strings from public Blender copies only,
+      compare the untouched payloads and reopen the packed files.
+- [x] Keep a clean checkout's installed shelf usable without private authoring files.
+- [x] Verify kept files by hash before and after removing superseded builds.
+- [x] Capture the real models in motion, review the loops and matching stills,
+      and make the root README a concise starting point.
+- [ ] Validate publication, update documentation/tracking and commit all requested work.
+- [ ] Push and independently verify the remote commit and LFS objects.
+Acceptance criteria:
+GLBs and previews must match their source bytes. Public Blender copies may
+only differ in reviewed path fields. Record the actual published hashes.
+All 17 original and 18 fitted shelf editions and previews must restore
+from published files without overwriting local authoring. GitHub should
+render the actual GIFs with captions and reduced-motion alternatives.
+No secrets, raw references, private context, debug candidates or build outputs
+are staged. Git LFS covers model binaries. The remote branch resolves to the
+actual new commit and every selected LFS object is uploaded. No website deployment.
+Completion evidence:
+132 catalogued files: 49 GLBs, 48 reopened Blender masters and 35 previews.
+97 unique LFS objects. All 35 shelf GLBs restored and built in isolation.
+The four README loops have matching stills. All 450 protected file hashes
+matched after the scoped cleanup. Remote publication readback pending.
+Completion log:
+- 2026-11-09: Owner explicitly requested commit/push of all models and confirmed inclusion of historical delivered versions, Blender masters and animated exports.
+- 2027-01-01: Resumed for the requested push and README GIFs. Extended the
+  original nine-model shelf plan to the delivered stage and joint-fit pairs.
+  The preflight found local file-browser paths inside the editable masters;
+  do not publish those strings or modify the original authoring files.
+- 2027-01-01: Owner narrowed the push and cleanup to the latest build of
+  each named shelf model, both lists and all chibi variants. This supersedes
+  the historical archive request. No older build was pushed.
+- 2027-01-01: Compared all Blender payloads outside the path fields,
+  restored the current shelf, and verified the stills and GIF palette
+  output. Excluded 36 stale package copies and removed 810 old build,
+  test and backup files without touching the protected set.

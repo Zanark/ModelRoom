@@ -1,0 +1,61 @@
+Status: IN_PROGRESS
+Milestone: Reference-led low-poly character in clean-shaven and bearded variants
+Dependencies: 03_RIGGING_AND_ANIMATION.todo; 04_LOCAL_SHELF_AND_SHARED_MOTION.todo
+
+Purpose:
+Author two fully inspectable original procedural character variants from the
+supplied visual brief, with a deforming humanoid rig and Blender-ready downloads.
+Keep original reference files private; technical checks are not likeness approval.
+Issue: https://github.com/Zanark/ModelRoom/issues/4
+Project: https://github.com/users/Zanark/projects/11
+
+Tasks:
+- [x] Inspect all twenty supplied images and retain private source/review receipts.
+- [ ] Author the faceted silhouette, clothing, hair, headphones, hands and variants.
+- [x] Connect both shelf entries to posing, joint editing, animation and GLB export.
+- [x] Compare actual multi-angle renders and exercise deformation/download/reimport.
+- [ ] Keep guides, ledger, issue/Project tracking and continuity current through visual acceptance.
+- [ ] Rework the rejected silhouette against the supplied comparison, not just rig tests.
+- [x] Open authored characters in T-pose and the workspace in dark theme by default.
+
+Acceptance criteria:
+Both variants are independently selectable; shared hair, headphones, hoodie,
+cargo pockets and shoes reflect the reviewed brief, not Ari recolored.
+Clean face has no beard/moustache; bearded face uses thin stubble/moustache.
+Normalized weights, finite geometry, identifiable parts and articulated fingers.
+Existing poses/motions and actual downloaded skin/clip reimport work locally.
+No reference-image upload/build inclusion, runtime CDN, remote inference or push.
+State approximations and unresolved aesthetic approval honestly.
+
+Completion evidence:
+Implemented independent 52-bone variants with nine weighted parts, thirteen PBR
+materials and three embedded generated images. Both actual browser downloads
+validate without errors and return with deforming skins and six Room clips.
+Native Blender 4.5.14 LTS imports both with one armature, 52 bones, nine weighted
+meshes and six actions. Returned GLBs play/scrub in Edge; zero validator errors
+and nine parented-skin warnings per returned asset. Reports remain private.
+Visual fidelity is NOT complete or accepted; technical checks do not close this
+workstream. Source remains local, uncommitted and unpushed.
+Source/docs/TODO checks, 18 Node cases, production build and all 15 Edge cases
+pass. After the final visibility-only changes, all 18 Node cases, build, both
+character browser cases and native/returned-browser qualification were rerun.
+Build remains approximately803kB/210kBgzip with the existing bundle advisory;
+shader precision warnings remain disclosed.
+
+Completion log:
+- 2026-11-08: Began after reading all twenty images in five labeled contact
+  sheets plus four full-size key sheets. Chose turnarounds over conflicting
+  printed coordinate/length tables. Private review receipt under ignored .local.
+- 2026-11-08: User rejected the first visual result. Narrowing the torso and
+  sleeves, widening the trouser stance/hem, rebuilding broad fringe clumps and
+  lowering high-contrast trim are revisions in progress, not accepted likeness.
+- 2026-11-08: Revised ridged/asymmetric fringe, layered cups, V-neck hood,
+  sparse beard pixels, angled trouser folds and outward-sloping cargo pockets.
+  Corrected pockets hidden inside the trousers and over-raised sneaker laces.
+  Removed belt hardware protruding through the hoodie and lowered the bright
+  headband crown beneath the hair after inspecting the rendered result.
+  Dark startup and authored T-pose preserve imported-session behavior.
+- 2026-11-08: Real Blender import/evaluated skin/export and returned browser
+  playback executed for both variants. Initial browser T-pose test was wrongly
+  asserted after import; moved to authored-character selection and reran both
+  cases successfully. Visual reference comparison remains a separate open gate.

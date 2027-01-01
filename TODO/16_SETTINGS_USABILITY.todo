@@ -1,0 +1,52 @@
+Model Room - compact, independently scrolling settings
+Workstream-ID: modelroom-16
+Issue: https://github.com/Zanark/ModelRoom/issues/15
+Project: https://github.com/users/Zanark/projects/11
+Status: DONE
+Milestone: Keep the model visible while navigating settings
+Dependencies: 01_MODEL_ROOM_FOUNDATION.todo; 14_STUDIO_LIGHT_STANDS.todo; 15_GEOMETRY_REMOVAL.todo
+
+Purpose:
+Give the desktop inspector its own scroll area, collapse settings by default
+and reduce nonessential visible explanations without hiding errors or limits.
+
+Tasks:
+- [x] Bound desktop columns to the available viewport and isolate their scrolling.
+- [x] Use native, keyboard-accessible collapsed settings and export sections.
+- [x] Move model descriptions and lengthy tool limitations into optional help.
+- [x] Keep live status/errors, existing controls and model ownership intact.
+- [x] Preserve normal stacked page flow on tablet/phone widths.
+- [x] Qualify actual wheel, keyboard, short-screen and phone behavior in Edge.
+- [x] Update legacy interaction fixtures for deliberately exposed controls.
+- [x] Record guides, journal, guarded issue/Project identity and owned continuity.
+
+Acceptance criteria:
+Scrolling the desktop inspector, including at its bottom edge, does not move
+the canvas, camera or center column. Visible sections start closed. Click,
+Enter and Space toggle them; keyboard focus can reach bottom controls on a
+short desktop. The inspector scrolls as needed without horizontal overflow.
+Phone settings remain collapsed in normal page flow. Selection, posing,
+light controls and box changes still work. Original assets remain unchanged.
+No added runtime library, download prompt, public deployment or user-tab control.
+
+Completion evidence:
+2026-11-08: Three actual Edge settings cases qualify root-address collapsed
+startup, independent wheel scrolling/canvas-camera invariance/scroll containment,
+1024x600 keyboard reachability and 390x844 stacked phone layout/master-light-off.
+Five retained Edge cases pass real parts, box parameters/lights, human posing,
+lamp/aim dragging and whole-model deletion/restoration across shelf entries.
+The initial short-screen focus test exposed fractional-pixel clipping; scroll
+padding/margins resolve it and all three settings cases pass afterward.
+Source/document/TODO checks and static production build pass. Desktop/phone
+screenshots are private local evidence, not public publication or user approval.
+Only CSS, native HTML, concise UI copy and test setup change; no model geometry,
+material, rig, export implementation, dependency installation or download.
+
+Completion log:
+2026-11-08: Owner requests an independent right-panel scrollbar, initially
+collapsed sections and less unnecessary text. Desktop columns are independently
+scrollable above 940px; mobile retains ordinary page scrolling. Native details
+preserve control IDs, hidden rig applicability and live status semantics.
+Legacy tests explicitly expose panels, including initially hidden rig groups,
+while dedicated settings tests exercise the real default and keyboard toggles.
+Technical qualification is not aesthetic approval or new Blender validation.

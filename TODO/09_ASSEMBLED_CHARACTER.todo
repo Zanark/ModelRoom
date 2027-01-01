@@ -1,0 +1,65 @@
+Status: DONE
+Issue: https://github.com/Zanark/ModelRoom/issues/8
+Project: https://github.com/users/Zanark/projects/11
+Milestone: Independently fitted and rigged modular character
+Dependencies: 04_LOCAL_SHELF_AND_SHARED_MOTION.todo; 08_SURFACE_PAINT_AND_STUDIO.todo
+
+Purpose:
+Assemble the supplied body, left-hand hoodie, cargos and paired sneakers as a
+new private model, with reference-led colors and portable PBR detail. Make it
+the default root-URL model when installed, preserving every existing edition.
+
+Tasks:
+- [x] Inspect each source, distinguish the two hoodie copies and record fitting decisions.
+- [x] Fit the left hoodie, pants and paired shoes to the body with a shared T-pose.
+- [x] Rig the body and clothing with normalized weights and portable materials.
+- [x] Install a separate optional shelf card and root startup default.
+- [x] Inspect actual rendered views and qualify skin/clothing animation and downloads.
+- [x] Document the actual model, fitting decisions, verification and limitations.
+
+Acceptance criteria:
+Only the left hoodie copy is used. Parts fit as one character with a paused
+T-pose, named independently inspectable surfaces, a real humanoid skeleton and
+embedded colors/detail. Clothing moves with the body rather than floating.
+Root startup and reload select the new installed model; explicit existing
+deep links and ordinary shelf controls remain usable. A clean checkout without
+the private asset remains usable. No source model is overwritten, no private
+asset is uploaded, and no technical check implies aesthetic approval.
+
+Completion evidence:
+427259 dressed triangles, ten named skinned surfaces, one22bone rig and
+normalized maximum4weights. Embedded4Kbase/2Knormal/roughness, explicit tangents
+and six shared motions in the actual browser download. Source and animated
+download validate0errors/10parented-skin warnings/0infos. Native authoring
+preserves the complete41772vertex weighted body as a hidden nonexported guide.
+Native animated file saved/reopened in T-pose; all six actions deform evaluated
+geometry and hoodie/cargos/sneakers move in walking/running samples.
+Source/docs check,21Node/build/newassemblyEdgecase and a separate19existing
+Edgecases pass. Actual production subpath/default/reload/explicit deep links,
+assembly-absent/all-absent builds and expected404preservingbox pass. Existing
+4173server root confirmed with an owned browser, without touching the user tab.
+Reviewed actual textured browser T-pose and native motion contact sheet.
+All four original hashes unchanged. Technical completion is not user visual
+approval or exact-reference identity; no commit/push/public deployment.
+See docs/VERIFICATION.md and docs/BLENDER.md for evidence and native guide limits.
+
+Completion log:
+2026-11-08: Began the requested modular assembly. Actual source inspection finds
+two disconnected hoodie bodies: negative-X is the front/left version and
+positive-X is the back/right version. The body is T-posed; hoodie sleeves are
+lowered and require fitting into T-pose. Sources have no materials or UVs.
+2026-11-08: First sleeve warp moved the hem and clothing depth exposed skin.
+Revised arm-only envelope and depth, culled covered faces in the dressed mesh,
+retained full weighted anatomy in the native master. Measured face depth
+prevented foreground hair from becoming skin. Baked portable maps and exported
+only the rig and dressed parts. No headphones added to this four-part request.
+2026-11-08: Added independent installed model and root default; explicit#box
+preserves intentional box reload. Existing editions stay separate. Browser
+painting/undo, retained sessions, motion and real download/reimport pass.
+Production helper initially navigated only fragments; unique navigation queries
+exercise actual startup rather than adding an unrelated hash router.
+Native qualifier initially measured Blender's auto-selected animation; reset
+actions/NLA before bind-floor checks. Corrected qualifier and all six actions
+pass. No tangent repair needed. Complete native guide is deliberately absent
+from dressed GLB and separate animated native. Sampled fits are not guaranteed
+collision-free under arbitrary extremes; no finger/facial rig or cloth solver.

@@ -3,7 +3,10 @@
   "repository": "Zanark/ModelRoom",
   "mode": "documented-manual-one-way",
   "sourceOfTruth": "local numbered finite TODO files",
-  "excluded": ["00_INDEX.todo", "02_DEVELOPMENT_LEDGER.todo"],
+  "excluded": [
+    "00_INDEX.todo",
+    "02_DEVELOPMENT_LEDGER.todo"
+  ],
   "project": {
     "owner": "Zanark",
     "number": 11,
@@ -11,9 +14,18 @@
     "url": "https://github.com/users/Zanark/projects/11",
     "statusFieldId": "PVTSSF_lAHOAe2wCs4BqpKDzho_XzI",
     "statusOptions": {
-      "NOT_STARTED": {"id": "f75ad846", "name": "Todo"},
-      "IN_PROGRESS": {"id": "47fc9ee4", "name": "In Progress"},
-      "DONE": {"id": "98236657", "name": "Done"}
+      "NOT_STARTED": {
+        "id": "f75ad846",
+        "name": "Todo"
+      },
+      "IN_PROGRESS": {
+        "id": "47fc9ee4",
+        "name": "In Progress"
+      },
+      "DONE": {
+        "id": "98236657",
+        "name": "Done"
+      }
     }
   },
   "workstreams": {
@@ -24,6 +36,276 @@
       "issueUrl": "https://github.com/Zanark/ModelRoom/issues/1",
       "projectItemId": "PVTI_lAHOAe2wCs4BqpKDzhG2DPk",
       "marker": "modelroom:workstream:modelroom-01",
+      "managedStart": "<!-- modelroom:managed:start -->",
+      "managedEnd": "<!-- modelroom:managed:end -->"
+    },
+    "modelroom-03": {
+      "path": "TODO/03_RIGGING_AND_ANIMATION.todo",
+      "issueNumber": 2,
+      "issueId": "I_kwDOVmgPW88AAAABdVlxyA",
+      "issueUrl": "https://github.com/Zanark/ModelRoom/issues/2",
+      "projectItemId": "PVTI_lAHOAe2wCs4BqpKDzhG2XZA",
+      "marker": "modelroom:workstream:modelroom-03",
+      "managedStart": "<!-- modelroom:managed:start -->",
+      "managedEnd": "<!-- modelroom:managed:end -->"
+    },
+    "modelroom-04": {
+      "path": "TODO/04_LOCAL_SHELF_AND_SHARED_MOTION.todo",
+      "issueNumber": 3,
+      "issueId": "I_kwDOVmgPW88AAAABdV6ugQ",
+      "issueUrl": "https://github.com/Zanark/ModelRoom/issues/3",
+      "projectItemId": "PVTI_lAHOAe2wCs4BqpKDzhG2pWg",
+      "marker": "modelroom:workstream:modelroom-04",
+      "managedStart": "<!-- modelroom:managed:start -->",
+      "managedEnd": "<!-- modelroom:managed:end -->"
+    },
+    "modelroom-05": {
+      "path": "TODO/05_REFERENCE_CHARACTER.todo",
+      "issueNumber": 4,
+      "issueId": "I_kwDOVmgPW88AAAABdWXEqA",
+      "issueUrl": "https://github.com/Zanark/ModelRoom/issues/4",
+      "projectItemId": "PVTI_lAHOAe2wCs4BqpKDzhG3GtI",
+      "marker": "modelroom:workstream:modelroom-05",
+      "managedStart": "<!-- modelroom:managed:start -->",
+      "managedEnd": "<!-- modelroom:managed:end -->"
+    },
+    "modelroom-06": {
+      "path": "TODO\\06_PRIVATE_AVATAR_FINISH.todo",
+      "issueNumber": 5,
+      "issueId": "I_kwDOVmgPW88AAAABdW20QA",
+      "issueUrl": "https://github.com/Zanark/ModelRoom/issues/5",
+      "projectItemId": "PVTI_lAHOAe2wCs4BqpKDzhG3l_0",
+      "marker": "modelroom:workstream:modelroom-06",
+      "managedStart": "<!-- modelroom:managed:start -->",
+      "managedEnd": "<!-- modelroom:managed:end -->"
+    },
+    "modelroom-07": {
+      "path": "TODO\\07_AVATAR_RIG_AND_PAINT_REPAIR.todo",
+      "issueNumber": 6,
+      "issueId": "I_kwDOVmgPW88AAAABdW99DQ",
+      "issueUrl": "https://github.com/Zanark/ModelRoom/issues/6",
+      "projectItemId": "PVTI_lAHOAe2wCs4BqpKDzhG3tfE",
+      "marker": "modelroom:workstream:modelroom-07",
+      "managedStart": "<!-- modelroom:managed:start -->",
+      "managedEnd": "<!-- modelroom:managed:end -->"
+    },
+    "modelroom-08": {
+      "path": "TODO\\08_SURFACE_PAINT_AND_STUDIO.todo",
+      "issueNumber": 7,
+      "issueId": "I_kwDOVmgPW88AAAABdXSvfA",
+      "issueUrl": "https://github.com/Zanark/ModelRoom/issues/7",
+      "projectItemId": "PVTI_lAHOAe2wCs4BqpKDzhG4ApI",
+      "marker": "modelroom:workstream:modelroom-08",
+      "managedStart": "<!-- modelroom:managed:start -->",
+      "managedEnd": "<!-- modelroom:managed:end -->"
+    },
+    "modelroom-09": {
+      "path": "TODO\\09_ASSEMBLED_CHARACTER.todo",
+      "issueNumber": 8,
+      "issueId": "I_kwDOVmgPW88AAAABdXc20A",
+      "issueUrl": "https://github.com/Zanark/ModelRoom/issues/8",
+      "projectItemId": "PVTI_lAHOAe2wCs4BqpKDzhG4JnM",
+      "marker": "modelroom:workstream:modelroom-09",
+      "managedStart": "<!-- modelroom:managed:start -->",
+      "managedEnd": "<!-- modelroom:managed:end -->"
+    },
+    "modelroom-10": {
+      "path": "TODO\\10_HOODIE_SLEEVE_REPAIR.todo",
+      "issueNumber": 9,
+      "issueId": "I_kwDOVmgPW88AAAABdaxYCQ",
+      "issueUrl": "https://github.com/Zanark/ModelRoom/issues/9",
+      "projectItemId": "PVTI_lAHOAe2wCs4BqpKDzhG7P4k",
+      "marker": "modelroom:workstream:modelroom-10",
+      "managedStart": "<!-- modelroom:managed:start -->",
+      "managedEnd": "<!-- modelroom:managed:end -->"
+    },
+    "modelroom-11": {
+      "path": "TODO\\11_UPDATED_HOODIE_EDITION.todo",
+      "issueNumber": 10,
+      "issueId": "I_kwDOVmgPW88AAAABda2_hA",
+      "issueUrl": "https://github.com/Zanark/ModelRoom/issues/10",
+      "projectItemId": "PVTI_lAHOAe2wCs4BqpKDzhG7W9E",
+      "marker": "modelroom:workstream:modelroom-11",
+      "managedStart": "<!-- modelroom:managed:start -->",
+      "managedEnd": "<!-- modelroom:managed:end -->"
+    },
+    "modelroom-12": {
+      "path": "TODO\\12_WAIST_FIT_AND_HEADPHONES.todo",
+      "issueNumber": 11,
+      "issueId": "I_kwDOVmgPW88AAAABdbTDHA",
+      "issueUrl": "https://github.com/Zanark/ModelRoom/issues/11",
+      "projectItemId": "PVTI_lAHOAe2wCs4BqpKDzhG75sw",
+      "marker": "modelroom:workstream:modelroom-12",
+      "managedStart": "<!-- modelroom:managed:start -->",
+      "managedEnd": "<!-- modelroom:managed:end -->"
+    },
+    "modelroom-13": {
+      "path": "TODO\\13_VIEWER_PERFORMANCE.todo",
+      "issueNumber": 12,
+      "issueId": "I_kwDOVmgPW88AAAABdcev7g",
+      "issueUrl": "https://github.com/Zanark/ModelRoom/issues/12",
+      "projectItemId": "PVTI_lAHOAe2wCs4BqpKDzhG9K98",
+      "marker": "modelroom:workstream:modelroom-13",
+      "managedStart": "<!-- modelroom:managed:start -->",
+      "managedEnd": "<!-- modelroom:managed:end -->"
+    },
+    "modelroom-14": {
+      "path": "TODO/14_STUDIO_LIGHT_STANDS.todo",
+      "issueNumber": 13,
+      "issueId": "I_kwDOVmgPW88AAAABdcxUWw",
+      "issueUrl": "https://github.com/Zanark/ModelRoom/issues/13",
+      "projectItemId": "PVTI_lAHOAe2wCs4BqpKDzhG9d5M",
+      "marker": "modelroom:workstream:modelroom-14",
+      "managedStart": "<!-- modelroom:managed:start -->",
+      "managedEnd": "<!-- modelroom:managed:end -->"
+    },
+    "modelroom-15": {
+      "path": "TODO\\15_GEOMETRY_REMOVAL.todo",
+      "issueNumber": 14,
+      "issueId": "I_kwDOVmgPW88AAAABdc8_Zg",
+      "issueUrl": "https://github.com/Zanark/ModelRoom/issues/14",
+      "projectItemId": "PVTI_lAHOAe2wCs4BqpKDzhG9pII",
+      "marker": "modelroom:workstream:modelroom-15",
+      "managedStart": "<!-- modelroom:managed:start -->",
+      "managedEnd": "<!-- modelroom:managed:end -->"
+    },
+    "modelroom-16": {
+      "path": "TODO\\16_SETTINGS_USABILITY.todo",
+      "issueNumber": 15,
+      "issueId": "I_kwDOVmgPW88AAAABddPjfg",
+      "issueUrl": "https://github.com/Zanark/ModelRoom/issues/15",
+      "projectItemId": "PVTI_lAHOAe2wCs4BqpKDzhG98rM",
+      "marker": "modelroom:workstream:modelroom-16",
+      "managedStart": "<!-- modelroom:managed:start -->",
+      "managedEnd": "<!-- modelroom:managed:end -->"
+    },
+    "modelroom-17": {
+      "path": "TODO\\17_SUPPLIED_HEADPHONES_EDITION.todo",
+      "issueNumber": 16,
+      "issueId": "I_kwDOVmgPW88AAAABddUjSw",
+      "issueUrl": "https://github.com/Zanark/ModelRoom/issues/16",
+      "projectItemId": "PVTI_lAHOAe2wCs4BqpKDzhG-BHY",
+      "marker": "modelroom:workstream:modelroom-17",
+      "managedStart": "<!-- modelroom:managed:start -->",
+      "managedEnd": "<!-- modelroom:managed:end -->"
+    },
+    "modelroom-18": {
+      "path": "TODO\\18_NECK_CLEARANCE_AND_SHELF_PREVIEWS.todo",
+      "issueNumber": 17,
+      "issueId": "I_kwDOVmgPW88AAAABdeUTaw",
+      "issueUrl": "https://github.com/Zanark/ModelRoom/issues/17",
+      "projectItemId": "PVTI_lAHOAe2wCs4BqpKDzhG-_ec",
+      "marker": "modelroom:workstream:modelroom-18",
+      "managedStart": "<!-- modelroom:managed:start -->",
+      "managedEnd": "<!-- modelroom:managed:end -->"
+    },
+    "modelroom-19": {
+      "path": "TODO\\19_PS1_LOW_POLY_EDITION.todo",
+      "issueNumber": 18,
+      "issueId": "I_kwDOVmgPW88AAAABdenAPA",
+      "issueUrl": "https://github.com/Zanark/ModelRoom/issues/18",
+      "projectItemId": "PVTI_lAHOAe2wCs4BqpKDzhG_RrE",
+      "marker": "modelroom:workstream:modelroom-19",
+      "managedStart": "<!-- modelroom:managed:start -->",
+      "managedEnd": "<!-- modelroom:managed:end -->"
+    },
+    "modelroom-20": {
+      "path": "TODO\\20_TRICKROOM_COMPATIBLE_DEMO.todo",
+      "issueNumber": 19,
+      "issueId": "I_kwDOVmgPW88AAAABdenFJA",
+      "issueUrl": "https://github.com/Zanark/ModelRoom/issues/19",
+      "projectItemId": "PVTI_lAHOAe2wCs4BqpKDzhG_RwI",
+      "marker": "modelroom:workstream:modelroom-20",
+      "managedStart": "<!-- modelroom:managed:start -->",
+      "managedEnd": "<!-- modelroom:managed:end -->"
+    },
+    "modelroom-22": {
+      "path": "TODO\\22_FULL_DETAIL_EXPRESSIONS.todo",
+      "issueNumber": 20,
+      "issueId": "I_kwDOVmgPW88AAAABdgNu2A",
+      "issueUrl": "https://github.com/Zanark/ModelRoom/issues/20",
+      "projectItemId": "PVTI_lAHOAe2wCs4BqpKDzhHA6D4",
+      "marker": "modelroom:workstream:modelroom-22",
+      "managedStart": "<!-- modelroom:managed:start -->",
+      "managedEnd": "<!-- modelroom:managed:end -->"
+    },
+    "modelroom-24": {
+      "path": "TODO\\24_UNITY_EXPORT.todo",
+      "issueNumber": 21,
+      "issueId": "I_kwDOVmgPW88AAAABdhEw8Q",
+      "issueUrl": "https://github.com/Zanark/ModelRoom/issues/21",
+      "projectItemId": "PVTI_lAHOAe2wCs4BqpKDzhHB0MU",
+      "marker": "modelroom:workstream:modelroom-24",
+      "managedStart": "<!-- modelroom:managed:start -->",
+      "managedEnd": "<!-- modelroom:managed:end -->"
+    },
+    "modelroom-25": {
+      "path": "TODO\\25_TRICKROOM_MODEL_ZANARK.todo",
+      "issueNumber": 22,
+      "issueId": "I_kwDOVmgPW88AAAABue6MMA",
+      "issueUrl": "https://github.com/Zanark/ModelRoom/issues/22",
+      "projectItemId": "PVTI_lAHOAe2wCs4BqpKDzhW4N68",
+      "marker": "modelroom:workstream:modelroom-25",
+      "managedStart": "<!-- modelroom:managed:start -->",
+      "managedEnd": "<!-- modelroom:managed:end -->"
+    },
+    "modelroom-26": {
+      "path": "TODO\\26_TRICKROOM_REHEARSAL.todo",
+      "issueNumber": 23,
+      "issueId": "I_kwDOVmgPW88AAAABue6Y1A",
+      "issueUrl": "https://github.com/Zanark/ModelRoom/issues/23",
+      "projectItemId": "PVTI_lAHOAe2wCs4BqpKDzhW4OEs",
+      "marker": "modelroom:workstream:modelroom-26",
+      "managedStart": "<!-- modelroom:managed:start -->",
+      "managedEnd": "<!-- modelroom:managed:end -->"
+    },
+    "modelroom-27": {
+      "path": "TODO\\27_CHIBI_ZANARK.todo",
+      "issueNumber": 24,
+      "issueId": "I_kwDOVmgPW88AAAABuhcS2w",
+      "issueUrl": "https://github.com/Zanark/ModelRoom/issues/24",
+      "projectItemId": "PVTI_lAHOAe2wCs4BqpKDzhW6XDA",
+      "marker": "modelroom:workstream:modelroom-27",
+      "managedStart": "<!-- modelroom:managed:start -->",
+      "managedEnd": "<!-- modelroom:managed:end -->"
+    },
+    "modelroom-28": {
+      "path": "TODO\\28_ZANARK_SIGNATURE.todo",
+      "issueNumber": 25,
+      "issueId": "I_kwDOVmgPW88AAAABujAH0Q",
+      "issueUrl": "https://github.com/Zanark/ModelRoom/issues/25",
+      "projectItemId": "PVTI_lAHOAe2wCs4BqpKDzhW7unU",
+      "marker": "modelroom:workstream:modelroom-28",
+      "managedStart": "<!-- modelroom:managed:start -->",
+      "managedEnd": "<!-- modelroom:managed:end -->"
+    },
+    "modelroom-29": {
+      "path": "TODO\\29_CHARACTER_JOINT_FIT.todo",
+      "issueNumber": 26,
+      "issueId": "I_kwDOVmgPW88AAAABukCRng",
+      "issueUrl": "https://github.com/Zanark/ModelRoom/issues/26",
+      "projectItemId": "PVTI_lAHOAe2wCs4BqpKDzhW8kzc",
+      "marker": "modelroom:workstream:modelroom-29",
+      "managedStart": "<!-- modelroom:managed:start -->",
+      "managedEnd": "<!-- modelroom:managed:end -->"
+    },
+    "modelroom-23": {
+      "path": "TODO\\23_MODEL_ARCHIVE_PUBLICATION.todo",
+      "issueNumber": 27,
+      "issueId": "I_kwDOVmgPW88AAAABulTUZA",
+      "issueUrl": "https://github.com/Zanark/ModelRoom/issues/27",
+      "projectItemId": "PVTI_lAHOAe2wCs4BqpKDzhW9lTA",
+      "marker": "modelroom:workstream:modelroom-23",
+      "managedStart": "<!-- modelroom:managed:start -->",
+      "managedEnd": "<!-- modelroom:managed:end -->"
+    },
+    "modelroom-30": {
+      "path": "TODO\\30_INK_FINAL.todo",
+      "issueNumber": 28,
+      "issueId": "I_kwDOVmgPW88AAAABusKVew",
+      "issueUrl": "https://github.com/Zanark/ModelRoom/issues/28",
+      "projectItemId": "PVTI_lAHOAe2wCs4BqpKDzhXDFZ0",
+      "marker": "modelroom:workstream:modelroom-30",
       "managedStart": "<!-- modelroom:managed:start -->",
       "managedEnd": "<!-- modelroom:managed:end -->"
     }

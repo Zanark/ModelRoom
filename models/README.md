@@ -1,0 +1,40 @@
+# Model library
+
+The shelf has **17 original characters and 18 fitted editions**. The box is procedural and available on both lists. The character files are independent: replacing a local model is not how you switch outfits.
+
+| Start here | GLB | Editable Blender file |
+| --- | --- | --- |
+| Ink Final · black hair, warm headset, open cuffs | [Model](zanark-ink-final/Zanark-Ink-Final.glb) | [Master](zanark-ink-final/Zanark-Ink-Final.blend) |
+| Ink Cuffs · chestnut hair, open cuffs | [Model](joint-fit/Zanark-Ink-Cuffs.glb) | [Master](joint-fit/Zanark-Ink-Cuffs.blend) |
+| Crayon · full-surface wax texture | [Model](joint-fit/TrickRoomModelZanark-Chibi-Fit.glb) | [Master](joint-fit/TrickRoomModelZanark-Chibi-Fit.blend) |
+| Chibi Cat · glasses, tail and expressive face | [Model](joint-fit/Chibi-Cat-Fit.glb) | [Master](joint-fit/Chibi-Cat-Fit.blend) |
+| Detailed Zanark · no drawn mouth | [Model](joint-fit/TrickRoomModelZanark-Fit.glb) | [Master](joint-fit/TrickRoomModelZanark-Fit.blend) |
+| Detailed Zanark · moving mouth | [Model](joint-fit/TrickRoomModelZanark-Mouth-Fit.glb) | [Master](joint-fit/TrickRoomModelZanark-Mouth-Fit.blend) |
+
+The [catalog](catalog.json) gives every relative path, role, SHA-256, byte length and shelf flag. It includes the current release of each named study, not superseded builds. The [early chibi study](trickroom-zanark-fox-study/TrickRoomModelZanark-Chibi.glb) is retained separately from the [current crayon character](trickroom-zanark-chibi/TrickRoomModelZanark-Chibi.glb). They share a historical filename, not a model identity.
+
+## Smaller checkout
+
+The complete archive uses **Git LFS** for 49 GLBs and 48 Blender files. Only 35 GLBs and their 35 small PNGs are shelf inputs. To try just the two leads, start in PowerShell with Git LFS installed:
+
+```powershell
+$env:GIT_LFS_SKIP_SMUDGE = '1'
+git clone https://github.com/Zanark/ModelRoom.git
+Remove-Item Env:\GIT_LFS_SKIP_SMUDGE
+cd ModelRoom
+git lfs pull --include="models/zanark-ink-final/Zanark-Ink-Final.glb,models/joint-fit/TrickRoomModelZanark-Fit.glb"
+npm ci
+npm run dev
+```
+
+Open [Ink Final](http://127.0.0.1:4173/#zanark-ink-final) or [the detailed fit](http://127.0.0.1:4173/#trickroommodelzanark-fit). For all GLBs without the Blender files, run `git lfs pull --include="models/**/*.glb"`. For everything, run `git lfs pull`. Restart the local server after pulling.
+
+`npm run models:restore` runs before dev, build and browser tests. It checks each missing shelf file against the catalog, skips matching LFS pointers and copies materialized assets into the ignored `.local` workspace. It never overwrites existing authoring files. A wrong digest is an error, not permission to replace a local file. Without any character downloads you can still open [the box](http://127.0.0.1:4173/#box) or [Ari](http://127.0.0.1:4173/#human).
+
+## What the files contain
+
+The shelf GLBs are neutral models. **Download model** can add the viewer's six motions; **TrickRoom stage** on a supported character downloads its original neutral GLB. Current animated deliveries are separate files. A recording is not embedded in the neutral model. [Rig and playback guide](../docs/USER-GUIDE.md#joint-fit).
+
+The public Blender files keep their geometry, rigs, actions and packed images. Machine-specific directory and file fields were made relative in the publication copies. Their published hashes therefore differ from the original working masters. The [offline packaging script](../scripts/package-models.mjs) is for the full authoring workspace, not a necessary step after cloning. Some historical builders require their exact original input hashes and private intermediate receipts.
+
+Urban Beat and its derivatives use supplied geometry. They are not wholly procedural creations. Publishing the models does not grant a new license or imply CC0. Raw inputs, reference pictures, private recordings, test downloads and local project history are not part of the archive.

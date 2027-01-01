@@ -1,12 +1,17 @@
 import { test, expect } from '@playwright/test';
-import { readFile, mkdir } from 'node:fs/promises';
+import { installedCount, openInspector } from './inspector.mjs';
+import { readFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { validateBytes } from 'gltf-validator';
 
 const snapshot = (page) => page.evaluate(() => window.modelRoom.snapshot());
 const distance = (a, b) => Math.hypot(...a.map((value, i) => value - b[i]));
+const hasUrbanAvatar = existsSync('.local\\urban-avatar\\Urban-Beat-Avatar-rigged.glb');
+const installedLabel = `${installedCount} ${installedCount === 1 ? 'model' : 'models'}`;
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#box');
+  await openInspector(page);
   await expect(page.locator('#viewport')).toHaveAttribute('data-ready', 'true');
   await expect(page.locator('#export-glb')).toBeEnabled();
 });
@@ -17,6 +22,7 @@ test('renders original model, selects actual surfaces and exposes parts with no 
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('request', (request) => { if (/^https?:/.test(request.url()) && !request.url().startsWith('http://127.0.0.1:4174/')) remoteRequests.push(request.url()); });
   await page.reload();
+  await openInspector(page);
   await expect(page.locator('#viewport')).toHaveAttribute('data-ready', 'true');
   expect((await snapshot(page)).meshes).toBe(22);
   await expect.poll(async () => (await snapshot(page)).renderCalls).toBeGreaterThan(10);
@@ -25,7 +31,7 @@ test('renders original model, selects actual surfaces and exposes parts with no 
   const bounds = await canvas.boundingBox();
   await page.mouse.click(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
   await expect(page.locator('#selection')).toHaveText(/Selected:/);
-  await page.locator('summary').click();
+  await page.locator('.anatomy > details > summary').click();
   await page.getByRole('button', { name: 'Back wall', exact: true }).click();
   expect((await snapshot(page)).selected).toBe('Back wall');
   await page.locator('#clear-selection').click();
@@ -35,6 +41,14 @@ test('renders original model, selects actual surfaces and exposes parts with no 
   await page.getByRole('button', { name: 'Close help' }).click();
   expect(errors).toEqual([]);
   expect(remoteRequests).toEqual([]);
+});
+
+test('shelf omits the removed procedural characters and counts only available cards', async ({ page }) => {
+  await expect(page.locator('[data-character], #human-study')).toHaveCount(0);
+  await expect(page.locator('.library .model-card:visible')).toHaveCount(installedCount);
+  await expect(page.locator('#shelf-count')).toHaveText(installedLabel);
+  await page.locator('#help-open').click();
+  await expect(page.locator('#help-dialog')).not.toContainText('choose Meet Ari');
 });
 
 test('pointer/keyboard orbit, pan and zoom change the camera and underside is reachable', async ({ page }) => {
@@ -85,8 +99,9 @@ test('articulation, dimensions, study color and studio controls are bound to rea
   await page.locator('#paper-color').fill('#cc7744');
   await page.locator('#paper-color').dispatchEvent('change');
   expect((await snapshot(page)).recipe.color).toBe('#cc7744');
-  await page.locator('[data-preset="lilac"]').click();
-  expect((await snapshot(page)).recipe).toMatchObject({ preset: 'lilac', width: 0.32, color: '#a99ad0' });
+  await expect(page.locator('[data-preset="lilac"], [data-preset="ink"]')).toHaveCount(0);
+  await page.locator('#reset-model').click();
+  expect((await snapshot(page)).recipe).toMatchObject({ preset: 'kraft', width: 0.32, color: '#b68b57' });
   const before = await page.locator('#viewport canvas').screenshot();
   await page.locator('[data-light="warm"]').click();
   await page.locator('#light-angle').fill('150');
@@ -95,9 +110,19 @@ test('articulation, dimensions, study color and studio controls are bound to rea
   await expect.poll(async () => Buffer.compare(before, await page.locator('#viewport canvas').screenshot())).not.toBe(0);
   await page.locator('#wireframe').click();
   await expect(page.locator('#wireframe')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('#theme')).toHaveAccessibleName('Switch to light theme');
+  await expect(page.locator('#theme-icon')).toHaveText('\u2600');
+  await page.locator('#theme').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.locator('#theme')).toHaveAccessibleName('Switch to dark theme');
+  await expect(page.locator('#theme-icon')).toHaveText('\u263d');
   await page.locator('#theme').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await expect(page.locator('#theme')).toHaveAccessibleName('Switch to light theme');
+  await page.reload();
+  await openInspector(page);
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
 
 test('actual GLB download validates, contains embedded material images and roundtrips without studio', async ({ page }, testInfo) => {
@@ -130,14 +155,13 @@ test('actual GLB download validates, contains embedded material images and round
   expect(await page.locator('#bounds').textContent()).toBe(originalBounds);
   await expect(page.locator('#box-controls')).toBeHidden();
   await expect(page.locator('#export-recipe')).toBeDisabled();
+  await expect(page.locator('#ari-motion-status')).toContainText('no skeleton');
   const pendingReexport = page.waitForEvent('download');
   await page.locator('#export-glb').click();
   const reexport = await pendingReexport;
   const second = testInfo.outputPath('roundtrip.glb');
   await reexport.saveAs(second);
   expect((await validateBytes(new Uint8Array(await readFile(second)))).issues.numErrors).toBe(0);
-  await mkdir('.local', { recursive: true });
-  await download.saveAs('.local\\verified-box.glb');
 });
 
 test('invalid file preserves previous model and reports explicit rejection', async ({ page }) => {
@@ -201,4 +225,108 @@ test('phone layout has no horizontal overflow and touch-friendly viewport/help',
   await expect(page.locator('#help-dialog')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.locator('#help-dialog')).toBeHidden();
+});
+
+test('installed private avatar deforms with Ari, retains its pose and exports weights with its 4K texture', async ({ page }, testInfo) => {
+  test.skip(!hasUrbanAvatar, 'The Urban Beat GLB is not installed.');
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  const card = page.locator('#urban-avatar-model');
+  await expect(card).toBeVisible();
+  await expect(page.locator('#shelf-count')).toHaveText(installedLabel);
+  await card.click();
+  await expect(page.locator('#material-tag')).toHaveText('RIGGED GLB');
+  await expect(card).toHaveAttribute('aria-pressed', 'true');
+  await expect(page).toHaveURL(/#urban-beat$/);
+  expect((await snapshot(page)).triangles).toBe(112208);
+  const initial = await snapshot(page);
+  expect(initial.rig.bones).toHaveLength(22);
+  expect(initial.rig.playing).toBe(false);
+  expect(initial.rig.index).toBe(-1);
+  expect(initial.rig.skinVertices.length).toBeGreaterThan(0);
+  expect(initial.rig.clips.map((clip) => clip.name).sort()).toEqual(
+    ['Idle', 'Walk', 'Run', 'Wave', 'Jump', 'Dance'].map((name) => `Ari / ${name}`).sort());
+  await expect(page.locator('#rig-controls')).toBeVisible();
+  await expect(page.locator('#ari-motion-status')).toContainText('Ari motions are ready');
+  await page.locator('#animation-clip').selectOption(String(initial.rig.clips.findIndex((clip) => clip.name === 'Ari / Walk')));
+  await page.locator('#animation-time').fill('0.4');
+  const posed = await snapshot(page);
+  expect(distance(posed.rig.skinVertices, initial.rig.skinVertices)).toBeGreaterThan(0.01);
+  await page.locator('#animation-play').click();
+  await expect.poll(async () => (await snapshot(page)).rig.time).not.toBe(posed.rig.time);
+  await page.locator('#animation-play').click();
+  const retained = (await snapshot(page)).rig;
+  await expect(page.locator('#local-models .model-card')).toHaveCount(0);
+  await page.locator('[data-preset="kraft"]').click();
+  await expect(card).toHaveAttribute('aria-pressed', 'false');
+  await card.click();
+  await expect(page.locator('#model-title')).toHaveText('Urban Beat');
+  expect((await snapshot(page)).triangles).toBe(112208);
+  expect((await snapshot(page)).rig).toEqual(retained);
+  await expect(page.locator('#shelf-count')).toHaveText(installedLabel);
+  await page.reload();
+  await openInspector(page);
+  await expect(page.locator('#material-tag')).toHaveText('RIGGED GLB');
+  await expect(card).toHaveAttribute('aria-pressed', 'true');
+  expect((await snapshot(page)).rig).toMatchObject({ playing: false, index: -1 });
+  const pending = page.waitForEvent('download');
+  await page.locator('#export-glb').click();
+  const download = await pending;
+  expect(download.suggestedFilename()).toBe('urban-beat-avatar.glb');
+  const output = testInfo.outputPath('urban-beat-avatar.glb');
+  await download.saveAs(output);
+  const bytes = await readFile(output);
+  const validation = await validateBytes(new Uint8Array(bytes));
+  expect(validation.issues.numErrors, JSON.stringify(validation.issues.messages)).toBe(0);
+  const manifest = JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)).toString());
+  expect(manifest.images).toHaveLength(1);
+  expect(manifest.images[0].bufferView).toBeDefined();
+  expect(manifest.images[0].uri).toBeUndefined();
+  const imageView = manifest.bufferViews[manifest.images[0].bufferView];
+  const imageOffset = 20 + bytes.readUInt32LE(12) + 8 + (imageView.byteOffset ?? 0);
+  expect(manifest.images[0].mimeType).toBe('image/png');
+  expect(bytes.readUInt32BE(imageOffset + 16)).toBe(4096);
+  expect(bytes.readUInt32BE(imageOffset + 20)).toBe(4096);
+  expect(manifest.materials).toHaveLength(10);
+  expect(manifest.materials.every((material) => material.pbrMetallicRoughness.baseColorTexture)).toBe(true);
+  expect(manifest.meshes.every((mesh) => mesh.primitives.every((primitive) =>
+    primitive.attributes.NORMAL !== undefined && primitive.attributes.TEXCOORD_0 !== undefined))).toBe(true);
+  expect(manifest.skins.length).toBeGreaterThan(0);
+  expect(manifest.skins.every((skin) => skin.joints.length === 22)).toBe(true);
+  expect(manifest.animations).toHaveLength(6);
+  expect(manifest.meshes.every((mesh) => mesh.primitives.every((primitive) =>
+    primitive.attributes.JOINTS_0 !== undefined && primitive.attributes.WEIGHTS_0 !== undefined))).toBe(true);
+  expect(manifest.cameras ?? []).toEqual([]);
+  await page.locator('[data-view="iso"]').click();
+  await page.screenshot({ path: testInfo.outputPath('urban-beat-shelf.png'), fullPage: true });
+  expect(errors).toEqual([]);
+});
+
+test('stale and failed private avatar loads preserve the current model', async ({ page }) => {
+  test.skip(!hasUrbanAvatar, 'The Urban Beat GLB is not installed.');
+  let release, requested;
+  const pending = new Promise((resolve) => { release = resolve; });
+  const started = new Promise((resolve) => { requested = resolve; });
+  const pattern = '**/Urban-Beat-Avatar-rigged.glb*';
+  await page.route(pattern, async (route) => {
+    requested();
+    await pending;
+    await route.continue();
+  });
+  await page.locator('#urban-avatar-model').click();
+  await started;
+  await page.locator('[data-preset="kraft"]').click();
+  release();
+  await expect(page.locator('#urban-avatar-model')).toBeEnabled();
+  await expect(page.locator('#model-title')).toHaveText('The everyday box');
+  expect((await snapshot(page)).rig).toBe(null);
+  await expect(page.locator('#shelf-count')).toHaveText(installedLabel);
+  await page.unroute(pattern);
+  await page.route(pattern, (route) => route.fulfill({ status: 503, body: 'Unavailable' }));
+  await page.locator('#urban-avatar-model').click();
+  await expect(page.locator('#status')).toContainText('Could not open Urban Beat (503)');
+  await expect(page.locator('#status')).toHaveAttribute('data-error', 'true');
+  await expect(page.locator('#urban-avatar-model')).toBeEnabled();
+  await expect(page.locator('#model-title')).toHaveText('The everyday box');
+  expect((await snapshot(page)).rig).toBeNull();
 });

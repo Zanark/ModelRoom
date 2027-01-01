@@ -1,5 +1,83 @@
 # Workstream tracking
 
+Workstream 23 uses [issue 27](https://github.com/Zanark/ModelRoom/issues/27)
+for the current-release archive, cleanup and animated README. The January 1
+retention choice supersedes historical publication. Workstream 30 uses
+[issue 28](https://github.com/Zanark/ModelRoom/issues/28) for Ink Final.
+
+Workstream 29 uses [issue 26](https://github.com/Zanark/ModelRoom/issues/26)
+and its own Project 11 item for joint-fit copies, rehearsal corrections and
+the related chibi changes. Keep original-edition records separate. Only
+the public-safe workstream text is mirrored, not the local motion takes.
+
+Workstream 28 uses [issue 25](https://github.com/Zanark/ModelRoom/issues/25)
+and its own Project 11 item for the independent full-body Signature model.
+This is not a reopening of the earlier reference study or the chibi item.
+
+Workstream 27 uses [issue 24](https://github.com/Zanark/ModelRoom/issues/24)
+and one Project 11 item. Chibi Cat, the all-over crayon copy and the outlined
+copy belong to this same workstream. Its identity stayed `modelroom-27`
+through the title and file rename.
+
+Workstreams 25 and 26 reuse [issue 22](https://github.com/Zanark/ModelRoom/issues/22)
+and [issue 23](https://github.com/Zanark/ModelRoom/issues/23) respectively.
+The two detailed copies and their separate Retro studies are one character
+workstream. Playback, including the later jogger exercise, belongs to the
+existing rehearsal item. Only the public-safe workstreams are mirrored;
+the local study files, reference images and native captures stay private.
+
+Workstream24 (Unity6/URP ZIP) registered issue21 and one Project11 item
+`PVTI_lAHOAe2wCs4BqpKDzhHB0MU`, issue ID `I_kwDOVmgPW88AAAABdhEw8Q`.
+Same managed body/identity and OPEN/In Progress lifecycle independently read
+back. Implementation/browser/C# qualification are recorded; actual native
+Unity import/render remains blocked by unactivated Editor license. Keep this
+issue open rather than equating successful ZIP download with native rendering.
+No duplicate card, private qualification-project/log or owner credentials
+published. Initial ordinary gh session lacked Project access; established
+credential runner succeeded without exposing its credential.
+
+Workstream22 discovered no prior stable-marker issue and registered issue20
+(`I_kwDOVmgPW88AAAABdgNu2A`) with one Project11 item
+`PVTI_lAHOAe2wCs4BqpKDzhHA6D4`. Independent GraphQL reads guarded the exact
+issue/number, managed digest and single unarchived In Progress item before
+final completion sync. Same issue/item and managed body independently read back
+CLOSED/COMPLETED/Done at `2026-11-09T01:27:29.597097+05:30`, digest
+`241f586975bd51059bf71d15cedd6eee8c7c60176df9f985fabcaa65fc65266c`.
+Workstream21 remains separately pending discovery/remote settlement;
+do not infer that all project tracking is complete.
+
+Workstreams19/20 discovered no existing stable-marker issues and created
+issues18/19 respectively. Exact issue IDs `I_kwDOVmgPW88AAAABdenAPA` and
+`I_kwDOVmgPW88AAAABdenFJA` map to single Project11 items
+`PVTI_lAHOAe2wCs4BqpKDzhG_RrE` and `PVTI_lAHOAe2wCs4BqpKDzhG_RwI`.
+Independent GraphQL reads guard both mapped identities, managed digests and
+Open/In Progress states before final completion writes to the same objects.
+Final lifecycle/content/Project readback is retained in the sync receipts.
+Both issues independently read back CLOSED/COMPLETED and their same items Done:
+19 at `2026-11-08T22:22:44.269089+05:30`, managed SHA256
+`f492690114e8b20bc7ba888589307247639ee24d51cdb8183bcabb038a9bdee9`;
+20 at `2026-11-08T22:22:53.128399+05:30`, managed SHA256
+`bab89e9465f60421d90d2d4cc62de996ce3515be81aceb1e838051218365a09d`.
+Only public-safe workstream descriptions are mirrored, not local asset paths,
+references or private continuity.
+
+Workstream18's stable marker had no pre-existing issue. Created issue17
+(`I_kwDOVmgPW88AAAABdeUTaw`) and a single Project11 item
+`PVTI_lAHOAe2wCs4BqpKDzhG-_ec`; independently preverified their identity and
+managed digest before updating the same objects. Final managed content and
+CLOSED/COMPLETED/Done independently read back at
+`2026-11-08T21:47:24.074851+05:30`, SHA256
+`6c69053ffdae53a67ef64c69ec0616616df750a59d32f1d94e98a6f2df0755c5`.
+The rejected replacement-head experiment did not acquire a separate identity.
+No private inputs/references/context or duplicate card were published.
+
+Workstream17 reuses issue16 (`I_kwDOVmgPW88AAAABddUjSw`) and Project11 item
+`PVTI_lAHOAe2wCs4BqpKDzhG-BHY`. Managed text/lifecycle/item are independently
+read back CLOSED/COMPLETED/Done at2026-11-08T20:38:46.815895+05:30; a separate
+GraphQL read confirms the same issue-to-item identity and status. Managed SHA256:
+`c318ad70835d62ec6d718ee0f1da6514431ef10f4635fd69ec54f75d6e623862`.
+No private inputs/references/context are mirrored and no duplicate card minted.
+
 One numbered finite workstream maps to one actual repository issue and one
 issue-containing Project item. Local `.todo` files own the managed description
 and lifecycle; remote human edits must be reconciled before replacement.
@@ -8,8 +86,43 @@ Index00 and perpetual ledger02 are excluded. All eight required fields remain.
 ## This repository's adoption
 
 - Repository: public `Zanark/ModelRoom`; mirror only public-safe workstream text.
-- TODO directory: `TODO`; finite workstream01, index00/ledger02excluded.
-- Actual issue: [#1](https://github.com/Zanark/ModelRoom/issues/1).
+- TODO directory: `TODO`; finite workstreams 01 and 03-30, excluding index 00
+  and ledger 02. Workstream 21 remains separately unsettled.
+- Actual issues: foundation [#1](https://github.com/Zanark/ModelRoom/issues/1),
+  rigging [#2](https://github.com/Zanark/ModelRoom/issues/2), local shelf/shared
+  motion [#3](https://github.com/Zanark/ModelRoom/issues/3), reference character
+  [#4](https://github.com/Zanark/ModelRoom/issues/4), supplied-avatar finishing
+  and private installed shelf [#5](https://github.com/Zanark/ModelRoom/issues/5),
+  subsequent supplied-avatar rig/paint repair
+  [#6](https://github.com/Zanark/ModelRoom/issues/6), owner surface painting and
+  independent Studio edition [#7](https://github.com/Zanark/ModelRoom/issues/7),
+  modular assembled character/default shelf
+  [#8](https://github.com/Zanark/ModelRoom/issues/8), closed hoodie sleeve repair
+  [#9](https://github.com/Zanark/ModelRoom/issues/9), separate updated hoodie
+  and verified source preservation [#10](https://github.com/Zanark/ModelRoom/issues/10),
+  Updated Hoodie waistband fit and head-bound headphones
+  [#11](https://github.com/Zanark/ModelRoom/issues/11), high-detail viewer
+  performance [#12](https://github.com/Zanark/ModelRoom/issues/12), movable
+  photographic lighting [#13](https://github.com/Zanark/ModelRoom/issues/13),
+  undoable geometry removal [#14](https://github.com/Zanark/ModelRoom/issues/14),
+  compact independently scrolling settings [#15](https://github.com/Zanark/ModelRoom/issues/15),
+  independent supplied-headphone edition [#16](https://github.com/Zanark/ModelRoom/issues/16),
+  slight original-neck copy and actual installed previews
+  [#17](https://github.com/Zanark/ModelRoom/issues/17), separate PS1-inspired
+  copy [#18](https://github.com/Zanark/ModelRoom/issues/18), TrickRoom-compatible
+  derivative [#19](https://github.com/Zanark/ModelRoom/issues/19), independent
+  full-detail original expression copy [#20](https://github.com/Zanark/ModelRoom/issues/20),
+  Unity ZIP [#21](https://github.com/Zanark/ModelRoom/issues/21),
+  Godot stage character editions [#22](https://github.com/Zanark/ModelRoom/issues/22),
+  rehearsal [#23](https://github.com/Zanark/ModelRoom/issues/23),
+  chibi shelf [#24](https://github.com/Zanark/ModelRoom/issues/24),
+  Zanark Signature [#25](https://github.com/Zanark/ModelRoom/issues/25),
+  joint fit [#26](https://github.com/Zanark/ModelRoom/issues/26),
+  publication [#27](https://github.com/Zanark/ModelRoom/issues/27)
+  and Ink Final [#28](https://github.com/Zanark/ModelRoom/issues/28).
+  Reference likeness remains in progress despite completed rig/export checks;
+  the supplied-mesh finish and subsequent rig/paint repair are separate
+  completed workstreams.
 - Dedicated owner Project: [Model Room /11](https://github.com/users/Zanark/projects/11),
   actually linked to the repository.
 - Exact discovered issue/item/field/option IDs: `TODO/.github-tracking.json`.
@@ -24,11 +137,85 @@ Index00 and perpetual ledger02 are excluded. All eight required fields remain.
 - Retained last verified remote lifecycle/status/managed-content digest:
   `TODO/github-sync-state.json` after successful readback.
 
+Workstream16's stable marker discovered issue15 (`I_kwDOVmgPW88AAAABddPjfg`)
+and Project11 item (`PVTI_lAHOAe2wCs4BqpKDzhG98rM`). Managed description,
+issue lifecycle and item status independently read back CLOSED/COMPLETED/Done
+at `2026-11-08T19:41:56.184861+05:30`. Final managed SHA256:
+`b766351f47f2d40bf04879239cc5dae2b2027540235b3a61669bda570ada7ed3`.
+Backlinks are excluded from the managed projection. No duplicate, unrelated
+workstream update, private asset publication or deployment.
+
 Creation inventory was actually read before writing: repository had zero
 issues and no linked Project, and the owner's existing Projects had no Model
 Room board. `gh project list` returned `unknown owner type`; exact GraphQL
 owner/project discovery worked. No project/issue was duplicated to work around
-that CLI path. The stable identity marker is `modelroom:workstream:modelroom-01`.
+that CLI path. The stable identity markers are `modelroom:workstream:modelroom-01` and
+`modelroom:workstream:modelroom-03`, `modelroom:workstream:modelroom-04` and
+`modelroom:workstream:modelroom-05`, plus `modelroom:workstream:modelroom-06`
+and `modelroom:workstream:modelroom-07`, plus `modelroom:workstream:modelroom-08`
+and `modelroom:workstream:modelroom-09`, plus `modelroom:workstream:modelroom-10`
+and `modelroom:workstream:modelroom-11`, plus `modelroom:workstream:modelroom-12`
+and `modelroom:workstream:modelroom-13`, plus `modelroom:workstream:modelroom-14`
+and `modelroom:workstream:modelroom-15`, plus `modelroom:workstream:modelroom-16`
+and `modelroom:workstream:modelroom-17`, plus `modelroom:workstream:modelroom-18`,
+`modelroom:workstream:modelroom-19` and `modelroom:workstream:modelroom-20`.
+
+Workstream11's same discovered issue10/Project11 item was independently
+read back closed/completed/Done on 2026-11-08. Its local backlinks and managed
+description digest are retained; workstream05 remains open.
+The requested three-card shelf cleanup updates existing workstream04/issue3,
+not a new issue. Its same issue/Project item and updated managed description
+were independently read back closed/completed/Done on 2026-11-08.
+The multiple-file picker extension also reuses workstream04/issue3 and its
+existing Project item; reopening/closing does not mint another shelf identity.
+The final managed description and same issue/item independently read back
+Closed/Completed/Done at `2026-11-08T18:32:53.045651+05:30`.
+
+Cached imported-model previews reuse that same workstream04/issue3 and item
+`PVTI_lAHOAe2wCs4BqpKDzhG2pWg`. Exact identity, managed body and
+CLOSED/COMPLETED/Done independently verified at
+`2026-11-08T20:58:46.450531+05:30`; final managed SHA256:
+`6ee280a1715f4899aa0b78b821a065fb35163634d5e5f9ec8ba936d2888d6aae`.
+The earlier multiple-import receipt is historical; no duplicate or private
+preview/input/context publication.
+
+Workstream12's newly discovered issue11 and single Project11 item were first
+verified In Progress, then the same objects/body/lifecycle/status were
+independently read back closed/completed/Done on 2026-11-08. Actual identities,
+local backlinks and completion digest remain in the tracking receipts;
+workstream05 and historical workstream11 were not reopened or overwritten.
+The owner's floating-earcup report subsequently reopened the same issue11 and
+Project11 item. After installing the reference-led physical-contact correction,
+the same managed body/issue/item/lifecycle/status independently read back
+closed/completed/Done at `2026-11-08T17:45:22.740237+05:30`. No duplicate card
+or overwrite of another workstream; the final digest is retained in the receipt.
+
+Workstream13's new issue12/Project11 item were first independently verified
+Open/In Progress, then the same objects and managed body were verified
+Closed/Completed/Done at `2026-11-08T18:14:40.005670+05:30`.
+The final managed digest and exact IDs are retained in the tracking receipts.
+This bounded performance delivery did not reopen reference workstream05 or
+change another model workstream, publish private assets or deploy the website.
+
+Workstream14's discovered issue13 (`I_kwDOVmgPW88AAAABdcxUWw`) and Project11
+item (`PVTI_lAHOAe2wCs4BqpKDzhG9d5M`) were independently verified Open/In Progress,
+then the same managed body/lifecycle/item/status read back Closed/Completed/Done
+at `2026-11-08T18:54:04.022934+05:30`. Final managed SHA256:
+`e1750ac1f47b246e7d3af3af64c1638e159f067a0f69e04d4e1c14188e7a0dda`.
+No duplicate, reference05 update or public deployment.
+
+The toolbar stand-visibility extension reuses that same workstream14/issue13
+and Project item. Managed body and CLOSED/COMPLETED/Done independently read back
+at `2026-11-08T21:05:12.978228+05:30`; current managed SHA256:
+`5e7972e0675f777f556366bb8aeca17e6d4a92decef1c2569851ca4d4f9e04a7`.
+
+Workstream15's same discovered issue14 (`I_kwDOVmgPW88AAAABdc8_Zg`) and Project11
+item (`PVTI_lAHOAe2wCs4BqpKDzhG9pII`) were independently read back
+Closed/Completed/Done at `2026-11-08T19:29:04.674022+05:30`.
+Final managed SHA256:
+`2533351bb9b68c3f9976f0e72a76a3f4745d7e432adc0e30155474b1bb77cd13`.
+The local workstream links the issue/Project. No duplicate, managed-human-edit
+overwrite, reference05 change, private asset publication or website deployment.
 
 Use the reviewed shared credential runner from the development-documentation
 manual when applying authorized GitHub operations; never read its credential
@@ -60,6 +247,6 @@ Do not convert failed reads into an empty remote inventory.
    issue state/reason and Project item/status. Only then record the new digest/
    lifecycle/status/timestamp in the retained receipt.
 
-This is a concrete one-workstream adoption, not a generic sync engine.
+This is a concrete per-workstream adoption, not a generic sync engine.
 Future workstreams must be deliberately added with their own stable identity,
 actual issue/backlink/Project item and receipt.

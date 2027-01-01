@@ -1,0 +1,112 @@
+Local model shelf and reusable Ari animation
+Status: DONE
+Milestone: Keep imported models selectable and reuse Ari's motions on mapped rigs
+Issue: https://github.com/Zanark/ModelRoom/issues/3
+Project: https://github.com/users/Zanark/projects/11
+Dependencies: 03_RIGGING_AND_ANIMATION.todo
+Purpose:
+Make imported GLBs first-class session-local shelf entries and share Ari's
+six authored motions with compatible humanoids without replacing original clips.
+Tasks:
+- [x] Replace imported-card diamonds with cached, model-only PNG previews.
+- [x] Verify distinct batch previews, independent lighting and retained viewer state.
+- [x] Remove lilac/ink shelf entries and retain imported model state on switching.
+- [x] Add safe local cards, count, removal and explicit reload/download guidance.
+- [x] Retarget Ari motions with bind-direction/proportion compensation and
+      position tracks for independently parented major joints.
+- [x] Keep manual mapping, embedded playback and explicit unsupported guidance.
+- [x] Verify actual external-rig deformation, shelf retention and GLB roundtrip.
+- [x] Update affected documentation, tracking and owned continuity.
+- [x] Remove both Zanark variants and Meet Ari from the visible shelf while
+      preserving shared motions, existing sources and legacy deep links.
+- [x] Accept multiple local GLBs in one picker selection as independent shelf
+      entries, with per-file failures and safe pending-batch cancellation.
+Acceptance criteria:
+Opening a local GLB adds a selectable card where the box studies appeared.
+Switching away/back retains edits, clips, mapping and paused playback position.
+Compatible humanoids can use Ari Idle/Walk/Run/Wave/Jump/Dance. Original clips
+remain; invalid/unrigged mappings have visible guidance. Shared motions remain
+approximate: no arbitrary mesh auto-rigging, universal rig conversion or foot IK.
+The two Zanark variants and Meet Ari are absent from the visible shelf.
+Counts cover only available cards; removing the active imported file returns to
+the box. Installed Urban Beat editions, retained imports and shared motions work
+without those character cards; legacy direct links remain compatible.
+Multiple selected GLBs are decoded sequentially, each valid file gets its own
+card, and the last successful import opens. Identical filenames remain separate.
+One invalid file does not block valid siblings; all failed filenames/reasons stay
+visible. Selecting another model cancels only unfinished batch work and leaves
+already imported cards available. The 50 MB/self-contained gate applies per file.
+Imported cards show actual model-only snapshots, captured once with independent
+lighting and cached through switching/editing/animation. No extra renderer or
+animation loop. A failed preview does not discard the valid imported model;
+it displays an explicit unavailable marker and visible warning.
+Completion evidence:
+2026-11-08 previews: six focused Edge cases pass new previews and retained/
+batch/failure/cancellation behavior. Two strengthened preview cases also pass
+phone layout and forced pixel-readback failure with valid-rig retention.
+Distinct colored skinned snapshots work with all studio lights off, preserve
+camera/target/root ordering/render target and release both temporary targets.
+Switching does not recapture. Desktop/phone and actual supplied-model preview
+images inspected. Isolated live4173 loads514239triangles and96x96PNG without
+page errors. No source asset edits, dependency install or public deployment.
+Source/document/TODO checks, production build and whitespace check pass.
+2026-11-08 multiple-file picker: seven focused actual Edge cases pass, including
+independent duplicate-named batch imports, isolated rig edits/clips, individual
+removal, mixed valid/invalid files with all rejection reasons, pending-batch
+cancellation, original single-file rejection/retention and rigged export.
+Source/document/TODO checks and build pass. Actual static production subpath
+loads two independent rigged cards and switches between them without merging;
+zero page errors/external requests. Actual production screenshot inspected.
+No asset reauthoring, dependency changes, user-tab/listener control or deployment.
+Initial shelf/shared-motion qualification, before later supplied model work:
+16 Node contracts and 13 actual Edge cases pass without skips. Actual external
+robot retains 14 original clips/morphs plus six Ari clips. Shared-motion download
+and reimported skin playback work in source and the actual production-subpath
+artifact. Validator: zero errors, four parented-skin warnings and two informational
+degenerate-triangle accessor notices on the preserved external fixture.
+Transformed-mesh bind recovery, scaled A-pose adaptation, independently parented
+thigh/foot following, duplicate imports, retained edits/maps/transport, manual
+mapping and removal are exercised. Final desktop and dark phone output reviewed.
+No actual user-supplied GLB was provided; this is fixture qualification, not
+universal compatibility, user aesthetic approval, commit, push or deployment.
+2026-11-08 shelf cleanup: all 22 affected browser cases passed across the broad
+run and a focused corrective rerun. Corrected two test assumptions: hash-only
+navigation does not reload an imported model, and the box has no rig. Source
+checks, 21 Node contracts and build passed. Actual production and live browser
+show five available cards and no removed character controls; partial/bare
+installs show three/one. Updated Hoodie remains dark/paused T-pose by default.
+Paint retention, active-import removal, failed loads, shared motion, legacy
+links and animated exports remain exercised. All original source/archive and
+existing assembly/recovery delivery receipts still match. Regression exports
+no longer overwrite an installed animated delivery. Actual shelf image reviewed.
+Completion log:
+- 2026-11-08: Replaced local-card diamonds with one-shot cached model previews.
+  Focused browser coverage caught capture wiring in the installed-model path;
+  moved it to the actual local picker and preserved installed cards unchanged.
+  Verified color, lights-off visibility, ownership, cleanup, failure warnings,
+  cached switching, phone layout and real high-detail live output. Existing
+  workstream04/issue3/Project11 identity retained; no new renderer or model edits.
+- 2026-11-08: Completed multiple-file picker with sequential per-file validation,
+  distinct retained sessions, last-success activation and aggregate visible
+  failures. Cancellation preserves completed cards and skips unread siblings.
+  Initial Playwright invocation treated Windows paths as regexes and found no
+  tests; title filters ran all seven intended/related cases successfully.
+  Updated usage/ownership guides and ledger; reused issue3/Project11 identities.
+- 2026-11-08: Began the requested multiple-file local picker extension in this
+  existing shelf workstream; retaining existing assets and tracking identities.
+- 2026-11-08: Removed screenshot-selected clean-shaven Zanark, thin-beard
+  Zanark and Meet Ari cards from the actual DOM and their obsolete UI wiring.
+  Preserved factories, legacy links, original files and Ari's shared motion
+  library. Updated counts, box fallback, tests and affected guides. Reused this
+  existing shelf workstream rather than creating a duplicate issue. No model
+  rebake, user-tab/listener control, commit/push or public deployment.
+- 2026-11-08: Began the requested local shelf and Ari-motion reuse extension.
+  Completed workstream 03 remains historical; this is a separate finite change.
+- 2026-11-08: Implemented retained local shelf and canonical Ari library.
+  Corrected mesh/bind-space recovery after actual visual review caught a
+  sideways external robot despite finite tracks. Baked keys are checked
+  separately from approximate between-key positional interpolation.
+  Focused source/docs/build/browser/production gates pass. Affected README/
+  guides/screenshots, development ledger and owned continuity accompany this
+  milestone. Issue 3 and its actual Project 11 item have retained readback
+  receipts in github-sync-state.json. No commit/push or deployment.

@@ -1,0 +1,33 @@
+Status: IN_PROGRESS
+Milestone: Unity 6 / URP model ZIP
+Dependencies: Existing model-only GLB and rig export.
+Purpose:
+  Download a complete model import handoff for Unity without changing the
+  authored geometry, materials, skeleton or expressions.
+Tasks:
+  [x] Add Unity ZIP download with embedded-texture GLB and existing export modes.
+  [x] Include opt-in official importer setup and name-union expression controls.
+  [x] Qualify actual browser ZIPs and packaged C# against Unity 6 assemblies.
+  [ ] Qualify native Unity 6 / URP imports after Editor license activation.
+  [x] Update guides, ledger, issue/Project and owned continuity.
+Acceptance criteria:
+  ZIP contains self-contained model, scripts, dependency reference and steps.
+  Original GLB export stays available; no viewer scene or project settings leak.
+  Textures, skin, clips and body/eye expression carriers survive Unity import.
+  Unity dependency installation is explicit; no existing project overwrite.
+  Native/browser evidence is distinct from aesthetic and platform approval.
+Completion evidence:
+  Actual Edge box/full-detail/pose ZIPs pass. No GLB validator errors; complete
+  package inventory, PBR maps, 514243 triangles, twelve controls, coupled eye/
+  body carriers and six clips preserved. Packaged C# compiles against Unity
+  6000.3.28f1 assemblies with zero errors/warnings. 28 model contracts/build pass.
+  Native import/render blocked: Unity exits198, no activated Editor license.
+  Native fidelity/performance/player-build validation remain pending.
+  Issue21 and single Project11 item independently verified OPEN/In Progress.
+Completion log:
+  2026-11-09: Owner selected Unity 6 / URP; implement import handoff, not FBX
+  renaming, automatic Humanoid setup or model reduction.
+  2026-11-09: Browser ZIPs qualified; actual native attempt stopped at licensing,
+  not successful rendering. Preserve original model and target project settings.
+Issue: https://github.com/Zanark/ModelRoom/issues/21
+Project: https://github.com/users/Zanark/projects/11
