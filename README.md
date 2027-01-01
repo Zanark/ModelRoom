@@ -12,13 +12,13 @@
   <a href="docs/UNITY.md">Unity</a>
 </p>
 
-**Model Room** is a 3D workbench for inspecting, posing and editing models in your browser. [Browse all 52 models](https://zanark.github.io/ModelRoom/) or jump into [TrickRoomModelZanark / Ink Outline](https://zanark.github.io/ModelRoom/#trickroommodelzanark-ink-outline). Only the model you open loads in 3D. Your imported files and edits stay in your tab.
+**Model Room** is a 3D workbench for inspecting, posing and editing models in your browser. [Browse all 56 models](https://zanark.github.io/ModelRoom/) or jump into [Zanark / Ink Round Hood](https://zanark.github.io/ModelRoom/#zanark-ink-drape-round). Only the model you open loads in 3D. Your imported files and edits stay in your tab.
 
 *On the cover: three separate WebGL captures composited together. The workbench opens one model at a time.*
 
 ## Open the room
 
-The [website](https://zanark.github.io/ModelRoom/) needs only a current WebGL2 browser. To run your own copy, use **Node.js 22.12+**, npm and Git LFS. The full archive is about **3.7 GiB**. [Start with just a few models](models/README.md#smaller-checkout) if you want a smaller download.
+The [website](https://zanark.github.io/ModelRoom/) needs only a current WebGL2 browser. To run your own copy, use **Node.js 22.12+**, npm and Git LFS. The full archive is about **4.2 GiB**. [Start with just a few models](models/README.md#smaller-checkout) if you want a smaller download.
 
 ```sh
 git clone https://github.com/Zanark/ModelRoom.git
@@ -56,6 +56,12 @@ Try **Face** at **2 s** in the demo. Compare [original Ink](https://zanark.githu
 <a href="https://zanark.github.io/ModelRoom/#trickroommodelzanark-ink-outline"><img src="docs/images/gallery/detailed-ink-outline.png" width="720" alt="The full-size Zanark waves in a charcoal hoodie. The close-up shows grey crayon marks on individual black locks, separate from the outline around the head."></a>
 
 *Two browser captures of [Ink Outline](https://zanark.github.io/ModelRoom/#trickroommodelzanark-ink-outline): a wave and a close-up. The graphite follows the hair, pocket and seams without covering the hoodie fill. The [ordinary detailed fit](https://zanark.github.io/ModelRoom/#trickroommodelzanark-fit) is still separate.*
+
+## Four ways to wear the Ink hoodie
+
+<a href="https://zanark.github.io/ModelRoom/#zanark-ink-drape-round"><img src="docs/images/gallery/ink-round-hood.png" width="720" alt="The chibi Ink character with two visible ears and no headset, shown from the front and above the round, hollow hood behind the shoulders."></a>
+
+*Two views of [Ink Round Hood](https://zanark.github.io/ModelRoom/#zanark-ink-drape-round). From the front, both ears peek out from the black locks. From behind, the rounded opening shows the lining. Compare [Ink Drape](https://zanark.github.io/ModelRoom/#zanark-ink-drape), [Drape with Visible Ears](https://zanark.github.io/ModelRoom/#zanark-ink-drape-ears), and [Ink Hood Up](https://zanark.github.io/ModelRoom/#zanark-ink-hood-up).*
 
 ## Two outfits, one Ink rig
 

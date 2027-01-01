@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { prepareBlenderCopy } from './public-blend.mjs';
+import { inkHoods } from '../src/shelf.js';
 
 // Delivery names only. Never discover candidates, recordings or raw inputs by walking .local.
 const urban = [
@@ -48,10 +49,10 @@ async function publish(path, edition, shelf = false, input = path) {
   files.push({ path, edition, shelf, bytes: data.length, sha256 });
 }
 
-async function pair(stem, edition, key) {
+async function pair(stem, edition, key, previewSource) {
   await publish(`${stem}.blend`, edition);
   await publish(`${stem}.glb`, edition, Boolean(key));
-  if (key) await publish(`shelf-previews/${key.toLowerCase()}.png`, 'preview', true);
+  if (key) await publish(`shelf-previews/${key.toLowerCase()}.png`, 'preview', true, previewSource);
 }
 
 for (const [folder, stem, key = stem] of [...urban, ...stage]) {
@@ -64,6 +65,9 @@ await pair('zanark-ink-final/Zanark-Ink-Final', 'joint-fit', 'Zanark-Ink-Final')
 await pair('zanark-ink-after-hours/Zanark-Ink-After-Hours', 'joint-fit', 'Zanark-Ink-After-Hours');
 await pair('zanark-ink-parkside/Zanark-Ink-Parkside', 'joint-fit', 'Zanark-Ink-Parkside');
 await pair('zanark-ink-outline/TrickRoomModelZanark-Ink-Outline', 'joint-fit', 'TrickRoomModelZanark-Ink-Outline');
+for (const { folder, stem } of inkHoods) {
+  await pair(`${folder}/${stem}`, 'joint-fit', stem, `${folder}/preview.png`);
+}
 await pair('trickroom-zanark-fox-study/TrickRoomModelZanark-Chibi', 'chibi-study');
 
 for (const path of [

@@ -171,6 +171,29 @@ should go away while the silhouette and black hair remain.
 other stops at a resource check. Would merging two draw calls or making
 the gallery transfer smaller resolve it? [Trace the budget](#mr01-ar5).
 
+### A different opening can have the same size
+
+Orbit behind [Ink Round Hood](https://zanark.github.io/ModelRoom/#zanark-ink-drape-round)
+and [Ink Drape](https://zanark.github.io/ModelRoom/#zanark-ink-drape).
+Both hoods take up about 789 by 453 by 462 mm. The round one has a broad
+oval lip; the gathered one pinches more toward the bottom. Matching a
+bounding box did not reproduce the earlier outline. Restoring its
+original rounded cross-sections did. The opening still turns back into
+a lining and the fit around the neck stays intact.
+
+The headset shell and cushions are separate skinned surfaces that carry
+their own crayon edges. Both need to go in the headset-free versions.
+New ears sit partly under the hair and follow the Head joint, while the
+dropped hood stays on the torso weights. In a head turn, the ears should
+turn with the hair while the hood remains attached to the shoulders.
+Inspect the face from the front and an oblique angle: an ear hidden by
+the facing lock in one view is not proof that its mesh is missing.
+
+<a id="mr01-r6"></a>
+**MR01-R6.** The ear is visible when viewed head-on, then disappears
+when the character turns. What distinguishes hair occlusion from an
+incorrect ear weight? [Check the attachment](#mr01-ar6).
+
 ### Why two sleeves need two edges
 
 Open [Ink After Hours](https://zanark.github.io/ModelRoom/#zanark-ink-after-hours)
@@ -398,6 +421,13 @@ samples. The hair ribbons and the donor's 515,461 triangles did not
 change. Compare the neutral download and the reimportable animated file
 separately. [Return to R5](#mr01-r5).
 
+<a id="mr01-ar6"></a>
+**MR01-AR6.** Keep the head pose fixed and move the camera toward the
+side. If the ear reappears in its expected place under the lock, it was
+occluded. Then hold the view fixed and turn the head: the ear and its
+inner lines should move with the Head joint, not slide or rotate with
+the torso. Check the actual bind if they separate. [Return to R6](#mr01-r6).
+
 ## Source register
 
 First teaching chapter, working-tree cut **2027-01-01**. IDs below are
@@ -422,6 +452,7 @@ includes the current editions but not the raw references or motion captures.
 | MR01-S13 | [Layered cut](../../../scripts/author-ink-after-hours.py) `section`, `outfit` (`8c014b575057`) and [web decoder](../../../src/pages/unpack.js) `unpack` (`b869892f4dee`) | MR01-F3, R4; two fitted layers, one verified stage payload |
 | MR01-S14 | [Open pattern](../../../scripts/joint_fit/parkside.py) `overshirt`, `fabric`, `front` (`58ffb1327dd6`) | MR01-F4; gap, plackets, collar, pockets and button positions |
 | MR01-S15 | [Full-size ink](../../../scripts/author-detailed-ink.py) `outline`, `cargo`, `trace`, `build` (`8eda2fd0e433`) and [hoodie envelope](../../../scripts/ink-hood-envelope.py) `build` (`b1cafd47413e`) | MR01-F5 and R5; independent simplified outline, projected marks and stage sample budget |
+| MR01-S16 | [Ink hood assets](../../../models/ink-studies) and [round-hood verification](../../VERIFICATION.md#ink-hood-library---2027-01-02), January 2 | MR01-R6; exact earlier opening, skinned ear contours and separate tests for stage binding and visible fit |
 
 [Verification and reproduction](../../VERIFICATION.md#trickroom-godot-stage)
 distinguishes the actual Godot runs from this browser exercise. The next

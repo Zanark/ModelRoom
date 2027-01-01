@@ -1,6 +1,7 @@
 import { expect } from '@playwright/test';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { inkHoods } from '../../src/shelf.js';
 
 export const stageEditions = [
   ['Zanark-Signature', 'zanark-signature', false, 'Zanark / Signature'],
@@ -37,6 +38,10 @@ fittedStages.push({
   title: 'TrickRoomModelZanark / Ink Outline', mouth: false,
   file: join('.local', 'zanark-ink-outline', 'TrickRoomModelZanark-Ink-Outline.glb'),
 });
+fittedStages.push(...inkHoods.map(({ key, folder, stem, name: title }) => ({
+  stem, key, title, source: 'trickroommodelzanark-chibi-ink', mouth: false,
+  file: join('.local', folder, `${stem}.glb`),
+})));
 
 const catalog = JSON.parse(readFileSync(join('models', 'catalog.json'), 'utf8'));
 const installed = catalog.files.filter((item) => item.shelf && item.edition !== 'joint-fit' && item.path.endsWith('.glb'))

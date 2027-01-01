@@ -16,6 +16,62 @@
       "sha256": "bd6144df336a3ba8d23bd5ea067a6d4eb76b178adbd0adf87c879dd1ae0db164"
     },
     {
+      "path": "ink-studies/zanark-ink-drape-ears/Zanark-Ink-Drape-Ears.blend",
+      "edition": "joint-fit",
+      "shelf": false,
+      "bytes": 93920160,
+      "sha256": "683b91af28893e38e32990dcdf1476fab326a6a5914ad5bdd57ab061f33ebe76"
+    },
+    {
+      "path": "ink-studies/zanark-ink-drape-ears/Zanark-Ink-Drape-Ears.glb",
+      "edition": "joint-fit",
+      "shelf": true,
+      "bytes": 32588712,
+      "sha256": "4ffc5a5a3dd3abaa272ed4722da78b3a3da774567453cf65a66e857c669744ac"
+    },
+    {
+      "path": "ink-studies/zanark-ink-drape-round/Zanark-Ink-Drape-Round.blend",
+      "edition": "joint-fit",
+      "shelf": false,
+      "bytes": 94729389,
+      "sha256": "fd0c8cf9db281dcca7ca9515e5b7620d71441c9a5a774f902019e5bdea494593"
+    },
+    {
+      "path": "ink-studies/zanark-ink-drape-round/Zanark-Ink-Drape-Round.glb",
+      "edition": "joint-fit",
+      "shelf": true,
+      "bytes": 32815892,
+      "sha256": "aaa41ec478b4c398ec733ecd37168b7608a3f27a22f7ef2495ea72a0a223a926"
+    },
+    {
+      "path": "ink-studies/zanark-ink-drape/Zanark-Ink-Drape.blend",
+      "edition": "joint-fit",
+      "shelf": false,
+      "bytes": 100188677,
+      "sha256": "443b3fb95b16aa3c4a4af406fe7d76a4d51d5c51158b570ae84f43b53744c4e2"
+    },
+    {
+      "path": "ink-studies/zanark-ink-drape/Zanark-Ink-Drape.glb",
+      "edition": "joint-fit",
+      "shelf": true,
+      "bytes": 34539632,
+      "sha256": "22ab925338785f2f1196518ee739c75398325c0239efb5a9c2b9f0cd0df21c6e"
+    },
+    {
+      "path": "ink-studies/zanark-ink-hood-up/Zanark-Ink-Hood-Up.blend",
+      "edition": "joint-fit",
+      "shelf": false,
+      "bytes": 99228801,
+      "sha256": "963be1afad1c2976e4910147b21e9bc3514bc90b6bc6693255709d31bfaad48b"
+    },
+    {
+      "path": "ink-studies/zanark-ink-hood-up/Zanark-Ink-Hood-Up.glb",
+      "edition": "joint-fit",
+      "shelf": true,
+      "bytes": 34282380,
+      "sha256": "95f8d954391caa1fa20b5728281886fb199fc3af4668036a498c07cdfe538dab"
+    },
+    {
       "path": "joint-fit/Chibi-Cat-Fit.blend",
       "edition": "joint-fit",
       "shelf": false,
@@ -513,11 +569,39 @@
       "sha256": "47f137db4c4350be6667bce66c3f3be76bc8a49c82f6ad25a431c945cf0a62c5"
     },
     {
+      "path": "shelf-previews/zanark-ink-drape-ears.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 4185,
+      "sha256": "a69805df73d340d0e95debb422c5a15fdf31228587391110ad035b1c6ac9bce5"
+    },
+    {
+      "path": "shelf-previews/zanark-ink-drape-round.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 4207,
+      "sha256": "6e18a263dcc8e1f6c34ae307ad391fbb999da740b6c686e9b879bba2785e9f5a"
+    },
+    {
+      "path": "shelf-previews/zanark-ink-drape.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 9940,
+      "sha256": "7475f6b07604c69a02ed9708c345706c2d01021a77d6d6ffc43ee1b9e1f770b2"
+    },
+    {
       "path": "shelf-previews/zanark-ink-final.png",
       "edition": "preview",
       "shelf": true,
       "bytes": 12092,
       "sha256": "a00a95057c7ccb5bfe77da4df943e66057afcc3342379f03029d407e0c5161cf"
+    },
+    {
+      "path": "shelf-previews/zanark-ink-hood-up.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 11192,
+      "sha256": "bacd4725bfae55fd184328a518ecfa3edb0024fc6964855962e3171d3f38a42c"
     },
     {
       "path": "shelf-previews/zanark-ink-parkside.png",

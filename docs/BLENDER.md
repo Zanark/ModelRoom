@@ -60,6 +60,15 @@ The shirt has an actual opening and separate collar, pocket and button
 meshes. Hide the white tee in Blender to inspect the inside of the shirt.
 The earlier command without `--parkside` still builds After Hours.
 
+[The four Ink hood masters](../models/README.md#model-library) keep the
+hood, lining and rim as named skinned parts. The two dropped apertures
+are separate shapes: the round one restores the earlier 1.5x hood,
+while the gathered version stays selectable. The headset-free masters
+add left and right ear parts with head weights, including their warm
+contours and inner folds. The clothed body, binds and facial shape data
+are preserved. The published masters pack the art and do not contain
+the reference screenshot or former study files.
+
 [Detailed Ink Outline](../models/zanark-ink-outline) starts from the exact
 `TrickRoomModelZanark-Fit.glb`. The original hoodie is still PBR. Its
 reversed outline shell, marked seams and the projected strokes on the

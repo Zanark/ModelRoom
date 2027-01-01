@@ -1,5 +1,42 @@
 # Verification record
 
+## Ink hood library - 2027-01-02
+
+The round opening in the earlier screenshot matched the first drape.
+The rebuilt source GLB reproduced its recorded SHA-256
+`b49b4eae7fde50aef6a84f48a8259afd72f561db1ee1bfff32378056c44d204a`.
+Its hollow hood and rolled rim are preserved in the round headset-free
+variant. Both headset-free edits have matching left and right ear
+surfaces, warm crayon edges and inner creases. The ears use the Head
+joint only. The existing hair, clothed body, texture atlas and rig still
+match their respective sources. The gathered drape and worn hood keep
+their headset and their exact previous GLB bytes.
+
+| Published GLB | Triangles | Weighted meshes |
+|---|---:|---:|
+| Ink Drape | 799,769 | 27 |
+| Ink Hood Up | 791,789 | 28 |
+| Ink Drape (Visible Ears) | 746,641 | 31 |
+| Ink Round Hood | 754,229 | 29 |
+
+Khronos reported no errors and one parented-skin warning per mesh.
+All four sanitized Blender masters reopened in Blender 4.5.14 LTS with
+one packed image, 22 bones and 18 shape bindings. The actual Godot
+4.5.1 actor bound all four exact GLBs and ran 32 identical scripted
+observations per model in an isolated headless check. Front, profile,
+rear and wave browser views checked the rounded opening and the visible
+ears. This is not a new live camera, recording or aesthetic review by
+the owner.
+
+The isolated Pages build held 56 entries in 848,405,799 bytes. Edge opened
+nine distinct models, found the round hood via search, loaded all four
+new direct routes, and verified each new neutral stage download against
+its catalog hash. Four additional local stage-card tests checked the
+download, face channels and garment exercise. The ordinary local
+production build contained 42 shelf GLBs and no Blender files.
+All 141 earlier catalog rows were unchanged. The new entries are four
+GLBs, four path-sanitized masters and four actual previews.
+
 ## Detailed Ink Outline - 2027-01-01
 
 The [separate full-size edition](../models/zanark-ink-outline) has

@@ -2,7 +2,7 @@ import { chromium, expect } from '@playwright/test';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { preview } from 'vite';
-import { afterHours, parkside, detailedInk } from '../src/shelf.js';
+import { afterHours, parkside, detailedInk, inkHoods, roundHood } from '../src/shelf.js';
 
 const hosted = process.argv.includes('--hosted');
 const all = process.argv.includes('--all');
@@ -17,6 +17,8 @@ try {
   const catalog = JSON.parse(await readFile(new URL('../models/catalog.json', import.meta.url)));
   const models = catalog.files.filter((file) => file.path.endsWith('.glb'));
   expect(manifest.models.map((item) => item.sha256).sort()).toEqual(models.map((item) => item.sha256).sort());
+  const hoodKeys = new Set(inkHoods.map(({ key }) => key));
+  expect(manifest.models.filter(({ key }) => hoodKeys.has(key))).toHaveLength(hoodKeys.size);
   if (process.env.GITHUB_SHA) expect(manifest.revision).toBe(process.env.GITHUB_SHA);
   const ink = manifest.models.find((item) => item.key === afterHours);
   browser = await chromium.launch({
@@ -50,7 +52,9 @@ try {
     await expect(stage).toBeVisible();
     const [download] = await Promise.all([page.waitForEvent('download'), stage.click()]);
     expect(download.suggestedFilename()).toBe(item.path.split('/').at(-1));
-    expect(createHash('sha256').update(await readFile(await download.path())).digest('hex')).toBe(item.sha256);
+    const bytes = await readFile(await download.path());
+    expect(createHash('sha256').update(bytes).digest('hex')).toBe(item.sha256);
+    return bytes;
   }
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   const requests = observe(page);
@@ -97,14 +101,32 @@ try {
   await match.click();
   await opened(page, outlined, requests);
   await stageDownload(page, outlined);
+  const round = manifest.models.find((item) => item.key === roundHood);
+  await page.locator('#browse-models').click();
+  await page.locator('#collection-search').fill('Ink Round Hood');
+  await expect(match).toHaveCount(1);
+  requests.length = 0;
+  await match.click();
+  await opened(page, round, requests);
   await page.close();
   const checks = all ? manifest.models.filter((item) => item !== ink && item !== animated)
-    : manifest.models.filter((item) => ['study-early', parkside, detailedInk].includes(item.key));
+    : manifest.models.filter((item) => hoodKeys.has(item.key) || ['study-early', parkside, detailedInk].includes(item.key));
   for (const item of checks) {
     const tab = await browser.newPage({ viewport: { width: 1280, height: 840 } });
     const urls = observe(tab);
     await tab.goto(`${base}#${item.key}`);
     await opened(tab, item, urls);
+    if (hoodKeys.has(item.key)) {
+      const bytes = await stageDownload(tab, item);
+      const doc = JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)));
+      const names = doc.nodes.filter((node) => node.mesh !== undefined).map(({ name }) => name ?? '');
+      const bare = item.key === roundHood || item.key === 'zanark-ink-drape-ears';
+      expect(names.some((name) => /headphones/i.test(name))).toBe(!bare);
+      if (bare) {
+        expect(names).toContain('Left ear - soft outer shape');
+        expect(names).toContain('Right ear - soft outer shape');
+      }
+    }
     await tab.close();
     console.log(`Opened ${item.key}`);
   }

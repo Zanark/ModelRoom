@@ -28,6 +28,10 @@ const urls = import.meta.glob([
   '/.local/zanark-ink-final/Zanark-Ink-Final.glb',
   '/.local/zanark-ink-after-hours/Zanark-Ink-After-Hours.glb',
   '/.local/zanark-ink-parkside/Zanark-Ink-Parkside.glb',
+  '/.local/ink-studies/zanark-ink-drape/Zanark-Ink-Drape.glb',
+  '/.local/ink-studies/zanark-ink-hood-up/Zanark-Ink-Hood-Up.glb',
+  '/.local/ink-studies/zanark-ink-drape-ears/Zanark-Ink-Drape-Ears.glb',
+  '/.local/ink-studies/zanark-ink-drape-round/Zanark-Ink-Drape-Round.glb',
   '/.local/joint-fit/TrickRoomModelZanark-Chibi-Fit.glb',
   '/.local/joint-fit/Chibi-Cat-Fit.glb',
   '/.local/joint-fit/Zanark-Signature-Fit.glb',
@@ -44,7 +48,7 @@ const urls = import.meta.glob([
 ], { eager: true, query: '?url', import: 'default' });
 const files = Object.entries(urls).map(([file, url]) => {
   const path = file.slice('/.local/'.length);
-  return { path, url, edition: /^(joint-fit\/|zanark-ink-)/.test(path) ? 'joint-fit' : 'delivered' };
+  return { path, url, edition: /^(joint-fit\/|zanark-ink-|ink-studies\/)/.test(path) ? 'joint-fit' : 'delivered' };
 });
 
 if (import.meta.env.DEV) {

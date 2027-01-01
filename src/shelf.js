@@ -3,6 +3,21 @@ export const inkFinal = 'zanark-ink-final';
 export const afterHours = 'zanark-ink-after-hours';
 export const parkside = 'zanark-ink-parkside';
 export const detailedInk = 'trickroommodelzanark-ink-outline';
+export const roundHood = 'zanark-ink-drape-round';
+export const inkHoods = [
+  ['Zanark-Ink-Drape', 'Zanark / Ink Drape', 'Oversized hood down / ivory headset',
+    'The enlarged hood hangs open behind the shoulders. Orbit from above to see the lining and gathered folds.'],
+  ['Zanark-Ink-Hood-Up', 'Zanark / Ink Hood Up', 'Hood worn / ivory headset',
+    'The hood sits over the black hair with fringe visible in the opening. The headset sits outside the cloth.'],
+  ['Zanark-Ink-Drape-Ears', 'Zanark / Ink Drape (Visible Ears)', 'Draped hood / no headphones',
+    'The same open draped hood and black hair, with both headphones removed and two fitted ears with crayon contours.'],
+  ['Zanark-Ink-Drape-Round', 'Zanark / Ink Round Hood', 'Round opening / no headphones',
+    'The earlier rounded, hollow hood hangs down behind the shoulders. Black hair, two sketched ears and no headphones.'],
+].map(([stem, name, detail, description]) => {
+  const key = stem.toLowerCase();
+  return { stem, key, folder: `ink-studies/${key}`, name, detail, description };
+});
+
 const inkSource = 'trickroommodelzanark-chibi-ink';
 const ink = new Map([
   [detailedInk, ['TrickRoomModelZanark / Ink Outline', 'Full-size / black hair and graphite']],
@@ -11,7 +26,8 @@ const ink = new Map([
   [inkFinal, ['Zanark / Ink Final', 'Black hair / open cuffs']],
   [inkCuffs, ['Zanark / Ink Cuffs', 'Open cuffs / curved blink']],
 ]);
-const order = [parkside, afterHours, inkFinal, 'trickroommodelzanark-fit', detailedInk, inkCuffs, 'trickroommodelzanark-chibi-fit', 'chibi-cat-fit'];
+const order = [parkside, afterHours, inkFinal, 'trickroommodelzanark-fit', detailedInk, inkCuffs,
+  ...inkHoods.map(({ key }) => key), 'trickroommodelzanark-chibi-fit', 'chibi-cat-fit'];
 
 const originals = [
   ['urban-beat', 'urban-avatar', 'Urban Beat', 'urban-avatar/Urban-Beat-Avatar-rigged', 'urban-beat-avatar'],
@@ -42,12 +58,15 @@ export function createShelf(files) {
   const fitted = files.filter((file) => file.edition === 'joint-fit' && file.path.endsWith('.glb')).map((file) => {
     const filename = file.path.split('/').at(-1).slice(0, -4);
     const key = filename.toLowerCase();
+    const hood = inkHoods.find((edition) => edition.key === key);
     const source = key === detailedInk ? 'trickroommodelzanark'
-      : ink.has(key) || file.study ? inkSource : key.slice(0, -4);
+      : ink.has(key) || hood || file.study ? inkSource : key.slice(0, -4);
     const original = originals.find((asset) => asset.key === source);
     if (!original) throw new Error(`Unknown fitted model: ${filename}`);
-    const [name, detail] = ink.get(key) ?? [file.study?.name ?? `${original.name} / Fit`, file.study?.detail];
-    return { ...file, key, name, detail, filename, source, preview: preview(key), button: `${key}-model`, stage: original.stage };
+    const [name, detail] = ink.get(key) ?? [hood?.name ?? file.study?.name ?? `${original.name} / Fit`,
+      hood?.detail ?? file.study?.detail];
+    return { ...file, key, name, detail, description: hood?.description ?? file.study?.description,
+      filename, source, preview: preview(key), button: `${key}-model`, stage: original.stage };
   });
   const rank = ({ key }) => order.includes(key) ? order.indexOf(key) : order.length;
   fitted.sort((a, b) => rank(a) - rank(b));
