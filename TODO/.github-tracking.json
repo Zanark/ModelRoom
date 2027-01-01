@@ -368,6 +368,16 @@
       "marker": "modelroom:workstream:modelroom-36",
       "managedStart": "<!-- modelroom:managed:start -->",
       "managedEnd": "<!-- modelroom:managed:end -->"
+    },
+    "modelroom-37": {
+      "path": "TODO\\37_INK_HOOD_CONTACT_AND_CLOTH.todo",
+      "issueNumber": 35,
+      "issueId": "I_kwDOVmgPW88AAAABu1TElA",
+      "issueUrl": "https://github.com/Zanark/ModelRoom/issues/35",
+      "projectItemId": "PVTI_lAHOAe2wCs4BqpKDzhXK10E",
+      "marker": "modelroom:workstream:modelroom-37",
+      "managedStart": "<!-- modelroom:managed:start -->",
+      "managedEnd": "<!-- modelroom:managed:end -->"
     }
   }
 }

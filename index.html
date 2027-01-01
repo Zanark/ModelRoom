@@ -78,12 +78,20 @@
               <button type="button" id="trickroom-body">Full body</button>
               <button type="button" id="trickroom-face">Face</button>
               <button type="button" id="trickroom-skeleton" aria-pressed="false">Skeleton</button>
-              <button type="button" id="trickroom-cloth" aria-pressed="false" aria-controls="trickroom-garment" title="Toggle the jogger spring on a separate pants mesh" hidden>Cloth off</button>
+            </div>
+            <div class="rehearsal-bar cloth-modes" role="group" aria-label="Cloth physics">
+              <button type="button" id="trickroom-cloth" aria-label="Jogger cloth" aria-pressed="false" aria-controls="trickroom-garment" title="Toggle spring motion on the joggers" hidden>Jogger cloth off</button>
+              <button type="button" id="trickroom-hoodie" aria-label="Hoodie cloth" aria-pressed="false" aria-controls="trickroom-hoodie-garment" title="Toggle spring motion on the hoodie" hidden>Hoodie cloth off</button>
             </div>
             <div id="trickroom-garment" class="rehearsal-bar" hidden>
               <label for="trickroom-strength">Jogger strength <output id="trickroom-strength-value">1.00</output></label>
               <input id="trickroom-strength" type="range" min="0.25" max="1.75" step="0.05" value="1" />
               <span id="trickroom-cloth-state"></span>
+            </div>
+            <div id="trickroom-hoodie-garment" class="rehearsal-bar" hidden>
+              <label for="trickroom-hoodie-strength">Hoodie strength <output id="trickroom-hoodie-strength-value">1.00</output></label>
+              <input id="trickroom-hoodie-strength" type="range" min="0.25" max="1.75" step="0.05" value="1" />
+              <span id="trickroom-hoodie-state"></span>
             </div>
             <div id="trickroom-joints" class="rehearsal-bar" hidden>
               <select id="trickroom-joint" aria-label="Joint to rehearse"></select>

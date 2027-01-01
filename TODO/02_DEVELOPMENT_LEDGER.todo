@@ -11,6 +11,20 @@ Entries separate plans, implementation, executed qualification and human approva
 Completion evidence:
 This ledger has no final completion state.
 Completion log:
+- 2027-01-02 / Below the hood:
+  The new ears looked right, but the side view left a wedge of light
+  under the hood. A strip of vertices did not tell me where the cloth
+  met the back: the sweatshirt had too few rings at those heights.
+  Slicing its triangles gave a contact curve. I could bring the folds
+  forward little by little without hinging the entire hood at the neck.
+  From above, the hollow round and gathered openings were still there.
+
+  I kept the close fit in the GLB and put the optional movement in the
+  rehearsal. The jogger spring follows a knee; the hoodie needs the torso.
+  In a cropped shot, the joggers stop springing while the upper cloth
+  still moves. The stage download keeps the closer shape even with no
+  cloth preview running. I checked the three actual stage files in
+  Godot and reopened their packed masters in Blender.
 - 2027-01-02 / Looking from the side:
   The ear was in front of the old cup. In the side view the bad position
   stood out, and black locks ran down through the area it should occupy.

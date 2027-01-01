@@ -1,5 +1,41 @@
 # Verification record
 
+## Ink hood contact and cloth - 2027-01-02
+
+The dropped hood now fits the actual sweatshirt back. At heights 0.49,
+0.53, 0.57, 0.61 and 0.65 m within the central 320 mm band, the round
+hood's previous 54-119 mm clearance is now 9.6-10.1 mm. The gathered
+cut went from 12-50 mm to 8.8-10.9 mm. The round cut is the same on
+Ink Drape and the headphone-free Round Hood. The forward correction
+fades to zero at 0.784 m, leaving the collar attached. Only the loose
+hood positions, normals and position bounds changed. The round and
+gathered openings, ears, weights, atlas and worn hood asset remain.
+
+[Matched side views](images/gallery/ink-hood-contact.png) show the gap
+closed without sealing the opening. The higher rear views retain the
+rolled lip, lining and gathered folds. For each cut, 45 posed samples
+across torso sway, turns and the wave were checked with and without
+the hoodie spring at strength 1.75. Paired central depth rays in those
+samples kept positive sweatshirt clearance. That check does not cover
+arbitrary poses, the entire surface or cloth self-collision.
+
+The separate cloth switches passed the Edge rehearsal test: the hood
+and trim move together, toggling one garment does not enable the other,
+and cropped legs pause the joggers without pausing the tracked torso.
+Both original skins are restored on ordinary export. The 34,975,656-byte
+Round Hood export validated and reimported with all six Ari clips.
+All three exact neutral GLBs validated with no errors, and each ran 32
+scripted observations, 12 expressions and the unchanged jogger drill in
+Godot 4.5.1. The browser comparison matched the original jogger spring.
+The three sanitized, packed masters reopened in Blender 4.5.14 LTS.
+Neither browser spring is included in the exported asset.
+
+Source checks and 37 deterministic cases passed. The local Pages build and
+Edge smoke opened nine models and verified stage downloads. The archive
+retains 51 models and the same paths; only three GLBs, three Blender files
+and two card images changed. The re-rendered Gathered Hood card matched
+its previous bytes.
+
 ## Model families and Ink ear fit - 2027-01-02
 
 The two headset-free copies now seat the ears inside the original

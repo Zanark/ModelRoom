@@ -76,6 +76,8 @@ export function createRigUI(viewer, { report, notify, syncStats }) {
       $('trickroom-signal').textContent = player.label;
       if (player.cloth) $('trickroom-cloth-state').textContent = !player.legsTracked
         ? 'Waiting for legs' : player.playing ? 'Legs tracked' : 'Play or step to see motion';
+      if (player.hoodieCloth) $('trickroom-hoodie-state').textContent = !player.torsoTracked
+        ? 'Waiting for torso' : player.playing ? 'Torso tracked' : 'Play or step to see motion';
     }
     const selected = bone();
     if (selected) {
@@ -231,9 +233,14 @@ export function createRigUI(viewer, { report, notify, syncStats }) {
     $('trickroom-skeleton').disabled = !viewer.rig.bones.length;
     $('trickroom-skeleton').setAttribute('aria-pressed', String($('show-skeleton').checked));
     $('trickroom-cloth').hidden = !preview.joggers;
-    $('trickroom-cloth-note').textContent = preview.joggers
-      ? 'Godot J: step test. Godot C: cloth. The spring affects only the joggers. Scrubbing resets it.'
-      : 'The Godot step and cloth tests need separate cargo pants, joggers or trousers weighted to both leg chains.';
+    $('trickroom-hoodie').hidden = !preview.hoodie;
+    $('trickroom-cloth-note').textContent = [
+      preview.joggers ? 'Godot J: step test. Godot C: jogger cloth.' : '',
+      preview.hoodie?.dropped ? 'The dropped hood can lift away from its fitted back position, not swing forward through it.' : '',
+      preview.joggers || preview.hoodie
+        ? 'Play or step to see the springs. Scrubbing resets them. Cloth settings here are preview-only and are not exported.'
+        : 'Cloth physics needs supported separately weighted joggers or a hoodie.',
+    ].filter(Boolean).join(' ');
     showCloth(preview);
     let wasPlaying = false;
     preview.onChange = () => {
@@ -271,10 +278,15 @@ export function createRigUI(viewer, { report, notify, syncStats }) {
   $('trickroom-body').addEventListener('click', () => viewer.fit('front'));
   function showCloth(preview) {
     $('trickroom-cloth').setAttribute('aria-pressed', String(preview.cloth));
-    $('trickroom-cloth').textContent = preview.cloth ? 'Cloth on' : 'Cloth off';
+    $('trickroom-cloth').textContent = preview.cloth ? 'Jogger cloth on' : 'Jogger cloth off';
     $('trickroom-garment').hidden = !preview.cloth;
     $('trickroom-strength').value = String(preview.strength);
     $('trickroom-strength-value').value = preview.strength.toFixed(2);
+    $('trickroom-hoodie').setAttribute('aria-pressed', String(preview.hoodieCloth));
+    $('trickroom-hoodie').textContent = preview.hoodieCloth ? 'Hoodie cloth on' : 'Hoodie cloth off';
+    $('trickroom-hoodie-garment').hidden = !preview.hoodieCloth;
+    $('trickroom-hoodie-strength').value = String(preview.hoodieStrength);
+    $('trickroom-hoodie-strength-value').value = preview.hoodieStrength.toFixed(2);
   }
   $('trickroom-cloth').addEventListener('click', () => attempt(() => {
     const preview = viewer.rehearsal;
@@ -284,6 +296,16 @@ export function createRigUI(viewer, { report, notify, syncStats }) {
   $('trickroom-strength').addEventListener('input', () => attempt(() => {
     const preview = viewer.rehearsal;
     preview.setCloth(true, Number($('trickroom-strength').value));
+    showCloth(preview);
+  }));
+  $('trickroom-hoodie').addEventListener('click', () => attempt(() => {
+    const preview = viewer.rehearsal;
+    preview.setHoodieCloth(!preview.hoodieCloth);
+    showCloth(preview);
+  }));
+  $('trickroom-hoodie-strength').addEventListener('input', () => attempt(() => {
+    const preview = viewer.rehearsal;
+    preview.setHoodieCloth(true, Number($('trickroom-hoodie-strength').value));
     showCloth(preview);
   }));
   $('trickroom-face').addEventListener('click', () => {

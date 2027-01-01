@@ -1,0 +1,33 @@
+37 Ink hood contact and cloth rehearsal
+Status: IN_PROGRESS
+Milestone: The three dropped Ink hoods sit against the sweatshirt and the two garment previews can be controlled separately.
+Dependencies: 26_TRICKROOM_REHEARSAL.todo, 32_GITHUB_PAGES.todo, 36_MODEL_FAMILY_SHELF.todo
+Workstream-ID: modelroom-37
+Issue: https://github.com/Zanark/ModelRoom/issues/35
+Project: https://github.com/users/Zanark/projects/11
+Purpose:
+Remove the daylight between the loose hood and the sweatshirt. Preserve the
+round and gathered openings and give the joggers and hoodie separate motion
+previews in TrickRoom rehearsal.
+Tasks:
+- [x] Fit the three existing dropped hoods and compare matched profile and rear views.
+- [x] Add independently reversible jogger and hoodie controls and a torso-sway drill.
+- [x] Verify tracking loss, ordinary export/reimport and exact neutral stage downloads in Edge.
+- [ ] Build and verify the Pages release against the existing library.
+Acceptance criteria:
+The three dropped hoods keep their original collar, opening, ears or headset
+and rig. The worn hood asset stays unchanged. Either garment spring can run
+alone or together without modifying the shared rig; scrubbing and tracking
+loss reset their history. The exact stage files carry the fitted shape, not
+the browser's spring state. No unrelated model or asset changes.
+Completion evidence:
+The dropped hoods were fitted using horizontal triangle sections, then
+compared in matched browser views. The three stage candidates complete the
+camera-free Godot exercise and their sanitized packed masters reopen.
+Edge verified the separate switches, tracking loss, exact stage downloads
+and six-clip reimport. The local Pages artifact opens nine models from
+the 51-model catalog. See docs/VERIFICATION.md. Live readback is pending.
+Completion log:
+- 2027-01-02: Fit the loose fabric to the back while pinning the neck opening.
+  Separate hoodie and jogger toggles use temporary garment skins, not new
+  bones or rest-pose edits.

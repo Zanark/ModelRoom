@@ -3,6 +3,7 @@ import { captureTransforms, restoreTransforms } from './asset.js';
 import { checkRetargetMapping } from './humanoid.js';
 import { REHEARSALS, TR_SHAPES, jointExercise, rehearsalFrame } from './trickroom-motion.js';
 import { bindJoggers } from './trickroom-joggers.js';
+import { bindHoodie } from './trickroom-hoodie.js';
 
 const joints = [
   ['hips', 'Hips'], ['spine', 'Spine', 'hips'], ['chest', 'Chest', 'spine'],
@@ -160,9 +161,12 @@ export class TrickRoomRehearsal {
     this.rig = rig;
     this.profile = stageProfile(rig);
     this.joggers = bindJoggers(rig, this.profile);
+    this.hoodie = bindHoodie(this.profile);
     this.cloth = false;
+    this.hoodieCloth = false;
     this.raw = false;
     this.strength = 1;
+    this.hoodieStrength = 1;
     this.saved = captureTransforms(rig.root);
     this.loop = rig.loop;
     this.speed = rig.speed;
@@ -175,6 +179,7 @@ export class TrickRoomRehearsal {
     this.onChange = () => {};
     this.motions = Object.entries(REHEARSALS).filter(([id]) => {
       if (id === 'steps') return Boolean(this.joggers);
+      if (id === 'hoodie') return Boolean(this.hoodie);
       if (id === 'joint') return rig.bones.length;
       if (id === 'expressions') return this.profile.shapes.length === TR_SHAPES.length;
       if (id === 'speech') return ['TR_Jaw_Open', 'TR_Smile', 'TR_Blink_L'].every((name) => this.profile.shapes.includes(name));
@@ -195,6 +200,7 @@ export class TrickRoomRehearsal {
     this.seek(0);
   }
   get legsTracked() { return this.region === 'all' || this.region === 'noFace'; }
+  get torsoTracked() { return this.region !== 'faceOnly' && this.region !== 'none'; }
 
   setRaw(enabled) {
     this.raw = enabled;
@@ -210,6 +216,22 @@ export class TrickRoomRehearsal {
     if (!enabled) this.joggers.reset();
     else if (this.legsTracked) this.joggers.simulate(0, strength);
     this.onChange();
+  }
+
+  setHoodieCloth(enabled, strength = this.hoodieStrength) {
+    if (!this.hoodie || !Number.isFinite(strength) || strength < .25 || strength > 1.75) {
+      throw new Error('Hoodie cloth needs a supported torso garment and strength from 0.25 to 1.75.');
+    }
+    this.hoodieStrength = strength;
+    this.hoodieCloth = enabled;
+    if (!enabled) this.hoodie.reset();
+    else if (this.torsoTracked) this.hoodie.simulate(0, strength);
+    this.onChange();
+  }
+
+  resetCloth() {
+    this.joggers?.reset();
+    this.hoodie?.reset();
   }
 
   apply(time, delta = 0) {
@@ -254,6 +276,10 @@ export class TrickRoomRehearsal {
       if (this.legsTracked) this.joggers.simulate(delta, this.strength);
       else this.joggers.reset();
     }
+    if (this.hoodieCloth) {
+      if (this.torsoTracked) this.hoodie.simulate(delta, this.hoodieStrength);
+      else this.hoodie.reset();
+    }
     this.onChange();
   }
   play() {
@@ -265,7 +291,7 @@ export class TrickRoomRehearsal {
   seek(time) {
     if (!Number.isFinite(time)) throw new Error('Invalid rehearsal time.');
     this.playing = false;
-    this.joggers?.reset();
+    this.resetCloth();
     this.apply(MathUtils.clamp(time, 0, this.duration));
   }
   step() {
@@ -280,14 +306,14 @@ export class TrickRoomRehearsal {
     const time = this.time + elapsed;
     if (!this.loop && time >= this.duration) this.playing = false;
     if (this.loop && time >= this.duration) {
-      this.joggers?.reset();
+      this.resetCloth();
       this.apply(time % this.duration);
     } else this.apply(Math.min(this.duration, time), Math.min(elapsed, this.duration - this.time));
     return true;
   }
   dispose() {
     this.playing = false;
-    this.joggers?.reset();
+    this.resetCloth();
     for (const surface of this.profile.surfaces) showRegion(surface, 'all');
     restoreTransforms(this.saved);
     this.rig.root.updateMatrixWorld(true);

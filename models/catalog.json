@@ -20,42 +20,42 @@
       "edition": "joint-fit",
       "shelf": false,
       "bytes": 94009916,
-      "sha256": "1d0b136990bd3196b772dd6fff8f4e510f411be696db9168641cc3ca638c179d"
+      "sha256": "491a89162ffe9671bf2cad0168af4c7bda5c10ce56411b713fe570f814dc90d3"
     },
     {
       "path": "ink-studies/zanark-ink-drape-ears/Zanark-Ink-Drape-Ears.glb",
       "edition": "joint-fit",
       "shelf": true,
-      "bytes": 32599676,
-      "sha256": "db8f183164131c220a4c0c86627d01d8320c8d9c43284510e10b54a68302d301"
+      "bytes": 32599680,
+      "sha256": "28467a274fe2030d507b499df5335d5912d86dc943d5dfa10b73d432f75abf03"
     },
     {
       "path": "ink-studies/zanark-ink-drape-round/Zanark-Ink-Drape-Round.blend",
       "edition": "joint-fit",
       "shelf": false,
       "bytes": 94819145,
-      "sha256": "02b9decebd2b6e231719937fd7029af6626fc1843eb4025264c642e3cd1a6685"
+      "sha256": "54cab6a8a149162b79f60d882880377702b700ea5bc50052006c6a3a1c513ee9"
     },
     {
       "path": "ink-studies/zanark-ink-drape-round/Zanark-Ink-Drape-Round.glb",
       "edition": "joint-fit",
       "shelf": true,
-      "bytes": 32826856,
-      "sha256": "15c45634626d6dd4a877a90e9f7d767784d6ec09094dd7ec24282855af8a5fa8"
+      "bytes": 32826860,
+      "sha256": "3ce33f5a20766fd1347954fb1759bf7e66425dd331e2cff69a33bc3a9895c5d9"
     },
     {
       "path": "ink-studies/zanark-ink-drape/Zanark-Ink-Drape.blend",
       "edition": "joint-fit",
       "shelf": false,
       "bytes": 100997919,
-      "sha256": "dd387afdeec2c9cb0903281627b1f6a3c359c8a5cb63a73c29b6d342eca948f0"
+      "sha256": "46d71b75714ef9548ff573f04741b766affaedf66ef764d0f1780ddfe3599ac9"
     },
     {
       "path": "ink-studies/zanark-ink-drape/Zanark-Ink-Drape.glb",
       "edition": "joint-fit",
       "shelf": true,
-      "bytes": 34766824,
-      "sha256": "b49b4eae7fde50aef6a84f48a8259afd72f561db1ee1bfff32378056c44d204a"
+      "bytes": 34766828,
+      "sha256": "77e940f124853b027a76c70cadadd0e18c5ca7298bafb3b73fc1f123e981e30a"
     },
     {
       "path": "ink-studies/zanark-ink-hood-up/Zanark-Ink-Hood-Up.blend",
@@ -558,15 +558,15 @@
       "path": "shelf-previews/zanark-ink-drape-round.png",
       "edition": "preview",
       "shelf": true,
-      "bytes": 4233,
-      "sha256": "2c78ea5b1eb5a49a4e72bdce6aba60136957e0cc6688c6e633a211290e6c4822"
+      "bytes": 4197,
+      "sha256": "9f307ac62f3442bf5479211aba7aaa5e92d09f2de8c6acf71400457063594283"
     },
     {
       "path": "shelf-previews/zanark-ink-drape.png",
       "edition": "preview",
       "shelf": true,
-      "bytes": 4855,
-      "sha256": "17de81cff5d30ea00a8014757b409251a08c4d52eb26edbb3c33d0eff5f0a894"
+      "bytes": 4904,
+      "sha256": "38d91c08bc1c091521e2073bd868919ae37a979065b1373568add910f116835e"
     },
     {
       "path": "shelf-previews/zanark-ink-final.png",

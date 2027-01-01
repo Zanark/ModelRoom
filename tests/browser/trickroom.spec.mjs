@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { validateBytes } from 'gltf-validator';
 import { fittedStages, stageEditions } from './inspector.mjs';
-import { detailedInk } from '../../src/shelf.js';
+import { detailedInk, roundHood } from '../../src/shelf.js';
 import { MAX_GLB_BYTES } from '../../src/model-io.js';
 
 const digest = (data) => createHash('sha256').update(data).digest('hex');
@@ -20,10 +20,93 @@ async function exposeViewer(page) {
 }
 
 async function openStage(page, key, title) {
-  await page.goto(`/#${key}`);
+  await page.goto(`/#${key}`, { waitUntil: 'commit' });
   await expect(page.locator('#viewport')).toHaveAttribute('data-ready', 'true', { timeout: 75_000 });
   await expect(page.locator('#model-title')).toHaveText(title, { timeout: 45_000 });
 }
+
+test('Ink Round Hood cloth controls are independent and neither spring is exported', async ({ page }, testInfo) => {
+  const { key, title, stem, file } = fittedStages.find(({ key }) => key === roundHood);
+  test.skip(!existsSync(file), 'Fitted Round Hood is not installed.');
+  test.setTimeout(180_000);
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await exposeViewer(page);
+  await openStage(page, key, title);
+  const originals = await page.evaluate(() => {
+    const v = window.testStageViewer;
+    return v.parts.map((mesh) => mesh.skeleton.boneInverses.map((matrix) => matrix.toArray()));
+  });
+  await page.locator('#trickroom-mode').click();
+  const jogger = page.getByRole('button', { name: 'Jogger cloth' });
+  const hoodie = page.getByRole('button', { name: 'Hoodie cloth' });
+  const motion = page.locator('#trickroom-motion');
+  await expect(jogger).toHaveAttribute('aria-pressed', 'false');
+  await expect(hoodie).toHaveAttribute('aria-pressed', 'false');
+  await motion.selectOption('hoodie');
+  await hoodie.click();
+  await page.locator('#trickroom-hoodie-strength').fill('1.5');
+  const movement = await page.evaluate(() => {
+    const v = window.testStageViewer, trial = v.rehearsal;
+    const hood = v.parts.filter((mesh) => mesh.material.name.startsWith('Hood -') &&
+      !mesh.material.name.startsWith('Hood - envelope collar'));
+    const coat = v.parts.find((mesh) => mesh.material.name.startsWith('Hoodie -'));
+    for (let i = 0; i < 10; i++) trial.step();
+    const sample = (mesh) => Array.from({ length: Math.ceil(mesh.geometry.attributes.position.count / 31) },
+      (_, i) => mesh.getVertexPosition(i * 31, v.camera.position.clone()));
+    const active = [coat, ...hood].map(sample);
+    trial.setHoodieCloth(false);
+    const delta = [coat, ...hood].map((mesh, i) =>
+      Math.max(...sample(mesh).map((vertex, j) => vertex.distanceTo(active[i][j]))));
+    trial.setHoodieCloth(true);
+    return { delta, strength: trial.hoodieStrength, pantsUntouched: trial.joggers.mesh.skeleton === trial.joggers.original };
+  });
+  expect(movement.strength).toBe(1.5);
+  expect(movement.pantsUntouched).toBe(true);
+  expect(movement.delta.length).toBeGreaterThan(1);
+  for (const distance of movement.delta) expect(distance).toBeGreaterThan(.001);
+
+  await motion.selectOption('steps');
+  await jogger.click();
+  await hoodie.click();
+  await page.locator('#animation-step').click();
+  await expect(jogger).toHaveAttribute('aria-pressed', 'true');
+  await expect(hoodie).toHaveAttribute('aria-pressed', 'false');
+  expect(await page.evaluate(() => {
+    const { joggers } = window.testStageViewer.rehearsal;
+    return joggers.legs.some((leg) => leg.offset.length() > .001);
+  })).toBe(true);
+  await hoodie.click();
+  await motion.selectOption('loss');
+  await page.locator('#animation-time').fill('3.25');
+  await expect(page.locator('#trickroom-cloth-state')).toHaveText('Waiting for legs');
+  await expect(page.locator('#trickroom-hoodie-state')).toHaveText('Play or step to see motion');
+  await page.locator('#animation-time').fill('4.25');
+  await expect(page.locator('#trickroom-hoodie-state')).toHaveText('Waiting for torso');
+  await page.locator('#animation-time').fill('7.25');
+  await expect(page.locator('#trickroom-hoodie-state')).toHaveText('Play or step to see motion');
+  await motion.selectOption('steps');
+  await page.locator('#animation-step').click();
+  await page.locator('#export-controls > summary').click();
+  const stagePromise = page.waitForEvent('download');
+  await page.locator('#export-stage').click();
+  expect(digest(await readFile(await (await stagePromise).path()))).toBe(digest(await readFile(file)));
+  await expect(hoodie).toHaveAttribute('aria-pressed', 'true');
+  const animatedPromise = page.waitForEvent('download', { timeout: 90000 });
+  await page.locator('#export-glb').click();
+  const filename = `${stem}-animated.glb`, output = testInfo.outputPath(filename);
+  await (await animatedPromise).saveAs(output);
+  await expect(page.locator('#clip-mode')).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.evaluate(() => window.testStageViewer.parts.map((mesh) =>
+    mesh.skeleton.boneInverses.map((matrix) => matrix.toArray())))).toEqual(originals);
+  const bytes = await readFile(output);
+  expect(bytes.length).toBeLessThanOrEqual(MAX_GLB_BYTES);
+  expect((await validateBytes(new Uint8Array(bytes))).issues.numErrors).toBe(0);
+  await page.locator('#model-file').setInputFiles(output);
+  await expect(page.locator('#model-title')).toHaveText(filename, { timeout: 45000 });
+  expect(await page.evaluate(() => window.modelRoom.snapshot().rig.clips.length)).toBe(6);
+  expect(errors).toEqual([]);
+});
 
 async function compareStudio(page, stem, hash) {
   const out = join(process.env.MODELROOM_STAGE_SAMPLES, stem);
@@ -752,6 +835,7 @@ test('TrickRoom uses mapped rigs without claiming native compatibility and resto
   await page.locator('#trickroom-mode').click();
   await expect(page.locator('#trickroom-summary')).toContainText('Check mapping');
   await expect(page.locator('#trickroom-cloth')).toBeHidden();
+  await expect(page.locator('#trickroom-hoodie')).toBeHidden();
   await expect(page.locator('#trickroom-motion option[value="steps"]')).toHaveCount(0);
   await page.locator('#trickroom-checks summary').click();
   await expect(page.locator('#trickroom-bones')).toContainText('Alias only');

@@ -131,6 +131,14 @@ try {
   requests.length = 0;
   await page.locator(`[data-model-key="${roundHood}"]`).click();
   await opened(page, round, requests);
+  await page.locator('#trickroom-motion').selectOption('hoodie');
+  const hoodieCloth = page.getByRole('button', { name: 'Hoodie cloth' });
+  const joggerCloth = page.getByRole('button', { name: 'Jogger cloth' });
+  await hoodieCloth.click();
+  await expect(hoodieCloth).toHaveAttribute('aria-pressed', 'true');
+  await expect(joggerCloth).toHaveAttribute('aria-pressed', 'false');
+  await joggerCloth.click();
+  await page.locator('#animation-step').click();
   const roundBytes = await stageDownload(page, round);
   const imported = 'round-hood-local.glb';
   await page.locator('#model-file').setInputFiles({ name: imported, mimeType: 'model/gltf-binary', buffer: roundBytes });

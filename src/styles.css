@@ -51,9 +51,10 @@
 .rehearsal-bar select{width:auto;flex:1 1 180px}
 #trickroom-axis{flex:0 0 56px}
 #trickroom-joints,#trickroom-garment{margin-top:8px;font-size:12px}
-#trickroom-range,#trickroom-strength{width:auto;flex:1 1 96px;min-width:65px}
-#trickroom-cloth-state{color:var(--muted)}
-#trickroom-strength-value{font-variant-numeric:tabular-nums}
+#trickroom-range,#trickroom-strength,#trickroom-hoodie-strength{width:auto;flex:1 1 96px;min-width:65px}
+#trickroom-cloth-state,#trickroom-hoodie-state{color:var(--muted)}
+#trickroom-strength-value,#trickroom-hoodie-strength-value{font-variant-numeric:tabular-nums}
+.cloth-modes:has(>button:not([hidden])){margin-top:8px}
 .rehearsal-readout{justify-content:space-between;color:var(--muted);font-size:11px;margin-top:10px}
 #trickroom-signal{color:var(--purple);font-variant-numeric:tabular-nums}
 #trickroom-checks{border-top:1px solid var(--line);margin-top:8px;padding-top:10px}

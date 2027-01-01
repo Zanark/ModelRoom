@@ -6,13 +6,13 @@ export const detailedInk = 'trickroommodelzanark-ink-outline';
 export const roundHood = 'zanark-ink-drape-round';
 export const inkHoods = [
   ['Zanark-Ink-Drape', 'Zanark / Ink Drape', 'Rounded hood down / headphones',
-    'The oversized round hood hangs open behind the shoulders. Orbit from above to see the rim and lining.'],
+    'The oversized round hood rests against the sweatshirt. Orbit from above to see the rim and lining.'],
   ['Zanark-Ink-Hood-Up', 'Zanark / Ink Hood Up', 'Hood worn / ivory headset',
     'The hood sits over the black hair with fringe visible in the opening. The headset sits outside the cloth.'],
   ['Zanark-Ink-Drape-Ears', 'Zanark / Ink Gathered Hood', 'Gathered hood down / no headphones',
-    'The gathered hood hangs behind the shoulders. The hair tucks around two ears seated where the headphones used to rest.'],
+    'The gathered hood rests against the sweatshirt. The hair tucks around two ears seated where the headphones used to rest.'],
   ['Zanark-Ink-Drape-Round', 'Zanark / Ink Round Hood', 'Rounded hood down / no headphones',
-    'The round, hollow hood hangs behind the shoulders. The side locks frame the ears instead of meeting a headset.'],
+    'The round, hollow hood rests against the sweatshirt. The side locks frame the ears instead of meeting a headset.'],
 ].map(([stem, name, detail, description]) => {
   const key = stem.toLowerCase();
   return { stem, key, folder: `ink-studies/${key}`, name, detail, description };

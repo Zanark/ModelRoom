@@ -63,6 +63,8 @@ Try **Face** at **2 s** in the demo. Compare [original Ink](https://zanark.githu
 
 *Left: [Ink Round Hood](https://zanark.github.io/ModelRoom/#zanark-ink-drape-round), with the hair tucked around the ear. Right: [Ink Drape](https://zanark.github.io/ModelRoom/#zanark-ink-drape), with the same round lining and the headset. [Ink Gathered Hood](https://zanark.github.io/ModelRoom/#zanark-ink-drape-ears) and [Ink Hood Up](https://zanark.github.io/ModelRoom/#zanark-ink-hood-up) stay separate.*
 
+The three dropped hoods now rest close to the back. In **Bring it to life > TrickRoom**, try **Torso sway** with **Hoodie cloth**, or **Godot step test** with **Jogger cloth**. Both switches are independent. The fitted hood is part of the download; spring motion is preview-only.
+
 ## Two outfits, one Ink rig
 
 <p align="center">

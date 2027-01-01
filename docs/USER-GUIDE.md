@@ -110,6 +110,8 @@ import is not duplicated or automatically re-rigged.
    has the rounded hood and keeps the headset. [Ink Hood Up](https://zanark.github.io/ModelRoom/#zanark-ink-hood-up)
    wears the hood rather than draping it. These are separate fitted copies
    of Chibi Ink, not switchable hood positions on the same actor.
+   The three dropped hoods sit close against the sweatshirt even with the
+   cloth preview off.
 
 **In the separate Godot app (authoring workspace only):** the neutral GLB cannot change Studio's
 incoming targets. The fitted wave and knee exercise are also available
@@ -187,12 +189,17 @@ cards have a more angular silhouette. All four are independent local files.
    a joint, local axis and angle. These range exercises are not tracked clips.
 3. On a stage-ready card, select
    **Godot step test** and press Play.
-   Compare **Cloth off** and **Cloth on** from the side. Start at strength 1.
+   Toggle **Jogger cloth** and compare from the side. Start at strength 1.
    Watch the pockets when a knee slows. This is the stage's **J** exercise
    and **C** spring, not the general knee-lift drill or a walking clip.
    Scrubbing resets the spring; use Play or Step to build up motion again.
    Missing legs suspend it. These controls require separate pants driven by
    both leg chains. The effect does not simulate fabric collisions.
+   On the Ink hood models, choose **Torso sway** and turn on **Hoodie cloth**
+   to see the torso fabric and dropped hood follow the body a little late.
+   Each switch has its own strength. Turn them on separately or together.
+   Cropped legs do not stop the hoodie, but losing the torso does. Neither
+   effect is exported; the closer resting hood is already in the GLB.
 4. Run **Every facial channel** or isolate a named control. Try **Jaw, smile
    and wink**. Without a mouth, the jaw and cheeks still move. Adjust the
    inspector's **Face expressions** or joint angles to pause on a combination.

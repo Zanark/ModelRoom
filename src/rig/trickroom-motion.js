@@ -170,12 +170,18 @@ export function stagePose(rest, mode, t, raw = false) {
     deltas.neck = turn(10 * Math.sin(phase), 8 * Math.sin(phase), 0);
     deltas.head = turn(18 * Math.sin(2*phase), 48 * Math.sin(phase), 12 * Math.sin(phase));
   }
+  if (mode === 'hoodie') {
+    const phase = t * Math.PI / 1.5;
+    deltas.spine = turn(5 * Math.sin(2*phase), 10 * Math.sin(phase), 6 * Math.sin(phase));
+    deltas.chest = turn(16 * Math.sin(2*phase), 31 * Math.sin(phase), 17 * Math.sin(phase));
+  }
   return deltas;
 }
 
 export const REHEARSALS = {
   demo: ['Studio demo · wave and face', 8],
   steps: ['Godot step test · joggers', 8],
+  hoodie: ['Torso sway · hoodie', 6],
   turn: ['Torso, neck and head turns', 6],
   arms: ['Reach, bend and wrist aim', 6],
   legs: ['Knee lifts and foot aim', 6],

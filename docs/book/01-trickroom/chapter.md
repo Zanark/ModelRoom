@@ -19,9 +19,9 @@ flowchart TD
   R --> B[Fit a synthetic observation to the rig]
   N --> B
   B --> C[Apply local rotations and facial controls]
-  C --> D{Legs available?}
-  D -->|Yes| E[Optional step test and garment response]
-  D -->|No| F[Restore garment skin and hide unavailable regions]
+  C --> D{Inputs tracked for that garment?}
+  D -->|Yes| E[Advance its enabled spring]
+  D -->|No| F[Restore its skin and mask unavailable regions]
   E --> G[View from any angle]
   F --> G
   G --> H[Exit and restore the paused model]
@@ -175,11 +175,10 @@ the gallery transfer smaller resolve it? [Trace the budget](#mr01-ar5).
 
 Orbit behind [Ink Round Hood](https://zanark.github.io/ModelRoom/#zanark-ink-drape-round)
 and [Ink Gathered Hood](https://zanark.github.io/ModelRoom/#zanark-ink-drape-ears).
-Both hoods take up about 789 by 453 by 462 mm. The round one has a broad
-oval lip; the gathered one pinches more toward the bottom. Matching a
-bounding box did not reproduce the earlier outline. Restoring its
-original rounded cross-sections did. The opening still turns back into
-a lining and the fit around the neck stays intact.
+The round one has a broad oval lip; the gathered one pinches more toward
+the bottom. Matching a bounding box did not reproduce the earlier outline.
+Restoring its rounded cross-sections did. The opening still turns back
+into a lining and the fit around the neck stays intact.
 
 The headset shell and cushions are separate skinned surfaces that carry
 their own crayon edges. Both need to go in the headset-free versions.
@@ -192,8 +191,8 @@ repainting either the face or the atlas.
 
 <img src="../../images/gallery/ink-earcup-fit.png" width="420" alt="Profile of an ear framed by the dark side lock, beside an elevated rear view of the same round hood on the headset-equipped Drape.">
 
-*MR01-F6. Browser captures, January 2. Compare the clear ear at the
-temple and the open lining on the headphone edition.*
+*MR01-F6. Browser captures from the January 2 ear correction, before the
+back fit. Compare the clear ear at the temple and the open lining.*
 
 The ears, creases and hair follow the Head joint. The dropped hood uses
 torso weights. In a head turn, the ears should turn with the hair while
@@ -205,6 +204,42 @@ is missing.
 **MR01-R6.** The ear is visible when viewed head-on, then disappears
 when the character turns. What distinguishes hair occlusion from an
 incorrect ear weight? [Check the attachment](#mr01-ar6).
+
+### MR01-W4. Moving the hanging cloth without moving the collar
+
+The round opening looked right from above, yet daylight still showed
+through underneath. Rotating the entire hood would also rotate the
+collar attachment. Moving the whole surface forward by one amount
+would push the part that was already close through the sweatshirt.
+
+<img src="../../images/gallery/ink-hood-contact.png" width="620" alt="Matched side views of the original floating round hood and the fitted hood sitting against the sweatshirt.">
+
+*MR01-F7. Same view and pose in Edge, before and after the back fit.
+The lip, heavy folds and ear stay; daylight under the fabric goes away.*
+
+Take a horizontal slice through the triangles at 0.53 m. In the central
+320 mm band, compare the rearmost sweatshirt depth with the part of
+the hood closest to the back. Fit a small clearance instead of making
+the two surfaces exactly coincident. Samples across the back give a
+smooth forward shift that fades to zero at 0.784 m. Carry the hollow
+shell and each outline, gather and seam by that same height-dependent
+shift, and correct the normals. The vertices keep their height and
+width. The model's existing joints and weights do not change.
+
+Now play **Torso sway** once with **Hoodie cloth** off and again with it
+on. The first run already has the new fit. In the second, a damped
+offset lets the hem lag as the torso changes direction. The browser
+composes a shear into temporary inverse binds; it does not drag Chest
+and the head along with the fabric. The loose hood can lift away from
+the fitted back but its spring cannot drive it forward beyond that
+rest position. This bound is cheaper than triangle collisions and
+does not guarantee contact at arbitrary poses.
+
+<a id="mr01-r7"></a>
+**MR01-R7.** Enable both garments, then seek to 3.25 s in **Tracking loss
+and return**. Why does only one spring wait? If the stage download
+opened with both switches off, should the old gap reappear?
+[Separate tracking, preview and asset](#mr01-ar7).
 
 ### Why two sleeves need two edges
 
@@ -259,7 +294,7 @@ seam stays with the pelvis as the thigh swings underneath. A stable
 waist and moving knee are separate requirements. Check a patch at the
 back of the trousers as well as the height of the knee.
 
-The **Godot step test** changes the local thigh and shin angles. **Cloth**
+The **Godot step test** changes the local thigh and shin angles. **Jogger cloth**
 changes neither. It follows a point between knee and ankle, takes away
 motion along the leg, then integrates a damped offset. A fold can keep
 moving for a moment as the knee slows. A separate pair of inverse binds
@@ -440,9 +475,17 @@ occluded. Then hold the view fixed and turn the head: the ear and its
 inner lines should move with the Head joint, not slide or rotate with
 the torso. Check the actual bind if they separate. [Return to R6](#mr01-r6).
 
+<a id="mr01-ar7"></a>
+**MR01-AR7.** The crop still drives the torso but removes the lower-leg
+segment used by the jogger spring. At 4.25 s the face-only frame removes
+the torso too. Scrubbing resets both springs; playing forward develops
+new offsets only where there is tracking. The stage GLB has the new
+resting vertices; neither temporary spring lives inside it.
+[Return to R7](#mr01-r7).
+
 ## Source register
 
-First teaching chapter, working-tree cut **2027-01-01**. IDs below are
+First teaching chapter, with garment updates through **2027-01-02**. IDs below are
 local SHA-256 prefixes, not commit IDs. They identify the sources reviewed
 for this chapter, not a frozen book edition. The [model archive](../../../models/README.md)
 includes the current editions but not the raw references or motion captures.
@@ -450,10 +493,10 @@ includes the current editions but not the raw references or motion captures.
 | ID | Location and reviewed mechanism | Scope |
 |---|---|---|
 | MR01-S1 | [Authoring](../../../scripts/author-trickroom-zanark.py) `prepare`, `detailed`, `export` (`e228b9520b1a`) | Source identity, joint layout and separate copies |
-| MR01-S2 | [Motion](../../../src/rig/trickroom-motion.js) `solveLimb`, `stagePose`, `demoFace` (`1f98629a1557`) | MR01-W1, W3 and Q1; raw versus adjusted observations |
-| MR01-S3 | [Rehearsal](../../../src/rig/trickroom.js) `stageProfile`, `skinRegions`, `setRaw`, `apply`, `dispose` (`754a91fdd014`) | MR01-F1, R1 and Q2; mapped roles, switching and temporary masks |
+| MR01-S2 | [Motion](../../../src/rig/trickroom-motion.js) `solveLimb`, `stagePose`, `demoFace` (`41ea7bf9e57c`) | MR01-W1, W3 and Q1; raw versus adjusted observations and the separate torso-sway drill |
+| MR01-S3 | [Rehearsal](../../../src/rig/trickroom.js) `stageProfile`, `skinRegions`, `setRaw`, `apply`, `dispose` (`38a764b1149c`) | MR01-F1, R1, Q2 and R7; mapped roles, switching, temporary masks and independent garment lifetimes |
 | MR01-S4 | [Joggers](../../../src/rig/trickroom-joggers.js) `step`, `simulate`, `bend` (`f32cbbe00393`) | R1; two damped offsets rather than a fabric simulation |
-| MR01-S5 | [Native actor exercise](../../../tests/godot/rehearsal.gd) (`f87f1b46fc16`) and [browser comparison](../../../tests/browser/trickroom.spec.mjs) (`03ffef13b4bb`) | Raw rotation, bind and weight comparisons; posed seat, mitten visibility, blink, portrait, layered outfits and isolated graphite checks |
+| MR01-S5 | [Native actor exercise](../../../tests/godot/rehearsal.gd) (`f87f1b46fc16`) and [browser comparison](../../../tests/browser/trickroom.spec.mjs) (`366230327a63`) | Raw rotation, bind and weight comparisons; posed seat, mitten visibility, blink, portrait, layered outfits, isolated graphite and reversible cloth checks |
 | MR01-S6 | [Chibi copies](../../../scripts/author-trickroom-chibi.py) `zanark_copy`, `ink_copy` (`88f542589fdd`) | Distinct masters and the same refitted skeleton |
 | MR01-S7 | [Illustration](../../../scripts/chibi_ink.py) `outline`, `hoodie_ink` (`836ae3ac3d64`) | Q3; physical contour and textured seams, not a screen effect |
 | MR01-S8 | [Pattern](../../../scripts/signature/wardrobe.py) `trouser`, `patch_pocket`, `cargos` (`b373118c48cf`) and [surface](../../../scripts/signature/surface.py) `stitch` (`c9e4756353f3`) | F2, W2 and R2; the actual 48-point pattern and its shared seam |
@@ -465,6 +508,7 @@ includes the current editions but not the raw references or motion captures.
 | MR01-S14 | [Open pattern](../../../scripts/joint_fit/parkside.py) `overshirt`, `fabric`, `front` (`58ffb1327dd6`) | MR01-F4; gap, plackets, collar, pockets and button positions |
 | MR01-S15 | [Full-size ink](../../../scripts/author-detailed-ink.py) `outline`, `cargo`, `trace`, `build` (`8eda2fd0e433`) and [hoodie envelope](../../../scripts/ink-hood-envelope.py) `build` (`b1cafd47413e`) | MR01-F5 and R5; independent simplified outline, projected marks and stage sample budget |
 | MR01-S16 | [Ink hood assets](../../../models/ink-studies) and [ear and shelf verification](../../VERIFICATION.md#model-families-and-ink-ear-fit---2027-01-02), January 2 | MR01-F6 and R6; earlier opening, seated head-only ears, matched crayon tuck and separate stage checks |
+| MR01-S17 | [Hoodie spring](../../../src/rig/trickroom-hoodie.js) `bindHoodie`, `simulate`, `reset` (`13ded29f03f6`) and [contact verification](../../VERIFICATION.md#ink-hood-contact-and-cloth---2027-01-02) | MR01-F7, W4 and R7; measured rest fit and a bounded preview, not exported simulation |
 
 [Verification and reproduction](../../VERIFICATION.md#trickroom-godot-stage)
 distinguishes the actual Godot runs from this browser exercise. The next

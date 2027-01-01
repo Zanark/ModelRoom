@@ -139,6 +139,18 @@ centers stay pinned. Playback substeps are at most 1/60 second. Seeks, wraps
 and tracking loss reset history. A jump exceeding 0.3 m or a gap over 0.1 s
 also discards the response. The fitted cargos are not collision-constrained.
 
+**Hoodie cloth** is a separate browser spring for a named torso garment
+with torso-only skin weights. It follows chest and elbow movement, flexes
+the hem below a pinned upper plane and uses substeps of at most 1/90 s.
+Separate temporary inverse binds keep the collar, sleeves, head and
+other meshes on the original skin. The dropped hood outer, lining and
+trim share a second shear. Its forward movement is bounded at the fitted
+position on the back; the sweatshirt does not spring backward into it.
+This is a directional stop in bind space, not mesh collision or cloth
+self-collision. The two switches stay independent, including when a crop
+leaves the torso tracked but not the legs. Disabling either spring restores
+only that garment. Neither spring changes the exported rig or native actor.
+
 This is a joint/shape rehearsal, not a file or sensor certification. It
 does not reproduce live timing, calibration, inference noise, finger capture,
 root travel, floor contact, or the native lighting and partial-body shader.

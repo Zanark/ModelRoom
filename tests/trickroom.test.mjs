@@ -1,12 +1,26 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { Bone, BufferGeometry, Float32BufferAttribute, SkinnedMesh, Uint16BufferAttribute, Vector3 } from 'three';
+import { Bone, BufferGeometry, Float32BufferAttribute, Matrix4, SkinnedMesh, Uint16BufferAttribute, Vector3 } from 'three';
 import { createHuman } from '../src/models/human.js';
 import { RigSession } from '../src/rig/session.js';
 import { SkinBounds } from '../src/rig/skin-bounds.js';
 import { autoMap } from '../src/rig/humanoid.js';
 import { TrickRoomRehearsal, stageProfile } from '../src/rig/trickroom.js';
 import { faceWeights } from '../src/rig/trickroom-motion.js';
+
+function weightedFabric(root, original, meshName, positions, mapped) {
+  const geometry = new BufferGeometry();
+  geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
+  const vertices = positions.length / 3;
+  const idx = mapped.map((bone) => original.bones.indexOf(bone));
+  geometry.setAttribute('skinIndex', new Uint16BufferAttribute(idx.flatMap((id) => [id, 0, 0, 0]), 4));
+  geometry.setAttribute('skinWeight', new Float32BufferAttribute(Array.from({ length: vertices }, () => [1, 0, 0, 0]).flat(), 4));
+  const mesh = new SkinnedMesh(geometry);
+  mesh.name = meshName;
+  mesh.bind(original, new Matrix4());
+  root.add(mesh);
+  return mesh;
+}
 
 test('signed face signals split into anatomical channels without activating their opposites', () => {
   const weights = faceWeights({ blinkR: 1, jaw: .43, browL: -.4, browR: .3, gazeX: .5, gazeY: -.6 });
@@ -201,5 +215,50 @@ test('the step test bends a shared knee but only the garment receives spring dis
   trial.step();
   trial.dispose();
   assert.equal(pants.skeleton, original);
+  rig.dispose();
+});
+
+test('hoodie follow-through moves the loose trim together, preserves its pin and restores the shared rig', () => {
+  const { root, parts: [body] } = createHuman();
+  const { chest, spine } = autoMap(root);
+  const original = body.skeleton, binds = original.boneInverses.map((m) => m.clone());
+  const coat = weightedFabric(root, original, 'Hoodie - oversized black', [0, 1.4, .11, -.12, .85, .12, .12, .85, .12],
+    [chest, spine, spine]);
+  const triangle = [0, 1.4, -.16, -.12, 1.05, -.19, .12, 1.05, -.19];
+  const hood = weightedFabric(root, original, 'Hood - dropped outer cloth and deep lining', triangle, [chest, spine, spine]);
+  const seam = weightedFabric(root, original, 'Hood - centre seam', triangle, [spine, spine, spine]);
+  const collar = weightedFabric(root, original, 'Hood - envelope collar', triangle, [chest, chest, chest]);
+  const rig = new RigSession(root);
+  const trial = new TrickRoomRehearsal(rig);
+  trial.select('hoodie');
+  assert.throws(() => trial.setHoodieCloth(true, NaN), /strength/);
+  trial.setHoodieCloth(true, 1.5);
+  for (let i = 0; i < 10; i++) trial.step();
+  assert.notEqual(coat.skeleton, original);
+  assert.equal(hood.skeleton, seam.skeleton);
+  assert.notEqual(hood.skeleton, coat.skeleton);
+  assert.equal(collar.skeleton, original);
+  assert.equal(body.skeleton, original);
+  assert.ok(original.boneInverses.every((m, j) => m.equals(binds[j])));
+
+  const slot = original.bones.indexOf(spine);
+  const rested = binds[slot].clone().invert().multiply(hood.skeleton.boneInverses[slot]);
+  const pin = new Vector3(...triangle.slice(0, 3));
+  const hem = new Vector3(...triangle.slice(3, 6));
+  assert.ok(pin.clone().applyMatrix4(rested).distanceTo(pin) < 1e-6);
+  const displaced = hem.clone().applyMatrix4(rested);
+  assert.ok(displaced.distanceTo(hem) > .001 && displaced.distanceTo(hem) < .04);
+  assert.ok(displaced.z <= hem.z);
+  trial.seek(trial.time);
+  assert.ok(hood.skeleton.boneInverses.every((m, j) => m.equals(binds[j])));
+  trial.select('loss');
+  trial.seek(3.98);
+  trial.step();
+  assert.equal(trial.torsoTracked, false);
+  assert.equal(hood.skeleton, original);
+  trial.seek(7.5);
+  assert.notEqual(hood.skeleton, original);
+  trial.dispose();
+  for (const mesh of [coat, hood, seam, collar, body]) assert.equal(mesh.skeleton, original);
   rig.dispose();
 });
