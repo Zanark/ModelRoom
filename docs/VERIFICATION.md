@@ -37,6 +37,15 @@ production build contained 42 shelf GLBs and no Blender files.
 All 141 earlier catalog rows were unchanged. The new entries are four
 GLBs, four path-sanitized masters and four actual previews.
 
+[Run 53183879726](https://github.com/Zanark/ModelRoom/actions/runs/53183879726)
+deployed `50c7c067d3271354557d9da0d6654d32fcda24a5`. Live Edge verified
+search and the four new routes and matched all four actual neutral
+downloads; all 52 previous manifest rows were identical. The full public
+Blender downloads matched the four reopened masters. Round Hood's
+34,959,776-byte ordinary browser export also reimported with all six
+clips and both ears. The open local viewer was left on its prior
+checkout; this release was built and pushed from a separate one.
+
 ## Detailed Ink Outline - 2027-01-01
 
 The [separate full-size edition](../models/zanark-ink-outline) has

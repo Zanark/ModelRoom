@@ -12,6 +12,8 @@ The same issue and item independently read back Closed/Completed and Done
 after the live gallery and stage download were verified.
 Workstream 35 uses [issue 33](https://github.com/Zanark/ModelRoom/issues/33)
 and one Project 11 item for the four finished Ink hood editions.
+The same issue and item independently read back Closed/Completed and Done
+after all four live stage and Blender downloads matched.
 
 ## GitHub Pages
 
@@ -53,6 +55,12 @@ deployed `878f081af0e0eebf0d885e90975578968c46da37` in deployment
 `9008509326`. The environment reported success at `2027-01-01T16:56:22Z`.
 [Live readback](VERIFICATION.md#detailed-ink-outline---2027-01-01) matched
 the new stage file and all 51 earlier manifest rows.
+
+The [Ink hood run](https://github.com/Zanark/ModelRoom/actions/runs/53183879726)
+deployed `50c7c067d3271354557d9da0d6654d32fcda24a5` in deployment
+`9010308565`. The environment reported success at `2027-01-01T18:58:34Z`.
+[Live readback](VERIFICATION.md#ink-hood-library---2027-01-02) matched the
+four new stage files and all 52 earlier rows.
 
 ## Earlier workstreams
 

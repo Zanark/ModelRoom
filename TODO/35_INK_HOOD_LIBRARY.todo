@@ -1,5 +1,5 @@
 35 Ink hood variants in the library
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Keep the oversized hoodie fits and publish all four finished hood variants.
 Dependencies: 27_CHIBI_ZANARK.todo, 29_CHARACTER_JOINT_FIT.todo, 30_INK_FINAL.todo, 32_GITHUB_PAGES.todo
 Workstream-ID: modelroom-35
@@ -12,7 +12,7 @@ and worn cowl available as distinct models.
 Tasks:
 - [x] Recover the earlier opening and fit visible ears on both headset-free copies.
 - [x] Qualify the Blender masters, native stage and browser downloads.
-- [ ] Publish the four finished models and verify the live catalog and stage files.
+- [x] Publish the four finished models and verify the live catalog and stage files.
 Acceptance criteria:
 The oversized round hood remains open and hangs behind the shoulders. Both
 headset-free variants show two ears and keep the original moving rig. The
@@ -23,9 +23,13 @@ Completion evidence:
 The restored hood's source GLB reproduced its recorded SHA-256. Front, side,
 rear and waving browser views were reviewed against both finished profiles.
 All four public masters reopened and all four stage rigs played the same 32
-scripted poses. The local Pages build and exact stage downloads passed.
+scripted poses. Pages revision 50c7c06 serves all four new fitted pairs
+and 52 unchanged earlier catalog rows. On the live site all four neutral
+stage downloads matched, and all four Blender downloads matched as well.
 Native and browser evidence is recorded in docs/VERIFICATION.md.
 Completion log:
 - 2027-01-02: Matched the supplied visual reference to the first rounded cut.
   Restored its exact hollow fabric and fitted two small, head-weighted ears
   under the locks of each headset-free version.
+- 2027-01-02: Actions run 53183879726 deployed the 56-model library.
+  Verified search, direct links, stage bytes and all four editable masters.
