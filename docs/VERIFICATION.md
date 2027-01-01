@@ -29,6 +29,22 @@ opens stage characters in the paused demonstration. The ordinary local
 build retained only the 36 catalogued shelf GLBs. These are separate
 from hosted deployment, device-specific performance and visual acceptance.
 
+**Live readback.** [GitHub Actions](https://github.com/Zanark/ModelRoom/actions/runs/53152119569)
+built and deployed `4b2ae332c44344e697d68c47904d9b70cc9f4cd3` on
+the first attempt. The [served manifest](https://zanark.github.io/ModelRoom/library.json)
+matched the source, catalog hash, all model keys, paths, sizes, expected
+GLB hashes and preview mappings. The public GLB for After Hours also
+matched on a separate full GitHub download; an earlier download comparison
+failed without a confirmed cause.
+
+`npm run test:pages -- --hosted --all` opened the actual gallery in Edge
+without a model transfer, selected After Hours and the animated demo,
+then loaded each remaining model in a fresh tab. All 50 opened, one model
+request per selection, with nonempty geometry and no page errors. The
+After Hours stage download matched the catalog. This proves the specified
+browser paths, not concurrent residency of 50 models or universal device
+support.
+
 ## Ink Final and the model library - 2027-01-01
 
 The current [catalog](../models/catalog.json) supersedes earlier notes

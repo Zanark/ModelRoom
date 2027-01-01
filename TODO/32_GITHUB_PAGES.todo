@@ -1,5 +1,5 @@
 32 Static model library on GitHub Pages
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Browse and open the complete catalog in the published Model Room viewer.
 Dependencies: 23_MODEL_ARCHIVE_PUBLICATION.todo, 31_INK_AFTER_HOURS.todo
 Workstream-ID: modelroom-32
@@ -11,8 +11,8 @@ from the trusted branch by GitHub Actions. Do not publish private inputs.
 Tasks:
 - [x] Build a browsable, on-demand gallery including the catalog-only GLBs.
 - [x] Verify selected model integrity, size, deep links and stage downloads.
-- [ ] Configure GitHub Pages and a least-privilege workflow for main.
-- [ ] Verify the actual hosted deployment, update guides and reconcile tracking.
+- [x] Configure GitHub Pages and a least-privilege workflow for main.
+- [x] Verify the actual hosted deployment, update guides and reconcile tracking.
 Acceptance criteria:
 The deployed site can open every catalog GLB, including the separate chibi
 editions. Selecting a model uses the actual viewer without preloading the
@@ -22,7 +22,11 @@ successful run must correspond to the intended source.
 Completion evidence:
 The isolated site contains 50 models. The local production build is
 723,702,428 bytes. Tested nested-path navigation, lazy loading, stage
-download and phone toolbar clearance. Hosted readback pending.
+download and phone toolbar clearance. Build and deploy succeeded in
+https://github.com/Zanark/ModelRoom/actions/runs/53152119569 for
+4b2ae332c44344e697d68c47904d9b70cc9f4cd3. Deployment 9006510438
+reported success. https://zanark.github.io/ModelRoom/ served that exact
+revision and the published catalog. All 50 models opened in Edge.
 Completion log:
 - 2027-01-01: Confirmed no prior site or workflow. The public GLBs exceed
   the 1 GB site limit uncompressed. A lossless packing trial fits.
@@ -30,3 +34,7 @@ Completion log:
   workflow. Replaced the local adapter at build time. Decoded all 50
   packed files against the catalog. The first phone shot had an
   overlapping toolbar; it now sits outside the canvas.
+- 2027-01-01: Checked the live gallery, two selections and 48 fresh
+  deep links. Each requested one payload, decoded the expected bytes
+  and produced nonempty geometry. The Ink After Hours stage download
+  matched its released GLB. No physical phone test or art approval.

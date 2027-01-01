@@ -27,6 +27,13 @@ against the same revision. Never upload the checkout, `dist` as a whole,
 or a fallback site. Compare the successful run's `headSha` with
 `library.json` on the site, not a later documentation-only commit.
 
+First delivery: [run 53152119569](https://github.com/Zanark/ModelRoom/actions/runs/53152119569)
+completed both jobs for `4b2ae332c44344e697d68c47904d9b70cc9f4cd3`.
+The `github-pages` deployment `9006510438` reported success at
+`2027-01-01T14:32:51Z`. [Live checks](VERIFICATION.md#after-hours-and-the-static-gallery---2027-01-01)
+covered all 50 model routes. The subsequent verification record does
+not change the app or trigger a new deployment.
+
 ## Earlier workstreams
 
 Workstream 23 uses [issue 27](https://github.com/Zanark/ModelRoom/issues/27)

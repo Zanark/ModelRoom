@@ -11,6 +11,13 @@ Entries separate plans, implementation, executed qualification and human approva
 Completion evidence:
 This ledger has no final completion state.
 Completion log:
+- 2027-01-01 / Opening every door:
+  The deployment finished, but the count on the gallery was still only
+  a list. I opened After Hours, downloaded its unchanged stage file and
+  used the gallery to pick an animated model. Then I opened the other
+  48 addresses in fresh tabs. That included the early chibi and the
+  Crayon character, two different figures with the same GLB filename.
+  Each loaded just its own file. The live revision was 4b2ae33.
 - 2027-01-01 / The outfit and the front door:
   The little figure needed two shirts. Coloring the lower half of a
   sleeve white would put the two cuffs on the same outline. I cut the

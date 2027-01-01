@@ -73,8 +73,8 @@ curved chibi blinks and open Ink cuffs with a new headset palette. Issue26.
 edition. Both earlier Ink models and their links are unchanged. Issue28.
 31_INK_AFTER_HOURS.todo - DONE: charcoal and white layers, black
 cargos and white sneakers on a separate Ink character. Issue29.
-32_GITHUB_PAGES.todo - IN_PROGRESS: static, on-demand catalog and model
-viewer deployed by GitHub Actions. Issue30.
+32_GITHUB_PAGES.todo - DONE: GitHub Actions deployed the on-demand
+gallery. All 50 published GLBs opened on the live site. Issue30.
 
 Each workstream retains Status, Milestone, Dependencies, Purpose, Tasks,
 Acceptance criteria, Completion evidence and Completion log.
