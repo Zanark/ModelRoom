@@ -25,6 +25,11 @@ Completion log:
   still moves. The stage download keeps the closer shape even with no
   cloth preview running. I checked the three actual stage files in
   Godot and reopened their packed masters in Blender.
+
+  On the site the new controls were there and the four hood stage
+  downloads still matched. The three new packed masters were the same
+  ones I had opened locally. The jacket was closer to the body, but the
+  library still had the same doors: 51 models and the same links.
 - 2027-01-02 / Looking from the side:
   The ear was in front of the old cup. In the side view the bad position
   stood out, and black locks ran down through the area it should occupy.

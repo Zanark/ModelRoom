@@ -20,7 +20,8 @@ three revised Ink variants. The same issue and item read back
 Closed/Completed and Done after the live shelf and downloads were verified.
 Workstream 37 uses [issue 35](https://github.com/Zanark/ModelRoom/issues/35)
 and one Project 11 item for the dropped hood back fit and separate cloth
-previews.
+previews. The same issue and item read back Closed/Completed and Done after
+the new models and browser controls were verified on Pages.
 
 ## GitHub Pages
 
@@ -74,6 +75,12 @@ deployed `5e6aac208b4742b81af577131219683e4e727f51` in deployment
 `9011959470` at `2027-01-01T20:54:04Z`.
 [Live readback](VERIFICATION.md#model-families-and-ink-ear-fit---2027-01-02)
 verified the reworked shelf, revised hood files and five retired URLs.
+
+The [hood contact run](https://github.com/Zanark/ModelRoom/actions/runs/53206798451)
+deployed `19992add9761fa21f247ce7fa4c6acd8ca8e828d` in deployment
+`9013029915` at `2027-01-01T22:10:05Z`.
+[Live readback](VERIFICATION.md#ink-hood-contact-and-cloth---2027-01-02)
+verified both garment controls, the 51-model library and the revised downloads.
 
 ## Earlier workstreams
 

@@ -1,5 +1,5 @@
 37 Ink hood contact and cloth rehearsal
-Status: IN_PROGRESS
+Status: DONE
 Milestone: The three dropped Ink hoods sit against the sweatshirt and the two garment previews can be controlled separately.
 Dependencies: 26_TRICKROOM_REHEARSAL.todo, 32_GITHUB_PAGES.todo, 36_MODEL_FAMILY_SHELF.todo
 Workstream-ID: modelroom-37
@@ -13,7 +13,7 @@ Tasks:
 - [x] Fit the three existing dropped hoods and compare matched profile and rear views.
 - [x] Add independently reversible jogger and hoodie controls and a torso-sway drill.
 - [x] Verify tracking loss, ordinary export/reimport and exact neutral stage downloads in Edge.
-- [ ] Build and verify the Pages release against the existing library.
+- [x] Build and verify the Pages release against the existing library.
 Acceptance criteria:
 The three dropped hoods keep their original collar, opening, ears or headset
 and rig. The worn hood asset stays unchanged. Either garment spring can run
@@ -25,9 +25,14 @@ The dropped hoods were fitted using horizontal triangle sections, then
 compared in matched browser views. The three stage candidates complete the
 camera-free Godot exercise and their sanitized packed masters reopen.
 Edge verified the separate switches, tracking loss, exact stage downloads
-and six-clip reimport. The local Pages artifact opens nine models from
-the 51-model catalog. See docs/VERIFICATION.md. Live readback is pending.
+and six-clip reimport. Pages run 53206798451 deployed 19992ad. Hosted Edge
+opened nine models and verified all four hood-stage downloads. All 51
+payload URLs and 42 previews were checked; the other 48 manifest rows
+were unchanged. The three public packed masters matched the inspected
+local copies. See docs/VERIFICATION.md.
 Completion log:
 - 2027-01-02: Fit the loose fabric to the back while pinning the neck opening.
   Separate hoodie and jogger toggles use temporary garment skins, not new
   bones or rest-pose edits.
+- 2027-01-02: Verified the live controls and stage files after the Pages
+  deployment. The corrected rest shape travels; the optional springs do not.

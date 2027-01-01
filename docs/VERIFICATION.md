@@ -36,6 +36,14 @@ retains 51 models and the same paths; only three GLBs, three Blender files
 and two card images changed. The re-rendered Gathered Hood card matched
 its previous bytes.
 
+[Pages run 53206798451](https://github.com/Zanark/ModelRoom/actions/runs/53206798451)
+deployed `19992add9761fa21f247ce7fa4c6acd8ca8e828d`. A fresh live Edge
+session opened nine models, used both cloth controls and verified all
+four hood stage downloads. All 51 transfer URLs returned the expected
+sizes, all 42 preview files matched by hash, and 48 unchanged model rows
+matched the prior live manifest exactly. All three full public Blender
+downloads matched the sanitized, reopened copies.
+
 ## Model families and Ink ear fit - 2027-01-02
 
 The two headset-free copies now seat the ears inside the original
