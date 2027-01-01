@@ -513,6 +513,13 @@
       "sha256": "a00a95057c7ccb5bfe77da4df943e66057afcc3342379f03029d407e0c5161cf"
     },
     {
+      "path": "shelf-previews/zanark-ink-parkside.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 10823,
+      "sha256": "b2d0e7be65375d1573af6c99077258a87a024b9bf4edc4ef1824478d485327bf"
+    },
+    {
       "path": "shelf-previews/zanark-signature-fit.png",
       "edition": "preview",
       "shelf": true,
@@ -931,6 +938,20 @@
       "shelf": true,
       "bytes": 33719948,
       "sha256": "5b9a1fe5dce77c51f08459a88a8e40ecc9f7aa7076e4e1fe9aea73153208a693"
+    },
+    {
+      "path": "zanark-ink-parkside/Zanark-Ink-Parkside.blend",
+      "edition": "joint-fit",
+      "shelf": false,
+      "bytes": 95876572,
+      "sha256": "6f9ff5c841fbfe6ca9a25777ca6984601b45065c646b6ffd6bad41964af48048"
+    },
+    {
+      "path": "zanark-ink-parkside/Zanark-Ink-Parkside.glb",
+      "edition": "joint-fit",
+      "shelf": true,
+      "bytes": 33193272,
+      "sha256": "7677d0500643851fe3206999d4c3c56106e69eaa8689d0af211716d23b26adb4"
     },
     {
       "path": "zanark-signature/Zanark-Signature.blend",

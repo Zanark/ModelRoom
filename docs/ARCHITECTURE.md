@@ -106,7 +106,7 @@ otherwise it changes the visible list. The box and picker imports stay in
 both lists. Multiple Ink fits share an original, so `lastFit` remembers the
 most recently selected counterpart. The installed roots never share a rig
 session or paint history. The switch is hidden when there are no fitted
-files. Eight original and ten fitted public editions have stage downloads.
+files. Eight original and eleven fitted public editions have stage downloads.
 Only the selected GLB is fetched. Local root startup
 still prefers original Neck Clearance. A local static build **includes**
 installed GLBs and previews, not their Blender masters or motion takes.

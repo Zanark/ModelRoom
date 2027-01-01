@@ -54,6 +54,12 @@ crew binding, inner collar, short sleeves, long sleeves and open wrist
 bands are distinct weighted parts. The editable master includes the
 packed illustration, not the reference photograph.
 
+For [Parkside](../models/zanark-ink-parkside), use the same Ink Final
+source with `python -B scripts\author-ink-after-hours.py --parkside --output .local\parkside-new`.
+The shirt has an actual opening and separate collar, pocket and button
+meshes. Hide the white tee in Blender to inspect the inside of the shirt.
+The earlier command without `--parkside` still builds After Hours.
+
 To rebuild the first 17 in **new** local folders, use the installed neutral files,
 the unchanged Ink master, the prepared standalone Blender 4.5.14 `bpy`
 environment and Python with NumPy, SciPy and Pillow. The cuff cutting

@@ -2,7 +2,7 @@ import { chromium, expect } from '@playwright/test';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { preview } from 'vite';
-import { afterHours } from '../src/shelf.js';
+import { afterHours, parkside } from '../src/shelf.js';
 
 const hosted = process.argv.includes('--hosted');
 const all = process.argv.includes('--all');
@@ -83,7 +83,7 @@ try {
   expect(await page.evaluate(() => window.modelRoom.snapshot().rig.clips.length)).toBeGreaterThanOrEqual(6);
   await page.close();
   const checks = all ? manifest.models.filter((item) => item !== ink && item !== animated)
-    : manifest.models.filter((item) => item.key === 'study-early');
+    : manifest.models.filter((item) => item.key === 'study-early' || item.key === parkside);
   for (const item of checks) {
     const tab = await browser.newPage({ viewport: { width: 1280, height: 840 } });
     const urls = observe(tab);

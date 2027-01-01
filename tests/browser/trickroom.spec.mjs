@@ -416,6 +416,53 @@ test('Ink After Hours shows two sleeve lengths, white crew neck, black cargos an
   }
 });
 
+test('Ink Parkside has an open black overshirt, a separate white tee and olive cargos', async ({ page }) => {
+  const copy = fittedStages.find(({ key }) => key === 'zanark-ink-parkside');
+  test.skip(!existsSync(copy.file), 'Parkside is not installed.');
+  test.setTimeout(90_000);
+  await exposeViewer(page);
+  await page.goto(`/#${copy.key}`);
+  await expect(page.locator('#model-title')).toHaveText(copy.title, { timeout: 45_000 });
+  await page.locator('#trickroom-mode').click();
+  await page.locator('#trickroom-motion').selectOption('expressions');
+  const look = await page.evaluate(async () => {
+    const v = window.testStageViewer;
+    v.rehearsal.seek(0);
+    v.grid.visible = false;
+    v.controls.enableDamping = false;
+    v.controls.target.set(0, .585, 0);
+    v.camera.position.set(0, .585, 2.1);
+    v.controls.update();
+    const tee = v.parts.find((p) => p.material.name.startsWith('Tee - tucked'));
+    async function colors() {
+      const image = await createImageBitmap(await v.capture());
+      const ctx = new OffscreenCanvas(image.width, image.height).getContext('2d');
+      ctx.drawImage(image, 0, 0);
+      image.close();
+      function sample(x, y, z) {
+        const p = v.camera.position.clone().set(x, y, z).project(v.camera);
+        return [...ctx.getImageData((1 + p.x) * ctx.canvas.width / 2, (1 - p.y) * ctx.canvas.height / 2, 1, 1).data];
+      }
+      return { center: sample(0, .635, .16), left: sample(-.14, .546, .18),
+        right: sample(.14, .546, .18), pants: sample(.047, .458, .135) };
+    }
+    const dressed = await colors();
+    tee.visible = false;
+    const without = await colors();
+    tee.visible = true;
+    return { dressed, without };
+  });
+  expect(Math.min(...look.dressed.center)).toBeGreaterThan(200);
+  expect(look.without.center[0]).toBeLessThan(70);
+  for (const panel of ['left', 'right']) {
+    expect(look.dressed[panel][0]).toBeLessThan(50);
+    expect(look.without[panel]).toEqual(look.dressed[panel]);
+  }
+  const [red, green, blue] = look.dressed.pants;
+  expect(Math.min(red, green)).toBeGreaterThan(blue + 15);
+  expect(green).toBeGreaterThan(75);
+});
+
 for (const { key, title, file } of fittedStages.filter((asset) => asset.source.includes('chibi'))) {
   test(`${key} keeps the waving hand clear of the head in Clips and Waving`, async ({ page }) => {
     test.skip(!existsSync(file), 'Private chibi fit not installed.');

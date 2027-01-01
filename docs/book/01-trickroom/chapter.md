@@ -157,6 +157,21 @@ over the same interval. Their outline copies inherit the very same
 weights, so the pencil edge follows the cloth instead of floating away.
 The final white band turns back inside before the centre of the hand.
 
+<img src="../../images/gallery/parkside.png" width="225" alt="Ink Parkside wearing a black button shirt with an opening that reveals the tucked-in white tee.">
+
+*MR01-F4. Parkside in the January 1 browser rehearsal. Unlike the
+short sleeve above, the opening continues from collar to hem.*
+
+To cut this shirt, start each horizontal ring a little to the side of
+the chest centre. Stop on the opposite side instead of closing the ring.
+For a circular cross-section with half-width `r` and desired half-gap
+`g`, the starting angle is `asin(g / r)`. At 618 mm the pattern uses
+`r = 280` and `g = 77`, so the gap is 154 mm. Join each front edge to
+its own lining. Connecting the two edges to each other would seal the
+opening. The pockets use the same changing cross-section so their backs
+follow the shirt. Hide the tee: the white centre should disappear, but
+the black panels must not change colour.
+
 <a id="mr01-r4"></a>
 **MR01-R4.** The picture is right but the stage rejects the download.
 The gallery fetches a smaller file than the one on your disk. Should
@@ -353,7 +368,7 @@ includes the current editions but not the raw references or motion captures.
 | MR01-S2 | [Motion](../../../src/rig/trickroom-motion.js) `solveLimb`, `stagePose`, `demoFace` (`1f98629a1557`) | MR01-W1, W3 and Q1; raw versus adjusted observations |
 | MR01-S3 | [Rehearsal](../../../src/rig/trickroom.js) `stageProfile`, `skinRegions`, `setRaw`, `apply`, `dispose` (`754a91fdd014`) | MR01-F1, R1 and Q2; mapped roles, switching and temporary masks |
 | MR01-S4 | [Joggers](../../../src/rig/trickroom-joggers.js) `step`, `simulate`, `bend` (`f32cbbe00393`) | R1; two damped offsets rather than a fabric simulation |
-| MR01-S5 | [Native actor exercise](../../../tests/godot/rehearsal.gd) (`f87f1b46fc16`) and [browser comparison](../../../tests/browser/trickroom.spec.mjs) (`3bef631d6f74`) | Raw rotation, bind and weight comparisons; posed seat, mitten visibility, blink, portrait and layered outfit checks |
+| MR01-S5 | [Native actor exercise](../../../tests/godot/rehearsal.gd) (`f87f1b46fc16`) and [browser comparison](../../../tests/browser/trickroom.spec.mjs) (`5f986b7a77ef`) | Raw rotation, bind and weight comparisons; posed seat, mitten visibility, blink, portrait and layered outfit checks |
 | MR01-S6 | [Chibi copies](../../../scripts/author-trickroom-chibi.py) `zanark_copy`, `ink_copy` (`88f542589fdd`) | Distinct masters and the same refitted skeleton |
 | MR01-S7 | [Illustration](../../../scripts/chibi_ink.py) `outline`, `hoodie_ink` (`836ae3ac3d64`) | Q3; physical contour and textured seams, not a screen effect |
 | MR01-S8 | [Pattern](../../../scripts/signature/wardrobe.py) `trouser`, `patch_pocket`, `cargos` (`b373118c48cf`) and [surface](../../../scripts/signature/surface.py) `stitch` (`c9e4756353f3`) | F2, W2 and R2; the actual 48-point pattern and its shared seam |
@@ -361,7 +376,8 @@ includes the current editions but not the raw references or motion captures.
 | MR01-S10 | [Rest frames](../../../scripts/joint_fit/asset.py) `set_binds` (`046c4f28d97f`), [trousers](../../../scripts/joint_fit/body.py) `seat`, `fit` (`26cf9cc108ea`) and [hands](../../../scripts/joint_fit/hands.py) `fingers` (`1dd77f5c2d7c`) | MR01-W3 and the knee; authored measurements, not population norms |
 | MR01-S11 | [Cuffs](../../../scripts/author-zanark-ink-cuffs.py) `fit` (`e56abbcf270b`), [lids](../../../scripts/joint_fit/chibi.py) `curve_lids` (`f83cb09ce880`) and [Wave](../../../src/rig/humanoid.js) `motion` (`36db8890e8d8`) | MR01-R3; material opening versus an occluded pose |
 | MR01-S12 | [Ink Final](../../../scripts/author-ink-final.py) `black_hair` (`d8ab0d3a324c`) | Separate the hair silhouette from the shared trouser pigment |
-| MR01-S13 | [Layered cut](../../../scripts/author-ink-after-hours.py) `section`, `outfit` (`3c580d823ec0`) and [web decoder](../../../src/pages/unpack.js) `unpack` (`b869892f4dee`) | MR01-F3, R4; two fitted layers, one verified stage payload |
+| MR01-S13 | [Layered cut](../../../scripts/author-ink-after-hours.py) `section`, `outfit` (`8c014b575057`) and [web decoder](../../../src/pages/unpack.js) `unpack` (`b869892f4dee`) | MR01-F3, R4; two fitted layers, one verified stage payload |
+| MR01-S14 | [Open pattern](../../../scripts/joint_fit/parkside.py) `overshirt`, `fabric`, `front` (`58ffb1327dd6`) | MR01-F4; gap, plackets, collar, pockets and button positions |
 
 [Verification and reproduction](../../VERIFICATION.md#trickroom-godot-stage)
 distinguishes the actual Godot runs from this browser exercise. The next

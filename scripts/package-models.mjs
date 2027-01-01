@@ -38,8 +38,13 @@ async function publish(path, edition, shelf = false, input = path) {
   const destination = join('models', ...path.split('/'));
   const sha256 = digest(data);
   await mkdir(dirname(destination), { recursive: true });
-  await writeFile(destination, data);
-  if (digest(await readFile(destination)) !== sha256) throw new Error(`Archive mismatch: ${path}`);
+  const existing = await readFile(destination).catch((error) => {
+    if (error.code !== 'ENOENT') throw error;
+  });
+  if (!existing?.equals(data)) {
+    await writeFile(destination, data);
+    if (digest(await readFile(destination)) !== sha256) throw new Error(`Archive mismatch: ${path}`);
+  }
   files.push({ path, edition, shelf, bytes: data.length, sha256 });
 }
 
@@ -57,6 +62,7 @@ for (const [folder, stem, key = stem] of [...urban, ...stage]) {
 for (const [folder, stem] of urban) await pair(`${folder}/${stem}-animated`, 'delivered');
 await pair('zanark-ink-final/Zanark-Ink-Final', 'joint-fit', 'Zanark-Ink-Final');
 await pair('zanark-ink-after-hours/Zanark-Ink-After-Hours', 'joint-fit', 'Zanark-Ink-After-Hours');
+await pair('zanark-ink-parkside/Zanark-Ink-Parkside', 'joint-fit', 'Zanark-Ink-Parkside');
 await pair('trickroom-zanark-fox-study/TrickRoomModelZanark-Chibi', 'chibi-study');
 
 for (const path of [

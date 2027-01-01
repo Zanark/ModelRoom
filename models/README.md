@@ -1,9 +1,10 @@
 # Model library
 
-The [online gallery](https://zanark.github.io/ModelRoom/) opens all **50 GLBs** in the same workbench. The public shelf has **17 original characters and 19 fitted editions**. The gallery also includes nine animated deliveries and five studies. The procedural box remains available on both shelves. Switching outfits never requires replacing a file.
+The [online gallery](https://zanark.github.io/ModelRoom/) opens all **51 GLBs** in the same workbench. The public shelf has **17 original characters and 20 fitted editions**. The gallery also includes nine animated deliveries and five studies. The procedural box remains available on both shelves. Switching outfits never requires replacing a file.
 
 | Start here | GLB | Editable Blender file |
 | --- | --- | --- |
+| [Ink Parkside](https://zanark.github.io/ModelRoom/#zanark-ink-parkside) · open black overshirt, white tee and olive cargos | [Model](zanark-ink-parkside/Zanark-Ink-Parkside.glb) | [Master](zanark-ink-parkside/Zanark-Ink-Parkside.blend) |
 | [Ink After Hours](https://zanark.github.io/ModelRoom/#zanark-ink-after-hours) · charcoal tee over white sleeves | [Model](zanark-ink-after-hours/Zanark-Ink-After-Hours.glb) | [Master](zanark-ink-after-hours/Zanark-Ink-After-Hours.blend) |
 | Ink Final · black hair, warm headset, open cuffs | [Model](zanark-ink-final/Zanark-Ink-Final.glb) | [Master](zanark-ink-final/Zanark-Ink-Final.blend) |
 | Ink Cuffs · chestnut hair, open cuffs | [Model](joint-fit/Zanark-Ink-Cuffs.glb) | [Master](joint-fit/Zanark-Ink-Cuffs.blend) |
@@ -16,7 +17,7 @@ The [catalog](catalog.json) gives every relative path, role, SHA-256, byte lengt
 
 ## Smaller checkout
 
-The complete archive uses **Git LFS** for 50 GLBs and 49 Blender files. Only 36 GLBs and their 36 small PNGs are shelf inputs. To try just the two leads, start in PowerShell with Git LFS installed:
+The complete archive uses **Git LFS** for 51 GLBs and 50 Blender files. Only 37 GLBs and their 37 small PNGs are shelf inputs. To try just the two leads, start in PowerShell with Git LFS installed:
 
 ```powershell
 $env:GIT_LFS_SKIP_SMUDGE = '1'

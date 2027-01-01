@@ -1,13 +1,15 @@
 export const inkCuffs = 'zanark-ink-cuffs';
 export const inkFinal = 'zanark-ink-final';
 export const afterHours = 'zanark-ink-after-hours';
+export const parkside = 'zanark-ink-parkside';
 const inkSource = 'trickroommodelzanark-chibi-ink';
 const ink = new Map([
+  [parkside, ['Zanark / Ink Parkside', 'Open overshirt / olive cargos']],
   [afterHours, ['Zanark / Ink After Hours', 'Layered tee / black cargos']],
   [inkFinal, ['Zanark / Ink Final', 'Black hair / open cuffs']],
   [inkCuffs, ['Zanark / Ink Cuffs', 'Open cuffs / curved blink']],
 ]);
-const order = [afterHours, inkFinal, 'trickroommodelzanark-fit', inkCuffs, 'trickroommodelzanark-chibi-fit', 'chibi-cat-fit'];
+const order = [parkside, afterHours, inkFinal, 'trickroommodelzanark-fit', inkCuffs, 'trickroommodelzanark-chibi-fit', 'chibi-cat-fit'];
 
 const originals = [
   ['urban-beat', 'urban-avatar', 'Urban Beat', 'urban-avatar/Urban-Beat-Avatar-rigged', 'urban-beat-avatar'],

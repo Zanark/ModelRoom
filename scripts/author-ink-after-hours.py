@@ -1,4 +1,4 @@
-"""Cut a layered streetwear outfit on the fitted, black-haired Ink character."""
+"""Cut After Hours or Parkside on an independent copy of black-haired Ink."""
 
 import argparse
 import hashlib
@@ -23,7 +23,7 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def paint(asset):
+def paint(asset, parkside):
     pixels = np.array(Image.open(BytesIO(asset.image())))
     assert pixels.shape == (2048, 2048, 3)
     # The removed hoodie releases this column. Preserve the face, hair,
@@ -67,6 +67,10 @@ def paint(asset):
         pixels[y - 30:y + 30, x - 30:x + 30] = color
     pixels[626:828, 376:648] = 81 + 22 * wax[626:828, :272, None]
     pixels[876:964, 1720:1872] = 112 + 26 * wax[876:964, :152, None]
+    if parkside:
+        from joint_fit.parkside import palette
+
+        palette(pixels, wax)
     stream = BytesIO()
     Image.fromarray(pixels).save(stream, format="PNG")
     return stream.getvalue()
@@ -80,12 +84,16 @@ def section(profile, role, width, sides=48, sign=0):
     s, c = np.sin(angle), np.cos(angle)
     d = along
     if sign:
-        long = role in ("inner", "cuff")
+        long = role != "outer"
         lean = (7 * s + 11 * c) * smooth(504, 628, d) if long else 12 * s - 5 * c
         x = sign * (d + lean)
         y = 790 - d * .04 + radius * s
         z = depth * c - 14 * smooth(110, 365, d) + 6 * smooth(430, 615, d)
-        if role == "inner":
+        if role == "oversleeve":
+            uv = np.column_stack((1024 + (d - 68) / 1.1, 320 + s * 57))
+        elif role == "shirt-cuff":
+            uv = np.tile([1824, 416], (len(d), 1))
+        elif role == "inner":
             uv = np.column_stack((1024 + (d - 260) / .8, 320 + s * 57))
         elif role == "outer":
             uv = np.column_stack((1024 + (d - 80) / .8, 448 + s * 57))
@@ -148,11 +156,15 @@ def rename(asset, mesh, prim, name):
 
 
 def garment(asset, old, name, profile, role, width, sides, arms=False):
-    (part,) = [(m, p) for label, m, p in asset.surface if label.startswith(old + " -")]
-    mesh, prim = part
     pieces = [section(profile, role, width, sides, sign) for sign in ((-1, 1) if arms else (0,))]
     if arms:
         pieces[1]["indices"] += len(pieces[0]["POSITION"])
+    replace(asset, old, name, pieces)
+
+
+def replace(asset, old, name, pieces):
+    (part,) = [(m, p) for label, m, p in asset.surface if label.startswith(old + " -")]
+    mesh, prim = part
     # These six surfaces have dedicated, tightly packed buffers. Shorten each
     # view to the new cut; Asset.save repacks it without the old hoodie bytes.
     for key, index in {**prim["attributes"], "indices": prim["indices"]}.items():
@@ -174,7 +186,7 @@ def garment(asset, old, name, profile, role, width, sides, arms=False):
     rename(asset, mesh, prim, name)
 
 
-def trousers(asset):
+def trousers(asset, parkside):
     (part,) = [(m, p) for label, m, p in asset.surface if label.startswith("Cargos")]
     mesh, prim = part
     a = prim["attributes"]
@@ -195,14 +207,14 @@ def trousers(asset):
     ny = (ny - slope * (dx * nx + dz * nz)) / (1 - 14 * slope)
     normals[hem] = unit(np.column_stack((nx, ny, nz)))
     asset.bounds(a["POSITION"], points)
-    rename(asset, mesh, prim, "Cargos - washed black wide leg")
+    rename(asset, mesh, prim, "Cargos - olive wide leg" if parkside else "Cargos - washed black wide leg")
     colors = ("padded dove collar", "white laces", "white leather", "chalk rubber sole")
     shoes = [(m, p) for label, m, p in asset.surface if label.startswith("Sneakers -")]
     for (m, p), color in zip(shoes, colors, strict=True):
         rename(asset, m, p, "Sneakers - " + color)
 
 
-def outfit(asset):
+def after_hours(asset):
     # Profiles in mm: station, transverse radius, front radius. Each returns
     # inside the garment so neither short sleeve nor wrist has a solid end cap.
     garment(asset, "Hoodie", "Tee - oversized charcoal", [
@@ -218,14 +230,6 @@ def outfit(asset):
         (412, 153, 146), (418, 147, 141), (417, 134, 128), (405, 128, 122),
         (365, 120, 116), (325, 113, 110), (250, 98, 92), (110, 25, 28),
     ], "outer", 14, 52, True)
-    garment(asset, "Ink", "Crew neck - charcoal binding", [
-        (826, 201, 170), (829, 211, 177), (841, 208, 177), (855, 198, 169),
-        (865, 181, 156), (860, 169, 138), (839, 177, 143), (828, 192, 156),
-    ], "binding", 7, 64)
-    garment(asset, "Hoodie cords", "Crew neck - white underlayer", [
-        (850, 180, 159), (857, 187, 165), (879, 174, 155), (899, 147, 135),
-        (904, 127, 111), (899, 112, 91), (874, 129, 113), (854, 160, 143),
-    ], "neck", 6, 64)
     garment(asset, "Sleeves", "Long sleeves - soft white jersey", [
         (300, 59, 56), (342, 85, 80), (386, 98, 92), (420, 102, 94),
         (444, 109, 100), (457, 102, 93), (483, 108, 99), (506, 101, 94),
@@ -233,41 +237,77 @@ def outfit(asset):
         (600, 98, 90), (600, 82, 75), (543, 77, 70), (480, 75, 68),
         (392, 66, 62), (310, 27, 25),
     ], "inner", 10, 46, True)
-    garment(asset, "Cuffs", "Cuffs - open white rib", [
+
+
+def outfit(asset, parkside):
+    if parkside:
+        from joint_fit.parkside import overshirt
+
+        garment(asset, "Hoodie", "Tee - tucked white cotton", [
+            (478, 150, 96), (508, 172, 112), (530, 188, 128), (552, 207, 150),
+            (584, 219, 159), (620, 218, 164), (682, 224, 164), (755, 219, 161),
+            (810, 209, 158), (855, 166, 135), (851, 137, 106), (773, 186, 135),
+            (660, 191, 140), (571, 188, 121), (492, 130, 72),
+        ], "jersey", 6, 64)
+        garment(asset, "Sleeves", "Sleeves - black button shirt", [
+            (103, 55, 62), (178, 105, 105), (238, 130, 129), (282, 130, 129),
+            (336, 126, 122), (376, 123, 121), (408, 117, 119), (435, 125, 119),
+            (452, 127, 115), (479, 116, 110), (502, 118, 109), (535, 110, 105),
+            (560, 115, 109), (576, 109, 104), (598, 96, 89), (600, 81, 75),
+            (552, 87, 83), (472, 92, 82), (408, 98, 87), (322, 101, 97),
+            (222, 95, 81), (111, 28, 21),
+        ], "oversleeve", 12, 44, True)
+        replace(asset, "Hood", "Overshirt - open black twill", [overshirt(asset)])
+    else:
+        after_hours(asset)
+    binding = "white rib" if parkside else "charcoal binding"
+    garment(asset, "Ink", f"Crew neck - {binding}", [
+        (826, 201, 170), (829, 211, 177), (841, 208, 177), (855, 198, 169),
+        (865, 181, 156), (860, 169, 138), (839, 177, 143), (828, 192, 156),
+    ], "binding", 7, 64)
+    garment(asset, "Hoodie cords", "Crew neck - white underlayer", [
+        (850, 180, 159), (857, 187, 165), (879, 174, 155), (899, 147, 135),
+        (904, 127, 111), (899, 112, 91), (874, 129, 113), (854, 160, 143),
+    ], "neck", 6, 64)
+    cuff = "black twill" if parkside else "open white rib"
+    garment(asset, "Cuffs", f"Cuffs - {cuff}", [
         (581, 96, 90), (590, 100, 96), (628, 94, 88), (636, 92, 86),
         (636, 84, 78), (627, 81, 76), (585, 82, 78), (578, 89, 83),
-    ], "cuff", 7, 42, True)
-    trousers(asset)
+    ], "shirt-cuff" if parkside else "cuff", 7, 42, True)
+    trousers(asset, parkside)
 
 
-def build(folder):
+def build(folder, parkside):
     folder = folder.resolve()
     if folder.exists() or not folder.is_relative_to(LOCAL.resolve()) or digest(SOURCE) != EXPECTED:
         raise ValueError("Use the exact Ink Final GLB and a new output directory under .local.")
     asset = Asset(SOURCE)
-    image = paint(asset)
-    outfit(asset)
+    image = paint(asset, parkside)
+    outfit(asset, parkside)
+    stem = "Zanark-Ink-Parkside" if parkside else STEM
     owner = next(n for n in asset.doc["nodes"] if asset.ids[0] in n.get("children", []))
-    owner["name"] = STEM + " - humanoid"
-    owner["extras"].update(edition=STEM, source=SOURCE.stem, wardrobe="After Hours")
+    owner["name"] = stem + " - humanoid"
+    owner["extras"].update(edition=stem, source=SOURCE.stem, wardrobe="Parkside" if parkside else "After Hours")
     folder.mkdir(parents=True)
-    model = folder / (STEM + ".glb")
+    model = folder / (stem + ".glb")
     asset.save(model, image)
     check = Asset(model)
     shapes = [k for m in check.doc["meshes"] for k in m.get("extras", {}).get("targetNames", [])]
     assert len(shapes) == 18 and len(set(shapes)) == 12 and digest(SOURCE) == EXPECTED
     edition = {
-        "name": STEM, "input": EXPECTED, "sha256": digest(model), "bytes": model.stat().st_size,
+        "name": stem, "input": EXPECTED, "sha256": digest(model), "bytes": model.stat().st_size,
         "meshes": len(check.surface), "fit": {"pivotsMm": landmarks("chibi")},
         "triangles": sum(len(check.attribute(p["indices"])) // 3 for _, _, p in check.surface),
         "bindings": len(shapes), "controls": len(set(shapes)),
     }
     report = {"source": SOURCE.name, "script": digest(Path(__file__)), "editions": [edition]}
     (folder / "authoring.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    print(STEM, edition["triangles"], edition["sha256"])
+    print(stem, edition["triangles"], edition["sha256"])
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
-    build(parser.parse_args().output)
+    parser.add_argument("--parkside", action="store_true", help="Cut the open overshirt instead of the short tee.")
+    args = parser.parse_args()
+    build(args.output, args.parkside)

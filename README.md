@@ -12,13 +12,13 @@
   <a href="docs/UNITY.md">Unity</a>
 </p>
 
-**Model Room** is a 3D workbench for inspecting, posing and editing models in your browser. [Browse all 50 models](https://zanark.github.io/ModelRoom/) or jump into [Ink After Hours](https://zanark.github.io/ModelRoom/#zanark-ink-after-hours). Only the model you open loads in 3D. Your imported files and edits stay in your tab.
+**Model Room** is a 3D workbench for inspecting, posing and editing models in your browser. [Browse all 51 models](https://zanark.github.io/ModelRoom/) or jump into [Ink Parkside](https://zanark.github.io/ModelRoom/#zanark-ink-parkside). Only the model you open loads in 3D. Your imported files and edits stay in your tab.
 
 *On the cover: three separate WebGL captures composited together. The workbench opens one model at a time.*
 
 ## Open the room
 
-The [website](https://zanark.github.io/ModelRoom/) needs only a current WebGL2 browser. To run your own copy, use **Node.js 22.12+**, npm and Git LFS. The full archive is about **3.4 GiB**. [Start with just a few models](models/README.md#smaller-checkout) if you want a smaller download.
+The [website](https://zanark.github.io/ModelRoom/) needs only a current WebGL2 browser. To run your own copy, use **Node.js 22.12+**, npm and Git LFS. The full archive is about **3.5 GiB**. [Start with just a few models](models/README.md#smaller-checkout) if you want a smaller download.
 
 ```sh
 git clone https://github.com/Zanark/ModelRoom.git
@@ -51,9 +51,15 @@ Choose **Bring it to life → TrickRoom**. Pause the wave at **1.36 s**, or sele
 
 Try **Face** at **2 s** in the demo. Compare [original Ink](https://zanark.github.io/ModelRoom/#trickroommodelzanark-chibi-ink) with [Ink Cuffs](https://zanark.github.io/ModelRoom/#zanark-ink-cuffs) and Ink Final. The fitted versions keep the mittens visible when the oversized sleeves lift.
 
-<p align="center"><a href="https://zanark.github.io/ModelRoom/#zanark-ink-after-hours"><img src="docs/images/gallery/after-hours.png" width="230" alt="Black-haired Ink waving in a charcoal tee with long white sleeves, black cargos and white sneakers."></a></p>
+## Two outfits, one Ink rig
 
-*[Ink After Hours](https://zanark.github.io/ModelRoom/#zanark-ink-after-hours) keeps Ink Final's face and rig. Turn the model sideways to see the short charcoal sleeve hanging over the white layer.*
+<p align="center">
+  <a href="https://zanark.github.io/ModelRoom/#zanark-ink-parkside"><img src="docs/images/gallery/parkside.png" height="280" alt="Ink Parkside in an open black overshirt, white tee and olive cargo pants."></a>
+  &nbsp; &nbsp;
+  <a href="https://zanark.github.io/ModelRoom/#zanark-ink-after-hours"><img src="docs/images/gallery/after-hours.png" height="280" alt="Black-haired Ink waving in a charcoal tee with long white sleeves, black cargos and white sneakers."></a>
+</p>
+
+*Left: [Ink Parkside](https://zanark.github.io/ModelRoom/#zanark-ink-parkside). Look between the button rows and folded collar to see the tucked white tee. Right: [Ink After Hours](https://zanark.github.io/ModelRoom/#zanark-ink-after-hours). Turn it sideways to see the short charcoal sleeve hanging over the white layer.*
 
 ## Fold a box
 

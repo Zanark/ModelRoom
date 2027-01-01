@@ -4,6 +4,8 @@ Workstream 31 uses [issue 29](https://github.com/Zanark/ModelRoom/issues/29)
 for Ink After Hours. Workstream 32 uses
 [issue 30](https://github.com/Zanark/ModelRoom/issues/30) for the public site.
 Both reuse the existing Model Room Project 11.
+Workstream 33 uses [issue 31](https://github.com/Zanark/ModelRoom/issues/31)
+and its own Project 11 item for the independent Ink Parkside delivery.
 
 ## GitHub Pages
 
@@ -128,7 +130,7 @@ Index00 and perpetual ledger02 are excluded. All eight required fields remain.
 ## This repository's adoption
 
 - Repository: public `Zanark/ModelRoom`; mirror only public-safe workstream text.
-- TODO directory: `TODO`; finite workstreams 01 and 03-32, excluding index 00
+- TODO directory: `TODO`; finite workstreams 01 and 03-33, excluding index 00
   and ledger 02. Workstream 21 remains separately unsettled.
 - Actual issues: foundation [#1](https://github.com/Zanark/ModelRoom/issues/1),
   rigging [#2](https://github.com/Zanark/ModelRoom/issues/2), local shelf/shared
@@ -163,7 +165,8 @@ Index00 and perpetual ledger02 are excluded. All eight required fields remain.
   publication [#27](https://github.com/Zanark/ModelRoom/issues/27),
   Ink Final [#28](https://github.com/Zanark/ModelRoom/issues/28),
   After Hours [#29](https://github.com/Zanark/ModelRoom/issues/29)
-  and the static site [#30](https://github.com/Zanark/ModelRoom/issues/30).
+  the static site [#30](https://github.com/Zanark/ModelRoom/issues/30)
+  and Ink Parkside [#31](https://github.com/Zanark/ModelRoom/issues/31).
   Reference likeness remains in progress despite completed rig/export checks;
   the supplied-mesh finish and subsequent rig/paint repair are separate
   completed workstreams.

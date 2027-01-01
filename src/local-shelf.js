@@ -26,6 +26,7 @@ const urls = import.meta.glob([
   '/.local/joint-fit/Zanark-Ink-Cuffs.glb',
   '/.local/zanark-ink-final/Zanark-Ink-Final.glb',
   '/.local/zanark-ink-after-hours/Zanark-Ink-After-Hours.glb',
+  '/.local/zanark-ink-parkside/Zanark-Ink-Parkside.glb',
   '/.local/joint-fit/TrickRoomModelZanark-Chibi-Fit.glb',
   '/.local/joint-fit/Chibi-Cat-Fit.glb',
   '/.local/joint-fit/Zanark-Signature-Fit.glb',

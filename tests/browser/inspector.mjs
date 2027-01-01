@@ -29,6 +29,9 @@ fittedStages.push({
 }, {
   stem: 'Zanark-Ink-After-Hours', key: 'zanark-ink-after-hours', source: 'trickroommodelzanark-chibi-ink',
   title: 'Zanark / Ink After Hours', mouth: false, file: join('.local', 'zanark-ink-after-hours', 'Zanark-Ink-After-Hours.glb'),
+}, {
+  stem: 'Zanark-Ink-Parkside', key: 'zanark-ink-parkside', source: 'trickroommodelzanark-chibi-ink',
+  title: 'Zanark / Ink Parkside', mouth: false, file: join('.local', 'zanark-ink-parkside', 'Zanark-Ink-Parkside.glb'),
 });
 
 const catalog = JSON.parse(readFileSync(join('models', 'catalog.json'), 'utf8'));

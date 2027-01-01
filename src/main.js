@@ -10,7 +10,7 @@ import { createLightingUI } from './lighting-ui.js';
 import { createGeometryUI } from './geometry-ui.js';
 import { downloadBlob, exportGLB, importGLB, inspectModel, disposeModel, MAX_GLB_BYTES } from './model-io.js';
 import { packageUnityGLB, unityFilename } from './unity-export.js';
-import { afterHours, inkCuffs, inkFinal } from './shelf.js';
+import { afterHours, inkCuffs, inkFinal, parkside } from './shelf.js';
 import { originals, fitted, gallery } from './local-shelf.js';
 
 const $ = (id) => document.getElementById(id);
@@ -262,7 +262,9 @@ function loadLocalModel(entry) {
   if (entry.source) lastFit.set(entry.source, fitted.find((asset) => asset.key === entry.installed));
   model = null; filename = entry.filename;
   $('model-title').textContent = entry.name; $('document-name').textContent = filename;
-  $('model-description').textContent = entry.description ?? (entry.installed === afterHours
+  $('model-description').textContent = entry.description ?? (entry.installed === parkside
+    ? 'An open black overshirt with a pointed collar, two flap pockets and graphite buttons. A tucked white tee, olive cargos and white sneakers complete the outfit.'
+    : entry.installed === afterHours
     ? 'A charcoal drop-shoulder tee over a white long sleeve, black cargo trousers and white low-tops. Turn to the side to see the two sleeve openings.'
     : entry.installed === inkFinal
     ? 'Ink Cuffs with jet-black hair and charcoal crayon strokes. The warm headset, curved blink and folded sleeve openings are unchanged.'
