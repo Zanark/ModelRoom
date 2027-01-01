@@ -1,5 +1,5 @@
 34 Detailed Zanark in Ink
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Keep the full-size TrickRoomModelZanark and add the Ink crayon finish on a copy.
 Dependencies: 25_TRICKROOM_MODEL_ZANARK.todo, 29_CHARACTER_JOINT_FIT.todo, 32_GITHUB_PAGES.todo
 Workstream-ID: modelroom-34
@@ -14,7 +14,7 @@ Tasks:
 - [x] Check the actual contour, original surfaces, both arms and facial inputs.
 - [x] Install the separate GLB, editable master and preview.
 - [x] Verify local shelf pairing, stage download and animated reimport.
-- [ ] Verify the live public gallery and its neutral stage download.
+- [x] Verify the live public gallery and its neutral stage download.
 Acceptance criteria:
 The bold uneven lines follow the character under orbit and motion.
 The black hair has visible internal crayon marks, not only an outer rim.
@@ -26,7 +26,9 @@ Completion evidence:
 The separate neutral GLB, packed Blender master and preview are installed.
 The original skin, 18 shape bindings and seven embedded images match. The
 neutral GLB fits the native stage budget; the six-clip download reopens in
-the browser under 64 MiB. Local and hosted verification are recorded in
+the browser under 64 MiB. Pages revision 878f081 serves the new card and
+its exact 57,716,728-byte stage GLB. The previous 51 entries match.
+The public packed Blender download also matches the catalog. See
 docs/VERIFICATION.md. Appearance approval is not inferred.
 Completion log:
 - 2027-01-01: Selected the fitted full-detail TrickRoomModelZanark, not a
@@ -39,3 +41,5 @@ Completion log:
   Split projected pencil ribbons at gaps between locks. A visually clean
   cut failed the stage sample limit and the 64 MiB browser reimport limit.
   Simplified only the extra garment and shoe outlines, not the fitted model.
+- 2027-01-01: Verified the live search card, direct link, stage bytes and
+  unchanged inventory after Actions run 53169012387 deployed revision 878f081.

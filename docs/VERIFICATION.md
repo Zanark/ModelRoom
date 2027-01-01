@@ -41,6 +41,17 @@ viewer startup, before the final GLB request. The test now waits for
 viewport readiness first, without changing the model load deadline.
 The ordinary fitted pair remained selectable and retained separate edits.
 
+[Run 53169012387](https://github.com/Zanark/ModelRoom/actions/runs/53169012387)
+deployed `878f081af0e0eebf0d885e90975578968c46da37`. All fields on the
+previous 51 public rows matched; the only new entry was
+`trickroommodelzanark-ink-outline`. The live smoke opened five distinct
+GLBs, including this model through search and through its direct URL.
+Its 32,722,989-byte transfer yielded the exact 57,716,728-byte neutral
+stage download. The full public 111,729,087-byte Blender download
+matched the separately reopened public master. Neither local hood study
+was published. The ordinary local build held 38 catalogued shelf GLBs
+and no Blender masters. This was not a repeat of all 51 prior browser tests.
+
 ## Ink Parkside - 2027-01-01
 
 The [new outfit](https://zanark.github.io/ModelRoom/#zanark-ink-parkside)

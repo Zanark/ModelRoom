@@ -8,6 +8,8 @@ Workstream 33 uses [issue 31](https://github.com/Zanark/ModelRoom/issues/31)
 and its own Project 11 item for the independent Ink Parkside delivery.
 Workstream 34 uses [issue 32](https://github.com/Zanark/ModelRoom/issues/32)
 and one Project 11 item for the full-size Detailed Ink Outline.
+The same issue and item independently read back Closed/Completed and Done
+after the live gallery and stage download were verified.
 
 ## GitHub Pages
 
@@ -43,6 +45,12 @@ then deployed `dc170690b880710a29a0d5f8239579d13b24e17f` in deployment
 `9007013928`. The environment reported success at `2027-01-01T15:10:57Z`.
 [Parkside readback](VERIFICATION.md#ink-parkside---2027-01-01) distinguishes
 the 51-entry inventory from the browser cases rerun for this outfit.
+
+The [Ink Outline run](https://github.com/Zanark/ModelRoom/actions/runs/53169012387)
+deployed `878f081af0e0eebf0d885e90975578968c46da37` in deployment
+`9008509326`. The environment reported success at `2027-01-01T16:56:22Z`.
+[Live readback](VERIFICATION.md#detailed-ink-outline---2027-01-01) matched
+the new stage file and all 51 earlier manifest rows.
 
 ## Earlier workstreams
 
