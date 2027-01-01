@@ -11,6 +11,18 @@ Entries separate plans, implementation, executed qualification and human approva
 Completion evidence:
 This ledger has no final completion state.
 Completion log:
+- 2027-01-01 / Following the picture home:
+  The README shows three characters together. The first clean build had
+  none of them: Git had the small descriptions of the large files, not
+  the models. The procedural box was still part of the build. Restoring
+  the shelf files brought back the 17 Originals and 18 Joint fit
+  editions, without packing the Blender files or the cover into the app.
+
+  I compared both versions on GitHub. With reduced motion on, Ink's
+  mitten was visible beside the headset in the still. With it off, the
+  page selected the four loops. The public Ink Final download matched
+  the character on the local shelf. This was a repository push, not a
+  hosted copy of the workbench.
 - 2027-01-01 / The cover and the checkout:
   The owner asked for a push with animated pictures, then narrowed what
   to keep: one current build per named model on both shelves and all the

@@ -1,5 +1,5 @@
 23 Model archive publication
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Push the model workbench and approved archive with a GIF-first README.
 Dependencies: 22_FULL_DETAIL_EXPRESSIONS.todo
 Workstream-ID: modelroom-23
@@ -19,8 +19,8 @@ Tasks:
 - [x] Verify kept files by hash before and after removing superseded builds.
 - [x] Capture the real models in motion, review the loops and matching stills,
       and make the root README a concise starting point.
-- [ ] Validate publication, update documentation/tracking and commit all requested work.
-- [ ] Push and independently verify the remote commit and LFS objects.
+- [x] Validate publication, update documentation/tracking and commit all requested work.
+- [x] Push and independently verify the remote commit and LFS objects.
 Acceptance criteria:
 GLBs and previews must match their source bytes. Public Blender copies may
 only differ in reviewed path fields. Record the actual published hashes.
@@ -34,7 +34,11 @@ Completion evidence:
 132 catalogued files: 49 GLBs, 48 reopened Blender masters and 35 previews.
 97 unique LFS objects. All 35 shelf GLBs restored and built in isolation.
 The four README loops have matching stills. All 450 protected file hashes
-matched after the scoped cleanup. Remote publication readback pending.
+matched after the scoped cleanup. GitHub returned the exact 278-entry
+file tree for commit 131800211dfe7d693a4efb4c74274124cbddbeda, the catalog
+and all 97 LFS download offers with matching hashes and lengths. The public
+Ink Final GLB matched in full. The live README selected all four GIFs
+or all four PNGs according to motion preference; all eight matched.
 Completion log:
 - 2026-11-09: Owner explicitly requested commit/push of all models and confirmed inclusion of historical delivered versions, Blender masters and animated exports.
 - 2027-01-01: Resumed for the requested push and README GIFs. Extended the
@@ -48,3 +52,7 @@ Completion log:
   restored the current shelf, and verified the stills and GIF palette
   output. Excluded 36 stale package copies and removed 810 old build,
   test and backup files without touching the protected set.
+- 2027-01-01: Pushed the current-only library and workbench without a
+  website deployment. Checked the remote Git tree, LFS availability,
+  downloaded Ink Final and read the four captions on the GitHub page.
+  Removed the temporary qualification checkout and capture frames.

@@ -4,6 +4,12 @@ Workstream 23 uses [issue 27](https://github.com/Zanark/ModelRoom/issues/27)
 for the current-release archive, cleanup and animated README. The January 1
 retention choice supersedes historical publication. Workstream 30 uses
 [issue 28](https://github.com/Zanark/ModelRoom/issues/28) for Ink Final.
+Both issues and their original Project 11 items were independently read
+back Closed/Completed and Done after publication. The two generated
+pre-publication notices were replaced only after checking the complete
+issue bodies against the reviewed versions. The final managed descriptions
+match the workstreams without backlink lines. [Verification](VERIFICATION.md#ink-final-and-the-model-library---2027-01-01)
+records what was downloaded and what was checked by object ID.
 
 Workstream 29 uses [issue 26](https://github.com/Zanark/ModelRoom/issues/26)
 and its own Project 11 item for joint-fit copies, rehearsal corrections and

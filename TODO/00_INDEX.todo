@@ -55,8 +55,8 @@ Issue: https://github.com/Zanark/ModelRoom/issues/20
 24_UNITY_EXPORT.todo - IN_PROGRESS: Unity 6 / URP ZIP, explicit importer setup
 and all-carrier expression component implemented; actual browser/C# checks pass.
 Native Unity validation blocked by unactivated Editor license.
-23_MODEL_ARCHIVE_PUBLICATION.todo - IN_PROGRESS: publish the delivered
-models and workbench with a GIF-first guide and reduced-motion stills. Issue27.
+23_MODEL_ARCHIVE_PUBLICATION.todo - DONE: the workbench and current model
+library are on GitHub with four GIFs and reduced-motion stills. Issue27.
 25_TRICKROOM_MODEL_ZANARK.todo - DONE: detailed and Retro pairs with/without
 a mouth; graphical Godot qualification, protected original. Issue22.
 26_TRICKROOM_REHEARSAL.todo - DONE: reversible Bring it to life stage rehearsal,

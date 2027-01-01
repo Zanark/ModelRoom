@@ -53,6 +53,19 @@ frames matched the palette-mapped frames, not lossless full-color input.
 The covers, blinks, flap extremes and two workspace poses were inspected
 on a contact sheet. Animation timing is illustrative, not an FPS benchmark.
 
+**Published result.** The clean checkout passed 77 browser cases with
+three opt-in thumbnail authoring cases skipped. Both Ink Cuffs and Ink
+Final loaded in that run. This does not explain the earlier cold starts.
+
+GitHub returned the same modes and object IDs for all 278 files in
+[the published tree](https://github.com/Zanark/ModelRoom/tree/131800211dfe7d693a4efb4c74274124cbddbeda).
+The public catalog matched the committed bytes. GitHub's LFS download
+response offered all 97 expected objects (3,551,116,762 bytes); the full
+download checked separately was Ink Final, not a second transfer of the
+entire library. On the GitHub README, Edge selected the four GIFs normally
+and the four PNGs under reduced motion. All eight files matched their
+committed copies, and all four captions were visible. No site was deployed.
+
 ## Joint fit
 
 **2027-01-01, local working tree.** The main subject was the original
