@@ -1,5 +1,5 @@
 33 Ink Parkside
-Status: IN_PROGRESS
+Status: DONE
 Milestone: An independent open overshirt outfit on the fitted Ink character.
 Dependencies: 31_INK_AFTER_HOURS.todo, 32_GITHUB_PAGES.todo
 Workstream-ID: modelroom-33
@@ -12,7 +12,7 @@ Tasks:
 - [x] Build a real opening, folded collar points, pocket flaps and buttons.
 - [x] Check side and front views, both waving hands, blink and download.
 - [x] Add the packed master, GLB and preview to the shelf and catalog.
-- [ ] Verify the public gallery and deployment without publishing references.
+- [x] Verify the public gallery and deployment without publishing references.
 Acceptance criteria:
 The white tee shows through a real opening, the shoulder and sleeve seams
 move with the arm, and the two pockets and fastening details stay on the
@@ -23,10 +23,16 @@ The separate 766,765-triangle GLB has 22 surfaces and 22 joints.
 Both packed masters reopened in Blender. The controlled browser check
 hid the tee to confirm the centre is open, not a white stripe painted on
 the shirt. Both hands and all facial channels passed. The Pages build
-has 51 catalog models. Live deployment pending.
+has 51 catalog models. Build and deploy succeeded on the first attempt
+for dc170690b880710a29a0d5f8239579d13b24e17f in run 53156398769.
+https://zanark.github.io/ModelRoom/#zanark-ink-parkside opened the
+original file. The stage download matched the catalog.
 Completion log:
 - 2027-01-01: The reference describes an outfit, not a different character.
   Retain the original Ink hair, face, headset and corrected rig.
 - 2027-01-01: Added a collar stand behind the first two folded points,
   widened the centre and fitted the waist closure. Rechecked the two
   chest flaps in profile. The previous After Hours still rebuilds exactly.
+- 2027-01-01: Verified all 50 previous gallery entries against the new
+  live manifest. Selected Parkside in the gallery and inspected the
+  raised hand at 1.36 s. The rig, thumbnail and downloaded GLB match.

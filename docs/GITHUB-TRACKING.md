@@ -36,6 +36,12 @@ The `github-pages` deployment `9006510438` reported success at
 covered all 50 model routes. The subsequent verification record does
 not change the app or trigger a new deployment.
 
+The [Parkside run](https://github.com/Zanark/ModelRoom/actions/runs/53156398769)
+then deployed `dc170690b880710a29a0d5f8239579d13b24e17f` in deployment
+`9007013928`. The environment reported success at `2027-01-01T15:10:57Z`.
+[Parkside readback](VERIFICATION.md#ink-parkside---2027-01-01) distinguishes
+the 51-entry inventory from the browser cases rerun for this outfit.
+
 ## Earlier workstreams
 
 Workstream 23 uses [issue 27](https://github.com/Zanark/ModelRoom/issues/27)

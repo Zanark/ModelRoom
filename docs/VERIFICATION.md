@@ -1,5 +1,29 @@
 # Verification record
 
+## Ink Parkside - 2027-01-01
+
+The [new outfit](https://zanark.github.io/ModelRoom/#zanark-ink-parkside)
+has 766,765 triangles, 22 weighted surfaces, 22 joints and the original
+18 bindings across 12 facial channels. The glTF validator reported zero
+errors and 22 parented-skin warnings. Both packed Blender files reopened.
+The stage reader's rig manifest and 32 scripted observations matched Ink
+Final. The previous After Hours GLB rebuilt byte for byte.
+
+In the local browser, hiding only the white tee changed the centre but
+not the black panels. The two sleeve openings, flare, folded collar and
+pockets were inspected in front, rear, side and moving views. Both waves,
+the blink and neutral stage download passed. This is a skinned garment,
+not a cloth simulation.
+
+[Run 53156398769](https://github.com/Zanark/ModelRoom/actions/runs/53156398769)
+deployed `dc170690b880710a29a0d5f8239579d13b24e17f`. The live 51-model
+manifest kept the previous 50 keys, paths, preview mappings and GLB
+hashes. This revision's browser pass opened Parkside, After Hours, the
+animated demo and early chibi, not another run of all 50 older models.
+Selecting Parkside from search fetched one model. Its stage file was
+33,193,272 bytes with SHA-256
+`7677d0500643851fe3206999d4c3c56106e69eaa8689d0af211716d23b26adb4`.
+
 ## After Hours and the static gallery - 2027-01-01
 
 **Model.** [Ink After Hours](../models/zanark-ink-after-hours) uses the
