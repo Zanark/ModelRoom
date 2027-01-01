@@ -2,7 +2,7 @@ import { chromium, expect } from '@playwright/test';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { preview } from 'vite';
-import { afterHours, parkside } from '../src/shelf.js';
+import { afterHours, parkside, detailedInk } from '../src/shelf.js';
 
 const hosted = process.argv.includes('--hosted');
 const all = process.argv.includes('--all');
@@ -42,6 +42,16 @@ try {
     expect(new URL(page.url()).hash).toBe(`#${item.key}`);
     expect(errors).toEqual([]);
   }
+  async function stageDownload(page, item) {
+    if (!await page.locator('#export-controls').evaluate((panel) => panel.open)) {
+      await page.locator('#export-controls > summary').click();
+    }
+    const stage = page.locator('#export-stage');
+    await expect(stage).toBeVisible();
+    const [download] = await Promise.all([page.waitForEvent('download'), stage.click()]);
+    expect(download.suggestedFilename()).toBe(item.path.split('/').at(-1));
+    expect(createHash('sha256').update(await readFile(await download.path())).digest('hex')).toBe(item.sha256);
+  }
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   const requests = observe(page);
   await page.goto(base);
@@ -68,12 +78,7 @@ try {
       return view.height > 0 && view.bottom <= document.querySelector('.viewport-toolbar').getBoundingClientRect().top;
     })).toBe(true);
   }
-  await page.locator('#export-controls > summary').click();
-  const pending = page.waitForEvent('download');
-  await page.locator('#export-stage').click();
-  const download = await pending;
-  expect(download.suggestedFilename()).toBe(ink.path.split('/').at(-1));
-  expect(createHash('sha256').update(await readFile(await download.path())).digest('hex')).toBe(ink.sha256);
+  await stageDownload(page, ink);
   await page.locator('#browse-models').click();
   await page.locator('#collection-filter').getByText('Animated', { exact: true }).click();
   const animated = manifest.models.find((item) => item.key === 'animated-trickroom-demomodelroom');
@@ -81,9 +86,20 @@ try {
   await page.locator(`[data-model="${animated.key}"]`).click();
   await opened(page, animated, requests);
   expect(await page.evaluate(() => window.modelRoom.snapshot().rig.clips.length)).toBeGreaterThanOrEqual(6);
+  const outlined = manifest.models.find((item) => item.key === detailedInk);
+  expect(outlined).toBeDefined();
+  await page.locator('#browse-models').click();
+  await page.locator('#collection-filter').getByText('Joint fit', { exact: true }).click();
+  await page.locator('#collection-search').fill('Ink Outline');
+  const match = page.locator('#collection-grid button:visible');
+  await expect(match).toHaveCount(1);
+  requests.length = 0;
+  await match.click();
+  await opened(page, outlined, requests);
+  await stageDownload(page, outlined);
   await page.close();
   const checks = all ? manifest.models.filter((item) => item !== ink && item !== animated)
-    : manifest.models.filter((item) => item.key === 'study-early' || item.key === parkside);
+    : manifest.models.filter((item) => ['study-early', parkside, detailedInk].includes(item.key));
   for (const item of checks) {
     const tab = await browser.newPage({ viewport: { width: 1280, height: 840 } });
     const urls = observe(tab);
@@ -92,7 +108,7 @@ try {
     await tab.close();
     console.log(`Opened ${item.key}`);
   }
-  console.log(`${manifest.revision}: ${models.length} cards, ${checks.length + 2} real models, verified stage download.`);
+  console.log(`${manifest.revision}: ${models.length} cards, ${checks.length + 2} distinct models, verified stage downloads.`);
 } finally {
   await browser?.close();
   await site?.close();

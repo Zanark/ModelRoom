@@ -139,6 +139,38 @@ cargos too. The new copy moves only the hair outline's texture coordinates
 to an unused strip and fills the hair black. The eyelid movement, joints
 and sleeve openings do not need to be rebuilt.
 
+### What to outline when the garment is already detailed
+
+The [full-size Ink Outline](https://zanark.github.io/ModelRoom/#trickroommodelzanark-ink-outline)
+starts with a textured fitted hoodie, not the chibi's black fill. A
+reversed copy of every fold drew pale slivers where its triangles poked
+through. Rebuilding the outline as a rounded, simplified shell left the
+visible PBR cloth untouched. The shell follows nearby cloth weights.
+Thin ribbons on the pocket, hem and neckline draw the seams that the
+silhouette cannot reach.
+
+<img src="../../images/gallery/detailed-ink-outline.png" width="420" alt="The same full-size Zanark in a wave and a close portrait with pencilled black locks.">
+
+*MR01-F5. Two January 1 browser captures. On the right each grey mark
+belongs to a lock or its edge. On the left the line across the pocket
+is intentional; the flat area around it is not speckled.*
+
+The drawn marks inside the hair are ribbons too. For each point on both
+sides of a stroke, project from a chosen view to the nearest visible
+hair triangle. Use the hit's triangle coordinates to blend its skin
+weights and lift the mark just off the surface. Two consecutive points
+can hit different locks, despite being close on the screen. An early
+ribbon jumped the gap and drew a line across the forehead. Compare
+depth across and along the proposed ribbon, then check its midpoint
+against the hair. Break the line where it cannot stay on the surface.
+Hold the camera fixed and hide just those ribbons: the interior marks
+should go away while the silhouette and black hair remain.
+
+<a id="mr01-r5"></a>
+**MR01-R5.** Two cuts have 27 meshes. One reaches the native stage, the
+other stops at a resource check. Would merging two draw calls or making
+the gallery transfer smaller resolve it? [Trace the budget](#mr01-ar5).
+
 ### Why two sleeves need two edges
 
 Open [Ink After Hours](https://zanark.github.io/ModelRoom/#zanark-ink-after-hours)
@@ -355,6 +387,17 @@ viewer and the stage download. Saving the compressed stream with a
 `.glb` extension does not make a model. If the downloaded GLB matches,
 look at the target's rig requirements instead. [Return to R4](#mr01-r4).
 
+<a id="mr01-ar5"></a>
+**MR01-AR5.** Neither necessarily changes the number of array elements
+the stage has to read. It sums the **count** of every accessor, including
+indices and morph targets. The first visually clean file had 6,558,335
+samples against a limit of 6,000,000. Its ordinary six-clip export also
+exceeded Model Room's separate 64 MiB input limit. Coarsening only the
+new cargo, shoe and hoodie outlines brought the stage to 5,897,320
+samples. The hair ribbons and the donor's 515,461 triangles did not
+change. Compare the neutral download and the reimportable animated file
+separately. [Return to R5](#mr01-r5).
+
 ## Source register
 
 First teaching chapter, working-tree cut **2027-01-01**. IDs below are
@@ -368,7 +411,7 @@ includes the current editions but not the raw references or motion captures.
 | MR01-S2 | [Motion](../../../src/rig/trickroom-motion.js) `solveLimb`, `stagePose`, `demoFace` (`1f98629a1557`) | MR01-W1, W3 and Q1; raw versus adjusted observations |
 | MR01-S3 | [Rehearsal](../../../src/rig/trickroom.js) `stageProfile`, `skinRegions`, `setRaw`, `apply`, `dispose` (`754a91fdd014`) | MR01-F1, R1 and Q2; mapped roles, switching and temporary masks |
 | MR01-S4 | [Joggers](../../../src/rig/trickroom-joggers.js) `step`, `simulate`, `bend` (`f32cbbe00393`) | R1; two damped offsets rather than a fabric simulation |
-| MR01-S5 | [Native actor exercise](../../../tests/godot/rehearsal.gd) (`f87f1b46fc16`) and [browser comparison](../../../tests/browser/trickroom.spec.mjs) (`5f986b7a77ef`) | Raw rotation, bind and weight comparisons; posed seat, mitten visibility, blink, portrait and layered outfit checks |
+| MR01-S5 | [Native actor exercise](../../../tests/godot/rehearsal.gd) (`f87f1b46fc16`) and [browser comparison](../../../tests/browser/trickroom.spec.mjs) (`03ffef13b4bb`) | Raw rotation, bind and weight comparisons; posed seat, mitten visibility, blink, portrait, layered outfits and isolated graphite checks |
 | MR01-S6 | [Chibi copies](../../../scripts/author-trickroom-chibi.py) `zanark_copy`, `ink_copy` (`88f542589fdd`) | Distinct masters and the same refitted skeleton |
 | MR01-S7 | [Illustration](../../../scripts/chibi_ink.py) `outline`, `hoodie_ink` (`836ae3ac3d64`) | Q3; physical contour and textured seams, not a screen effect |
 | MR01-S8 | [Pattern](../../../scripts/signature/wardrobe.py) `trouser`, `patch_pocket`, `cargos` (`b373118c48cf`) and [surface](../../../scripts/signature/surface.py) `stitch` (`c9e4756353f3`) | F2, W2 and R2; the actual 48-point pattern and its shared seam |
@@ -378,6 +421,7 @@ includes the current editions but not the raw references or motion captures.
 | MR01-S12 | [Ink Final](../../../scripts/author-ink-final.py) `black_hair` (`d8ab0d3a324c`) | Separate the hair silhouette from the shared trouser pigment |
 | MR01-S13 | [Layered cut](../../../scripts/author-ink-after-hours.py) `section`, `outfit` (`8c014b575057`) and [web decoder](../../../src/pages/unpack.js) `unpack` (`b869892f4dee`) | MR01-F3, R4; two fitted layers, one verified stage payload |
 | MR01-S14 | [Open pattern](../../../scripts/joint_fit/parkside.py) `overshirt`, `fabric`, `front` (`58ffb1327dd6`) | MR01-F4; gap, plackets, collar, pockets and button positions |
+| MR01-S15 | [Full-size ink](../../../scripts/author-detailed-ink.py) `outline`, `cargo`, `trace`, `build` (`8eda2fd0e433`) and [hoodie envelope](../../../scripts/ink-hood-envelope.py) `build` (`b1cafd47413e`) | MR01-F5 and R5; independent simplified outline, projected marks and stage sample budget |
 
 [Verification and reproduction](../../VERIFICATION.md#trickroom-godot-stage)
 distinguishes the actual Godot runs from this browser exercise. The next

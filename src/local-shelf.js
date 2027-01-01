@@ -20,6 +20,7 @@ const urls = import.meta.glob([
   '/.local/trickroom-zanark-chibi/TrickRoomModelZanark-Chibi.glb',
   '/.local/trickroom-zanark-chibi-ink/TrickRoomModelZanark-Chibi-Ink.glb',
   '/.local/joint-fit/TrickRoomModelZanark-Fit.glb',
+  '/.local/zanark-ink-outline/TrickRoomModelZanark-Ink-Outline.glb',
   '/.local/joint-fit/TrickRoomModelZanark-Mouth-Fit.glb',
   '/.local/joint-fit/TrickRoomModelZanark-Retro-Fit.glb',
   '/.local/joint-fit/TrickRoomModelZanark-Retro-Mouth-Fit.glb',

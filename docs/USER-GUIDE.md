@@ -6,7 +6,7 @@ Select a card to load the real model. **All models** brings the gallery
 back without discarding edits. Share the address after a model opens;
 the link opens the original file, not your current edits.
 
-The gallery has 51 files. **Animated** contains nine GLBs with embedded
+The gallery has 52 files. **Animated** contains nine GLBs with embedded
 clips. **Studies** includes the early chibi, Ari, both earlier Zanarks
 and the exported box. The [procedural box](https://zanark.github.io/ModelRoom/#box)
 has adjustable flaps; the exported box is a mesh. Sizes on cards describe
@@ -73,7 +73,7 @@ and its counterpart. Each keeps its own edits while the page is open.
 Switching ends the rehearsal. Open **Face expressions** again for the
 new model's sliders. Download edits before reloading.
 
-The public shelf has 17 characters under Originals and 20 under Joint
+The public shelf has 17 characters under Originals and 21 under Joint
 fit, plus the box on each shelf. File-picker imports are
 shared between the lists, not duplicated or automatically re-rigged.
 The fitted procedural studies stay link-only: [Ari](http://127.0.0.1:4173/#human-fit),
@@ -102,6 +102,12 @@ The fitted procedural studies stay link-only: [Ari](http://127.0.0.1:4173/#human
    wears an open black overshirt over a tucked white tee, olive cargos and
    white sneakers. All four pair with original Ink. Returning to Joint fit recalls
    the most recently selected Ink copy in that tab.
+5. On [TrickRoomModelZanark / Ink Outline](https://zanark.github.io/ModelRoom/#trickroommodelzanark-ink-outline),
+   choose **Face** at **2 s** in the demo. Turn around to see the graphite
+   lines on the front and back locks. In **Full body**, the hoodie keeps its
+   charcoal fill and only the edges and seams are sketched. This full-size
+   copy pairs with the original detailed Zanark, not the chibi Ink. The
+   ordinary detailed fit is still its default until you choose another copy.
 
 **In the separate Godot app (authoring workspace only):** the neutral GLB cannot change Studio's
 incoming targets. The fitted wave and knee exercise are also available

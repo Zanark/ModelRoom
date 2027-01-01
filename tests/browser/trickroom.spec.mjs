@@ -5,6 +5,8 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { validateBytes } from 'gltf-validator';
 import { fittedStages, stageEditions } from './inspector.mjs';
+import { detailedInk } from '../../src/shelf.js';
+import { MAX_GLB_BYTES } from '../../src/model-io.js';
 
 const digest = (data) => createHash('sha256').update(data).digest('hex');
 const source = join('.local', 'urban-neck-expressions', 'Urban-Beat-Expressions.glb');
@@ -15,6 +17,12 @@ async function exposeViewer(page) {
     const response = await route.fetch();
     await route.fulfill({ response, body: `${await response.text()}\nwindow.testStageViewer = viewer;` });
   });
+}
+
+async function openStage(page, key, title) {
+  await page.goto(`/#${key}`);
+  await expect(page.locator('#viewport')).toHaveAttribute('data-ready', 'true', { timeout: 75_000 });
+  await expect(page.locator('#model-title')).toHaveText(title, { timeout: 45_000 });
 }
 
 async function compareStudio(page, stem, hash) {
@@ -85,8 +93,7 @@ for (const { stem, key, file, title, mouth, source: donor } of [...stageEditions
       if (url.pathname.endsWith('.glb') && !url.searchParams.has('url')) requests.push(url.pathname);
     });
     await exposeViewer(page);
-    await page.goto(`/#${key}`);
-    await expect(page.locator('#model-title')).toHaveText(title, { timeout: 45_000 });
+    await openStage(page, key, title);
     expect(requests).toHaveLength(1);
     const bytes = await readFile(file);
     const hash = digest(bytes);
@@ -461,6 +468,135 @@ test('Ink Parkside has an open black overshirt, a separate white tee and olive c
   const [red, green, blue] = look.dressed.pants;
   expect(Math.min(red, green)).toBeGreaterThan(blue + 15);
   expect(green).toBeGreaterThan(75);
+});
+
+const outline = fittedStages.find(({ key }) => key === detailedInk);
+
+test('Detailed Ink Outline draws locks over black hair without stippling the hoodie fill', async ({ page }) => {
+  test.skip(!existsSync(outline.file), 'Detailed Ink Outline is not installed.');
+  test.setTimeout(150_000);
+  await exposeViewer(page);
+  await openStage(page, outline.key, outline.title);
+  await page.locator('#trickroom-mode').click();
+  await page.locator('#trickroom-motion').selectOption('expressions');
+  const look = await page.evaluate(async () => {
+    const v = window.testStageViewer;
+    const part = (name) => v.parts.find((m) => m.material.name === name);
+    const hair = v.parts.find((m) => m.material.name.startsWith('Hair -'));
+    const sketch = part('Crayon - sketches inside the locks');
+    const shell = part('Crayon - hoodie');
+    const seams = part('Crayon - hoodie seams');
+    v.rehearsal.seek(0);
+    v.grid.visible = v.ground.visible = false;
+    v.controls.enableDamping = false;
+    function frame(y, angle, distance) {
+      v.controls.target.set(0, y, 0);
+      v.camera.position.set(distance * Math.sin(angle), y, distance * Math.cos(angle));
+      v.controls.update();
+    }
+    async function pixels(hidden = []) {
+      for (const mesh of hidden) mesh.visible = false;
+      try {
+        const image = await createImageBitmap(await v.capture());
+        const ctx = new OffscreenCanvas(image.width, image.height).getContext('2d');
+        ctx.drawImage(image, 0, 0);
+        image.close();
+        return ctx.getImageData(0, 0, ctx.canvas.width, ctx.canvas.height);
+      } finally {
+        for (const mesh of hidden) mesh.visible = true;
+      }
+    }
+    const change = (a, b, i) => Math.max(
+      Math.abs(a.data[i] - b.data[i]), Math.abs(a.data[i + 1] - b.data[i + 1]),
+      Math.abs(a.data[i + 2] - b.data[i + 2]), Math.abs(a.data[i + 3] - b.data[i + 3]),
+    );
+    const sides = [];
+    for (const angle of [-.24, Math.PI - .24]) {
+      frame(1.71, angle, 1.35);
+      const ink = await pixels(), bare = await pixels([sketch]), noHair = await pixels([sketch, hair]);
+      let total = 0, black = 0, strokes = 0;
+      for (let i = 0; i < ink.data.length; i += 4) {
+        if (bare.data[i + 3] < 240 || change(bare, noHair, i) < 14) continue;
+        total++;
+        if (Math.max(bare.data[i], bare.data[i + 1], bare.data[i + 2]) >= 49) continue;
+        black++;
+        if (ink.data[i] > bare.data[i] + 14) strokes++;
+      }
+      sides.push({ total, black, strokes });
+    }
+    frame(1.17, 0, 1.65);
+    const coat = await pixels(), without = await pixels([shell, seams]);
+    let contour = 0;
+    for (let i = 0; i < coat.data.length; i += 4) if (change(coat, without, i) > 18) contour++;
+    const center = [];
+    for (const sign of [-1, 1]) {
+      const point = v.camera.position.clone().set(.13 * sign, 1.227, .20).project(v.camera);
+      const x = Math.round((point.x + 1) * coat.width / 2);
+      const y = Math.round((1 - point.y) * coat.height / 2);
+      const radius = Math.max(3, Math.round(coat.height * .025));
+      let fill = 0, changes = 0;
+      for (let row = y - radius; row <= y + radius; row++) {
+        for (let col = x - radius; col <= x + radius; col++) {
+          const i = (row * coat.width + col) * 4;
+          if (without.data[i + 3] > 240) fill++;
+          if (change(coat, without, i) > 12) changes++;
+        }
+      }
+      center.push({ fill, changes });
+    }
+    return { sides, contour, center };
+  });
+  for (const side of look.sides) {
+    expect(side.total, JSON.stringify(look)).toBeGreaterThan(2000);
+    expect(side.black / side.total, JSON.stringify(look)).toBeGreaterThan(.55);
+    expect(side.strokes / side.total, JSON.stringify(look)).toBeGreaterThan(.012);
+  }
+  expect(look.contour).toBeGreaterThan(500);
+  for (const { fill, changes } of look.center) {
+    expect(fill).toBeGreaterThan(100);
+    expect(changes / fill, JSON.stringify(look)).toBeLessThan(.02);
+  }
+  await page.locator('#shelf-original').click();
+  await expect(page.locator('#model-title')).toHaveText('TrickRoomModelZanark', { timeout: 45_000 });
+  await page.locator('#shelf-fit').click();
+  await expect(page.locator('#model-title')).toHaveText(outline.title);
+});
+
+test('Detailed Ink Outline can export and reopen all six clips without losing the ink', async ({ page }, testInfo) => {
+  test.skip(!existsSync(outline.file), 'Detailed Ink Outline is not installed.');
+  test.setTimeout(180_000);
+  await exposeViewer(page);
+  await openStage(page, outline.key, outline.title);
+  await page.locator('#export-controls > summary').click();
+  await page.locator('#export-mode').selectOption('animated');
+  const pending = page.waitForEvent('download', { timeout: 90_000 });
+  await page.locator('#export-glb').click();
+  const filename = `${outline.stem}-animated.glb`;
+  const output = testInfo.outputPath(filename);
+  await (await pending).saveAs(output);
+  const bytes = await readFile(output);
+  expect(bytes.length).toBeLessThanOrEqual(MAX_GLB_BYTES);
+  const { issues } = await validateBytes(new Uint8Array(bytes));
+  expect(issues.numErrors).toBe(0);
+  const doc = JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)));
+  expect(doc.animations).toHaveLength(6);
+  await page.locator('#model-file').setInputFiles(output);
+  await expect(page.locator('#model-title')).toHaveText(filename, { timeout: 45_000 });
+  const check = () => page.evaluate(() => window.modelRoom.snapshot());
+  const neutral = await check();
+  expect(neutral.rig.clips).toHaveLength(6);
+  const sketches = await page.evaluate(() => {
+    const v = window.testStageViewer;
+    const hood = v.parts.find((part) => part.material.name.startsWith('Hoodie -'));
+    const ink = v.parts.find((part) => part.material.name === 'Crayon - sketches inside the locks');
+    return ink?.isSkinnedMesh && !!ink.material.emissiveMap && !ink.castShadow && hood?.castShadow;
+  });
+  expect(sketches).toBe(true);
+  const wave = neutral.rig.clips.findIndex((clip) => clip.name === 'Ari / Wave');
+  expect(wave).toBeGreaterThanOrEqual(0);
+  await page.locator('#animation-clip').selectOption(String(wave));
+  await page.locator('#animation-time').fill('0.8');
+  expect((await check()).rig.skinVertices).not.toEqual(neutral.rig.skinVertices);
 });
 
 for (const { key, title, file } of fittedStages.filter((asset) => asset.source.includes('chibi'))) {

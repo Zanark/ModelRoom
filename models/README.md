@@ -1,9 +1,10 @@
 # Model library
 
-The [online gallery](https://zanark.github.io/ModelRoom/) opens all **51 GLBs** in the same workbench. The public shelf has **17 original characters and 20 fitted editions**. The gallery also includes nine animated deliveries and five studies. The procedural box remains available on both shelves. Switching outfits never requires replacing a file.
+The [online gallery](https://zanark.github.io/ModelRoom/) opens all **52 GLBs** in the same workbench. The public shelf has **17 original characters and 21 fitted editions**. The gallery also includes nine animated deliveries and five studies. The procedural box remains available on both shelves. Switching outfits never requires replacing a file.
 
 | Start here | GLB | Editable Blender file |
 | --- | --- | --- |
+| [Detailed Ink Outline](https://zanark.github.io/ModelRoom/#trickroommodelzanark-ink-outline) · black locks with graphite strokes, clean charcoal hoodie | [Model](zanark-ink-outline/TrickRoomModelZanark-Ink-Outline.glb) | [Master](zanark-ink-outline/TrickRoomModelZanark-Ink-Outline.blend) |
 | [Ink Parkside](https://zanark.github.io/ModelRoom/#zanark-ink-parkside) · open black overshirt, white tee and olive cargos | [Model](zanark-ink-parkside/Zanark-Ink-Parkside.glb) | [Master](zanark-ink-parkside/Zanark-Ink-Parkside.blend) |
 | [Ink After Hours](https://zanark.github.io/ModelRoom/#zanark-ink-after-hours) · charcoal tee over white sleeves | [Model](zanark-ink-after-hours/Zanark-Ink-After-Hours.glb) | [Master](zanark-ink-after-hours/Zanark-Ink-After-Hours.blend) |
 | Ink Final · black hair, warm headset, open cuffs | [Model](zanark-ink-final/Zanark-Ink-Final.glb) | [Master](zanark-ink-final/Zanark-Ink-Final.blend) |
@@ -17,19 +18,19 @@ The [catalog](catalog.json) gives every relative path, role, SHA-256, byte lengt
 
 ## Smaller checkout
 
-The complete archive uses **Git LFS** for 51 GLBs and 50 Blender files. Only 37 GLBs and their 37 small PNGs are shelf inputs. To try just the two leads, start in PowerShell with Git LFS installed:
+The complete archive uses **Git LFS** for 52 GLBs and 51 Blender files. Only 38 GLBs and their 38 small PNGs are shelf inputs. To try just Ink Outline and the ordinary detailed fit, start in PowerShell with Git LFS installed:
 
 ```powershell
 $env:GIT_LFS_SKIP_SMUDGE = '1'
 git clone https://github.com/Zanark/ModelRoom.git
 Remove-Item Env:\GIT_LFS_SKIP_SMUDGE
 cd ModelRoom
-git lfs pull --include="models/zanark-ink-final/Zanark-Ink-Final.glb,models/joint-fit/TrickRoomModelZanark-Fit.glb"
+git lfs pull --include="models/zanark-ink-outline/TrickRoomModelZanark-Ink-Outline.glb,models/joint-fit/TrickRoomModelZanark-Fit.glb"
 npm ci
 npm run dev
 ```
 
-Open [Ink Final](http://127.0.0.1:4173/#zanark-ink-final) or [the detailed fit](http://127.0.0.1:4173/#trickroommodelzanark-fit). For all GLBs without the Blender files, run `git lfs pull --include="models/**/*.glb"`. For everything, run `git lfs pull`. Restart the local server after pulling.
+Open [Ink Outline](http://127.0.0.1:4173/#trickroommodelzanark-ink-outline) or [the detailed fit](http://127.0.0.1:4173/#trickroommodelzanark-fit). For all GLBs without the Blender files, run `git lfs pull --include="models/**/*.glb"`. For everything, run `git lfs pull`. Restart the local server after pulling.
 
 `npm run models:restore` runs before dev, build and browser tests. It checks each missing shelf file against the catalog, skips matching LFS pointers and copies materialized assets into the ignored `.local` workspace. It never overwrites existing authoring files. A wrong digest is an error, not permission to replace a local file. Without any character downloads you can still open [the box](http://127.0.0.1:4173/#box) or [Ari](http://127.0.0.1:4173/#human).
 

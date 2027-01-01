@@ -338,6 +338,16 @@
       "marker": "modelroom:workstream:modelroom-33",
       "managedStart": "<!-- modelroom:managed:start -->",
       "managedEnd": "<!-- modelroom:managed:end -->"
+    },
+    "modelroom-34": {
+      "path": "TODO\\34_DETAILED_INK_OUTLINE.todo",
+      "issueNumber": 32,
+      "issueId": "I_kwDOVmgPW88AAAABuv3hTQ",
+      "issueUrl": "https://github.com/Zanark/ModelRoom/issues/32",
+      "projectItemId": "PVTI_lAHOAe2wCs4BqpKDzhXGF1k",
+      "marker": "modelroom:workstream:modelroom-34",
+      "managedStart": "<!-- modelroom:managed:start -->",
+      "managedEnd": "<!-- modelroom:managed:end -->"
     }
   }
 }

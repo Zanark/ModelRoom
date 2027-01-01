@@ -63,6 +63,7 @@ for (const [folder, stem] of urban) await pair(`${folder}/${stem}-animated`, 'de
 await pair('zanark-ink-final/Zanark-Ink-Final', 'joint-fit', 'Zanark-Ink-Final');
 await pair('zanark-ink-after-hours/Zanark-Ink-After-Hours', 'joint-fit', 'Zanark-Ink-After-Hours');
 await pair('zanark-ink-parkside/Zanark-Ink-Parkside', 'joint-fit', 'Zanark-Ink-Parkside');
+await pair('zanark-ink-outline/TrickRoomModelZanark-Ink-Outline', 'joint-fit', 'TrickRoomModelZanark-Ink-Outline');
 await pair('trickroom-zanark-fox-study/TrickRoomModelZanark-Chibi', 'chibi-study');
 
 for (const path of [

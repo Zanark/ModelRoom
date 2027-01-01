@@ -12,13 +12,13 @@
   <a href="docs/UNITY.md">Unity</a>
 </p>
 
-**Model Room** is a 3D workbench for inspecting, posing and editing models in your browser. [Browse all 51 models](https://zanark.github.io/ModelRoom/) or jump into [Ink Parkside](https://zanark.github.io/ModelRoom/#zanark-ink-parkside). Only the model you open loads in 3D. Your imported files and edits stay in your tab.
+**Model Room** is a 3D workbench for inspecting, posing and editing models in your browser. [Browse all 52 models](https://zanark.github.io/ModelRoom/) or jump into [TrickRoomModelZanark / Ink Outline](https://zanark.github.io/ModelRoom/#trickroommodelzanark-ink-outline). Only the model you open loads in 3D. Your imported files and edits stay in your tab.
 
 *On the cover: three separate WebGL captures composited together. The workbench opens one model at a time.*
 
 ## Open the room
 
-The [website](https://zanark.github.io/ModelRoom/) needs only a current WebGL2 browser. To run your own copy, use **Node.js 22.12+**, npm and Git LFS. The full archive is about **3.5 GiB**. [Start with just a few models](models/README.md#smaller-checkout) if you want a smaller download.
+The [website](https://zanark.github.io/ModelRoom/) needs only a current WebGL2 browser. To run your own copy, use **Node.js 22.12+**, npm and Git LFS. The full archive is about **3.7 GiB**. [Start with just a few models](models/README.md#smaller-checkout) if you want a smaller download.
 
 ```sh
 git clone https://github.com/Zanark/ModelRoom.git
@@ -50,6 +50,12 @@ Choose **Bring it to life → TrickRoom**. Pause the wave at **1.36 s**, or sele
 *The same facial controls on [Crayon](https://zanark.github.io/ModelRoom/#trickroommodelzanark-chibi-fit), [Ink Final](https://zanark.github.io/ModelRoom/#zanark-ink-final) and [Chibi Cat](https://zanark.github.io/ModelRoom/#chibi-cat-fit). Watch the dots become arches. The two Zanarks have no drawn mouth.*
 
 Try **Face** at **2 s** in the demo. Compare [original Ink](https://zanark.github.io/ModelRoom/#trickroommodelzanark-chibi-ink) with [Ink Cuffs](https://zanark.github.io/ModelRoom/#zanark-ink-cuffs) and Ink Final. The fitted versions keep the mittens visible when the oversized sleeves lift.
+
+## Full-size Zanark, drawn in crayon
+
+<a href="https://zanark.github.io/ModelRoom/#trickroommodelzanark-ink-outline"><img src="docs/images/gallery/detailed-ink-outline.png" width="720" alt="The full-size Zanark waves in a charcoal hoodie. The close-up shows grey crayon marks on individual black locks, separate from the outline around the head."></a>
+
+*Two browser captures of [Ink Outline](https://zanark.github.io/ModelRoom/#trickroommodelzanark-ink-outline): a wave and a close-up. The graphite follows the hair, pocket and seams without covering the hoodie fill. The [ordinary detailed fit](https://zanark.github.io/ModelRoom/#trickroommodelzanark-fit) is still separate.*
 
 ## Two outfits, one Ink rig
 

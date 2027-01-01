@@ -2,14 +2,16 @@ export const inkCuffs = 'zanark-ink-cuffs';
 export const inkFinal = 'zanark-ink-final';
 export const afterHours = 'zanark-ink-after-hours';
 export const parkside = 'zanark-ink-parkside';
+export const detailedInk = 'trickroommodelzanark-ink-outline';
 const inkSource = 'trickroommodelzanark-chibi-ink';
 const ink = new Map([
+  [detailedInk, ['TrickRoomModelZanark / Ink Outline', 'Full-size / black hair and graphite']],
   [parkside, ['Zanark / Ink Parkside', 'Open overshirt / olive cargos']],
   [afterHours, ['Zanark / Ink After Hours', 'Layered tee / black cargos']],
   [inkFinal, ['Zanark / Ink Final', 'Black hair / open cuffs']],
   [inkCuffs, ['Zanark / Ink Cuffs', 'Open cuffs / curved blink']],
 ]);
-const order = [parkside, afterHours, inkFinal, 'trickroommodelzanark-fit', inkCuffs, 'trickroommodelzanark-chibi-fit', 'chibi-cat-fit'];
+const order = [parkside, afterHours, inkFinal, 'trickroommodelzanark-fit', detailedInk, inkCuffs, 'trickroommodelzanark-chibi-fit', 'chibi-cat-fit'];
 
 const originals = [
   ['urban-beat', 'urban-avatar', 'Urban Beat', 'urban-avatar/Urban-Beat-Avatar-rigged', 'urban-beat-avatar'],
@@ -40,7 +42,8 @@ export function createShelf(files) {
   const fitted = files.filter((file) => file.edition === 'joint-fit' && file.path.endsWith('.glb')).map((file) => {
     const filename = file.path.split('/').at(-1).slice(0, -4);
     const key = filename.toLowerCase();
-    const source = ink.has(key) || file.study ? inkSource : key.slice(0, -4);
+    const source = key === detailedInk ? 'trickroommodelzanark'
+      : ink.has(key) || file.study ? inkSource : key.slice(0, -4);
     const original = originals.find((asset) => asset.key === source);
     if (!original) throw new Error(`Unknown fitted model: ${filename}`);
     const [name, detail] = ink.get(key) ?? [file.study?.name ?? `${original.name} / Fit`, file.study?.detail];

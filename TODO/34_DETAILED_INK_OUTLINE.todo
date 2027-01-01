@@ -1,0 +1,41 @@
+34 Detailed Zanark in Ink
+Status: IN_PROGRESS
+Milestone: Keep the full-size TrickRoomModelZanark and add the Ink crayon finish on a copy.
+Dependencies: 25_TRICKROOM_MODEL_ZANARK.todo, 29_CHARACTER_JOINT_FIT.todo, 32_GITHUB_PAGES.todo
+Workstream-ID: modelroom-34
+Issue: https://github.com/Zanark/ModelRoom/issues/32
+Project: https://github.com/users/Zanark/projects/11
+Purpose:
+Give the fitted, detailed, mouthless character rough crayon contours
+and black hair with drawn lock outlines. Keep its proportions, outfit,
+face and rig without painting grain over every fill.
+Tasks:
+- [x] Author skinned silhouettes, black hair with lock sketches, and garment seams.
+- [x] Check the actual contour, original surfaces, both arms and facial inputs.
+- [x] Install the separate GLB, editable master and preview.
+- [x] Verify local shelf pairing, stage download and animated reimport.
+- [ ] Verify the live public gallery and its neutral stage download.
+Acceptance criteria:
+The bold uneven lines follow the character under orbit and motion.
+The black hair has visible internal crayon marks, not only an outer rim.
+The hoodie keeps its charcoal fill with graphite on the edges and seams.
+The detailed source and the earlier Ink variants remain unchanged.
+The finish travels with the model, not only the viewer. No private assets
+or authoring references are published.
+Completion evidence:
+The separate neutral GLB, packed Blender master and preview are installed.
+The original skin, 18 shape bindings and seven embedded images match. The
+neutral GLB fits the native stage budget; the six-clip download reopens in
+the browser under 64 MiB. Local and hosted verification are recorded in
+docs/VERIFICATION.md. Appearance approval is not inferred.
+Completion log:
+- 2027-01-01: Selected the fitted full-detail TrickRoomModelZanark, not a
+  chibi, Retro or Mouth edition.
+- 2027-01-01: The owner confirmed black hair and crayon sketch lines
+  inside the silhouette, following the individual locks.
+- 2027-01-01: Keep the sweatshirt fill quiet. The crayon belongs on its
+  edges and purposeful seams, not as scattered marks on the cloth.
+- 2027-01-01: Kept the original cloth and built a rounded outline carrier.
+  Split projected pencil ribbons at gaps between locks. A visually clean
+  cut failed the stage sample limit and the 64 MiB browser reimport limit.
+  Simplified only the extra garment and shoe outlines, not the fitted model.

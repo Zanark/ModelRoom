@@ -53,7 +53,11 @@ export async function importGLB(buffer, { motionOnly = false } = {}) {
     gltf.scene.animations = gltf.animations;
     const validationCopy = cloneAsset(gltf.scene).root;
     disposeSkeletons(validationCopy);
-    gltf.scene.traverse((node) => { if (node.isMesh) { node.castShadow = true; node.receiveShadow = true; } });
+    gltf.scene.traverse((node) => {
+      if (!node.isMesh) return;
+      const shade = node.userData.inkStroke !== true;
+      node.castShadow = node.receiveShadow = shade;
+    });
     return gltf.scene;
   } catch (error) {
     disposeModel(gltf.scene);

@@ -331,6 +331,13 @@
       "sha256": "bc6c317da6eabca13763c8ad747a3503bd3039b97f44ec9421eee5a237c656dd"
     },
     {
+      "path": "shelf-previews/trickroommodelzanark-ink-outline.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 4558,
+      "sha256": "8937a05e8fe659561974ed8ef02ba56863cd7d76df0bb17322f3b1cb29e9757d"
+    },
+    {
       "path": "shelf-previews/trickroommodelzanark-mouth-fit.png",
       "edition": "preview",
       "shelf": true,
@@ -938,6 +945,20 @@
       "shelf": true,
       "bytes": 33719948,
       "sha256": "5b9a1fe5dce77c51f08459a88a8e40ecc9f7aa7076e4e1fe9aea73153208a693"
+    },
+    {
+      "path": "zanark-ink-outline/TrickRoomModelZanark-Ink-Outline.blend",
+      "edition": "joint-fit",
+      "shelf": false,
+      "bytes": 111729087,
+      "sha256": "929aa594b802e8d02222c3e7744e797e6b0f4309fdde7c6241ca2bce34db5062"
+    },
+    {
+      "path": "zanark-ink-outline/TrickRoomModelZanark-Ink-Outline.glb",
+      "edition": "joint-fit",
+      "shelf": true,
+      "bytes": 57716728,
+      "sha256": "920ef45cc08d97a9d782f0f7003d583ae7e7b06aed4663faf6587e0c3549ae91"
     },
     {
       "path": "zanark-ink-parkside/Zanark-Ink-Parkside.blend",

@@ -1,5 +1,46 @@
 # Verification record
 
+## Detailed Ink Outline - 2027-01-01
+
+The [separate full-size edition](../models/zanark-ink-outline) has
+676,821 triangles across 27 surfaces, an embedded crayon atlas and the
+same 22-joint mouthless rig as the ordinary detailed fit. The neutral
+GLB is 57,716,728 bytes with SHA-256
+`920ef45cc08d97a9d782f0f7003d583ae7e7b06aed4663faf6587e0c3549ae91`.
+Khronos reported no errors and 27 parented-skin warnings. Both the
+authoring and public copies reopened in Blender 4.5.14 LTS with 27
+weighted surfaces, 18 shape bindings and eight packed images.
+
+The 89 original vertex arrays and 515,461 original triangles matched,
+including as prefixes of the extended cargo surface. All 36 dense or
+sparsely encoded morph attribute arrays, seven original PNGs, joint
+hierarchy and inverse binds matched. The hair fill and cargo facing
+are intentional material differences. The graphical Godot 4.5.1 stage
+exercised 32 scripted observations, 12 facial channels and 33 time samples
+of the jogger check. The pose reader's 32 observations matched the donor
+exactly. Changing the outline did not change those motion inputs.
+
+The early outer shell stippled the hoodie. A separate rounded shell
+kept those marks out of the cloth fill, and depth checks removed an
+occasional stroke bridging two locks. Front, rear, side/knee, wave and
+closed-blink views checked the final copy. The first visually clean file
+still exceeded TrickRoom's six-million-accessor-element cap and produced
+a 68,573,256-byte animated export that could not be reimported. Coarsening
+only the new garment and shoe outlines lowered the neutral stage to
+5,897,320 accessor samples. The actual six-clip browser download was
+64,364,280 bytes; it reimported under the unchanged 64 MiB limit, kept
+the embedded graphite surface, and moved again. No camera or user
+appearance approval is implied.
+
+The Edge stage case matched raw rotations, all facial weights and
+the native cloth bind samples. At fixed front and rear cameras,
+removing just the hair ribbons changed interior locks. Adding the hoodie
+shell and seams changed its boundary but not the two sampled fill patches.
+The first cold development test started its model-title deadline during
+viewer startup, before the final GLB request. The test now waits for
+viewport readiness first, without changing the model load deadline.
+The ordinary fitted pair remained selectable and retained separate edits.
+
 ## Ink Parkside - 2027-01-01
 
 The [new outfit](https://zanark.github.io/ModelRoom/#zanark-ink-parkside)

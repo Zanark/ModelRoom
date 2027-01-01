@@ -10,7 +10,7 @@ import { createLightingUI } from './lighting-ui.js';
 import { createGeometryUI } from './geometry-ui.js';
 import { downloadBlob, exportGLB, importGLB, inspectModel, disposeModel, MAX_GLB_BYTES } from './model-io.js';
 import { packageUnityGLB, unityFilename } from './unity-export.js';
-import { afterHours, inkCuffs, inkFinal, parkside } from './shelf.js';
+import { afterHours, detailedInk, inkCuffs, inkFinal, parkside } from './shelf.js';
 import { originals, fitted, gallery } from './local-shelf.js';
 
 const $ = (id) => document.getElementById(id);
@@ -262,7 +262,9 @@ function loadLocalModel(entry) {
   if (entry.source) lastFit.set(entry.source, fitted.find((asset) => asset.key === entry.installed));
   model = null; filename = entry.filename;
   $('model-title').textContent = entry.name; $('document-name').textContent = filename;
-  $('model-description').textContent = entry.description ?? (entry.installed === parkside
+  $('model-description').textContent = entry.description ?? (entry.installed === detailedInk
+    ? 'Full-size fitted Zanark with black hair, crayon lines along the locks, and a clean charcoal hoodie with pencilled edges and seams. Same outfit, face and fitted rig.'
+    : entry.installed === parkside
     ? 'An open black overshirt with a pointed collar, two flap pockets and graphite buttons. A tucked white tee, olive cargos and white sneakers complete the outfit.'
     : entry.installed === afterHours
     ? 'A charcoal drop-shoulder tee over a white long sleeve, black cargo trousers and white low-tops. Turn to the side to see the two sleeve openings.'

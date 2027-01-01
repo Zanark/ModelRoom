@@ -60,6 +60,29 @@ The shirt has an actual opening and separate collar, pocket and button
 meshes. Hide the white tee in Blender to inspect the inside of the shirt.
 The earlier command without `--parkside` still builds After Hours.
 
+[Detailed Ink Outline](../models/zanark-ink-outline) starts from the exact
+`TrickRoomModelZanark-Fit.glb`. The original hoodie is still PBR. Its
+reversed outline shell, marked seams and the projected strokes on the
+black hair are editable skinned geometry with embedded pigment, not a
+viewport effect. The cargo outline shares the original cargo primitive
+so the optional step-test cloth motion also moves its edge. Name the
+different carriers when editing instead of replacing all charcoal materials.
+In glTF coordinates the bind model spans about 1.480 x 1.979 x 0.611 m
+(X/Y/Z), with the root between the shoes on the floor. The added meshes
+use the detailed fit's 22-joint hierarchy, not another armature.
+To regenerate these two files in fresh local directories:
+
+```powershell
+python -B scripts\author-detailed-ink.py --output .local\outline-new
+& .local\zanark-bpy\Scripts\python.exe -B scripts\save-joint-fit-masters.py --folder .local\outline-new --output .local\outline-master-new
+```
+
+The authoring command uses NumPy, SciPy, Pillow and standalone Blender
+4.5.14 for the hoodie shell. It checks the source hash and the stage's
+six-million-accessor-element limit before writing the GLB. The ordinary
+animated download is a separate file with a separate 64 MiB limit on
+reimport; check both outputs if you change the carriers.
+
 To rebuild the first 17 in **new** local folders, use the installed neutral files,
 the unchanged Ink master, the prepared standalone Blender 4.5.14 `bpy`
 environment and Python with NumPy, SciPy and Pillow. The cuff cutting
