@@ -1,0 +1,34 @@
+<dialog id="gallery" aria-labelledby="collection-heading">
+  <div class="collection">
+    <header class="collection-bar">
+      <span class="brand"><img src="./logo.svg" width="35" height="35" alt=""><span>model<span class="brand-light">room</span></span></span>
+      <button type="button" class="icon-button" id="collection-theme" aria-label="Switch theme">
+        <span aria-hidden="true" class="sun">&#9728;</span><span aria-hidden="true" class="moon">&#9789;</span>
+      </button>
+      <button type="button" id="collection-close">Workbench <span aria-hidden="true">&#8599;</span></button>
+    </header>
+    <section class="feature" aria-labelledby="feature-name">
+      <div class="feature-text">
+        <span class="feature-label">ZANARK &nbsp; / &nbsp; INK SERIES</span>
+        <h2 id="feature-name">After Hours<span>.</span></h2>
+        <p>Charcoal over white. Black cargos, bright low-tops and a hand-drawn edge.</p>
+        <button type="button" id="feature-open">View in 3D <span aria-hidden="true">&#8599;</span></button>
+      </div>
+      <div class="feature-portrait">
+        <span class="feature-star" aria-hidden="true">&#10022;</span>
+        <img id="feature-model" alt="Black-haired Ink in a charcoal tee over white sleeves, waving.">
+      </div>
+    </section>
+    <section class="collection-tools">
+      <div class="collection-heading">
+        <h2 id="collection-heading">Model library</h2>
+        <span id="collection-count" role="status"></span>
+        <input type="search" id="collection-search" placeholder="Search models" aria-label="Search models" autocomplete="off">
+      </div>
+      <div id="collection-filter" role="group" aria-label="Filter models"></div>
+    </section>
+    <div id="collection-grid"></div>
+    <p id="collection-empty" hidden>No matching models. Try a different name or category.</p>
+    <footer>Only the model you open is loaded in 3D. Edits stay in this tab. Download your work before reloading.</footer>
+  </div>
+</dialog>

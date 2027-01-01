@@ -10,7 +10,10 @@ accounts, executable model uploads or runtime CDN dependencies.
 The current request authorizes implementation, local hosting, documentation,
 TODO/issue/Project tracking and an owned context refresh. On 2026-11-08 the user
 explicitly requested committing and pushing the working foundation before
-rigging changes. No public-site deployment was requested. Preserve unrelated work. Do not modify
+rigging changes. On 2027-01-01 the user requested the public model library
+and GitHub Actions deployment. Only `npm run build:pages` and the reviewed
+public catalog are for Pages. Never upload `.local` or the ordinary build.
+Preserve unrelated work. Do not modify
 BowserBoy or its private store; it is a read-only methodology reference.
 
 ## Stack and model contract

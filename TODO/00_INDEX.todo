@@ -71,6 +71,10 @@ procedural fits, adjusted gestures and native replays, seated hip pivots,
 curved chibi blinks and open Ink cuffs with a new headset palette. Issue26.
 30_INK_FINAL.todo - DONE: black hair on a new copy of the fixed Ink Cuffs
 edition. Both earlier Ink models and their links are unchanged. Issue28.
+31_INK_AFTER_HOURS.todo - DONE: charcoal and white layers, black
+cargos and white sneakers on a separate Ink character. Issue29.
+32_GITHUB_PAGES.todo - IN_PROGRESS: static, on-demand catalog and model
+viewer deployed by GitHub Actions. Issue30.
 
 Each workstream retains Status, Milestone, Dependencies, Purpose, Tasks,
 Acceptance criteria, Completion evidence and Completion log.

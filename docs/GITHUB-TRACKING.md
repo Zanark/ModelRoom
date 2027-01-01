@@ -1,5 +1,34 @@
 # Workstream tracking
 
+Workstream 31 uses [issue 29](https://github.com/Zanark/ModelRoom/issues/29)
+for Ink After Hours. Workstream 32 uses
+[issue 30](https://github.com/Zanark/ModelRoom/issues/30) for the public site.
+Both reuse the existing Model Room Project 11.
+
+## GitHub Pages
+
+The [Pages workflow](../.github/workflows/pages.yml) publishes
+<https://zanark.github.io/ModelRoom/> on relevant pushes to `main` and
+supports manual runs on `main` only. No pull-request code, personal token,
+Project synchronization or repository writes are involved. The build job
+has read-only contents access and does not persist checkout credentials.
+It pulls only the public GLBs, checks the repo, builds the catalog and
+opens the result in Chrome under `/ModelRoom/`. Only `dist/pages` is
+uploaded. The separate `github-pages` environment job needs Pages write
+and OIDC token issuance, using GitHub's job credentials. Releases serialize
+without canceling the active deployment.
+
+For a local rehearsal, fetch `models/**/*.glb` with Git LFS, run `npm ci`,
+`npm run build:pages` and `npm run test:pages`. Add `-- --all` to the last
+command to open every GLB sequentially. The public build does not run the
+local shelf restore. A missing payload, failed check or oversized site
+blocks upload. Fix the source or retry a confirmed transient failure
+against the same revision. Never upload the checkout, `dist` as a whole,
+or a fallback site. Compare the successful run's `headSha` with
+`library.json` on the site, not a later documentation-only commit.
+
+## Earlier workstreams
+
 Workstream 23 uses [issue 27](https://github.com/Zanark/ModelRoom/issues/27)
 for the current-release archive, cleanup and animated README. The January 1
 retention choice supersedes historical publication. Workstream 30 uses
@@ -92,7 +121,7 @@ Index00 and perpetual ledger02 are excluded. All eight required fields remain.
 ## This repository's adoption
 
 - Repository: public `Zanark/ModelRoom`; mirror only public-safe workstream text.
-- TODO directory: `TODO`; finite workstreams 01 and 03-30, excluding index 00
+- TODO directory: `TODO`; finite workstreams 01 and 03-32, excluding index 00
   and ledger 02. Workstream 21 remains separately unsettled.
 - Actual issues: foundation [#1](https://github.com/Zanark/ModelRoom/issues/1),
   rigging [#2](https://github.com/Zanark/ModelRoom/issues/2), local shelf/shared
@@ -124,8 +153,10 @@ Index00 and perpetual ledger02 are excluded. All eight required fields remain.
   chibi shelf [#24](https://github.com/Zanark/ModelRoom/issues/24),
   Zanark Signature [#25](https://github.com/Zanark/ModelRoom/issues/25),
   joint fit [#26](https://github.com/Zanark/ModelRoom/issues/26),
-  publication [#27](https://github.com/Zanark/ModelRoom/issues/27)
-  and Ink Final [#28](https://github.com/Zanark/ModelRoom/issues/28).
+  publication [#27](https://github.com/Zanark/ModelRoom/issues/27),
+  Ink Final [#28](https://github.com/Zanark/ModelRoom/issues/28),
+  After Hours [#29](https://github.com/Zanark/ModelRoom/issues/29)
+  and the static site [#30](https://github.com/Zanark/ModelRoom/issues/30).
   Reference likeness remains in progress despite completed rig/export checks;
   the supplied-mesh finish and subsequent rig/paint repair are separate
   completed workstreams.
@@ -137,8 +168,8 @@ Index00 and perpetual ledger02 are excluded. All eight required fields remain.
   requires explicit mapping, not substring inference.
 - Local TODOs own managed descriptions/lifecycle. Human body text outside the
   managed section and all issue comments are preserved.
-- Trigger: explicit documented manual updates during work; no scheduler,
-  Actions workflow or automatic/two-way sync daemon.
+- Tracking trigger: explicit manual updates during work. The Pages workflow
+  does not synchronize issues or write backlinks.
 - Backlinks are local source changes; they are not automatically committed.
 - Retained last verified remote lifecycle/status/managed-content digest:
   `TODO/github-sync-state.json` after successful readback.

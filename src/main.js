@@ -10,6 +10,8 @@ import { createLightingUI } from './lighting-ui.js';
 import { createGeometryUI } from './geometry-ui.js';
 import { downloadBlob, exportGLB, importGLB, inspectModel, disposeModel, MAX_GLB_BYTES } from './model-io.js';
 import { packageUnityGLB, unityFilename } from './unity-export.js';
+import { afterHours, inkCuffs, inkFinal } from './shelf.js';
+import { originals, fitted, gallery } from './local-shelf.js';
 
 const $ = (id) => document.getElementById(id);
 let viewer;
@@ -26,108 +28,11 @@ let noticeTimer;
 const references = [];
 const localModels = [];
 let localModelId = 0;
-const urbanAvatarUrl = Object.values(import.meta.glob('/.local/urban-avatar/Urban-Beat-Avatar-rigged.glb', {
-  eager: true, query: '?url', import: 'default',
-}))[0];
-const urbanStudioUrl = Object.values(import.meta.glob('/.local/urban-avatar/Urban-Beat-Studio.glb', {
-  eager: true, query: '?url', import: 'default',
-}))[0];
-const urbanAssemblyUrl = Object.values(import.meta.glob('/.local/urban-assembly/Urban-Beat-Assembled.glb', {
-  eager: true, query: '?url', import: 'default',
-}))[0];
-const urbanUpdatedHoodieUrl = Object.values(import.meta.glob('/.local/urban-assembly-updated-hoodie/Urban-Beat-Updated-Hoodie.glb', {
-  eager: true, query: '?url', import: 'default',
-}))[0];
-const urbanSuppliedHeadphonesUrl = Object.values(import.meta.glob('/.local/urban-supplied-headphones/Urban-Beat-Supplied-Headphones.glb', {
-  eager: true, query: '?url', import: 'default',
-}))[0];
-const urbanNeckClearanceUrl = Object.values(import.meta.glob('/.local/urban-neck-clearance/Urban-Beat-Neck-Clearance.glb', {
-  eager: true, query: '?url', import: 'default',
-}))[0];
-const urbanPS1Url = Object.values(import.meta.glob('/.local/urban-ps1/Urban-Beat-PS1.glb', {
-  eager: true, query: '?url', import: 'default',
-}))[0];
-const trickRoomDemoUrl = Object.values(import.meta.glob('/.local/urban-neck-trickroom/Urban-Beat-Neck-Clearance.glb', {
-  eager: true, query: '?url', import: 'default',
-}))[0];
-const urbanExpressionsUrl = Object.values(import.meta.glob('/.local/urban-neck-expressions/Urban-Beat-Expressions.glb', {
-  eager: true, query: '?url', import: 'default',
-}))[0];
-const stageModels = import.meta.glob([
-  '/.local/zanark-signature/Zanark-Signature.glb',
-  '/.local/trickroom-zanark/TrickRoomModelZanark.glb',
-  '/.local/trickroom-zanark/TrickRoomModelZanark-Mouth.glb',
-  '/.local/trickroom-zanark-retro/TrickRoomModelZanark-Retro.glb',
-  '/.local/trickroom-zanark-retro/TrickRoomModelZanark-Retro-Mouth.glb',
-  '/.local/chibi-cat/Chibi-Cat.glb',
-  '/.local/trickroom-zanark-chibi/TrickRoomModelZanark-Chibi.glb',
-  '/.local/trickroom-zanark-chibi-ink/TrickRoomModelZanark-Chibi-Ink.glb',
-], { eager: true, query: '?url', import: 'default' });
-const shelfPreviews = import.meta.glob('/.local/shelf-previews/*.png', {
-  eager: true, query: '?url', import: 'default',
-});
 const boxPreviewUrl = Object.values(import.meta.glob('/docs/images/box-shelf.png', {
   eager: true, query: '?url', import: 'default',
 }))[0];
-const originals = [
-  { key: 'urban-beat', url: urbanAvatarUrl, button: 'urban-avatar-model', name: 'Urban Beat', filename: 'urban-beat-avatar' },
-  { key: 'urban-beat-studio', url: urbanStudioUrl, button: 'urban-studio-model', name: 'Urban Beat / Studio', filename: 'urban-beat-studio' },
-  { key: 'urban-beat-assembled', url: urbanAssemblyUrl, button: 'urban-assembly-model', name: 'Urban Beat / Assembled', filename: 'urban-beat-assembled' },
-  { key: 'urban-beat-updated-hoodie', url: urbanUpdatedHoodieUrl, button: 'urban-updated-hoodie-model', name: 'Urban Beat / Updated Hoodie', filename: 'urban-beat-updated-hoodie' },
-  { key: 'urban-beat-supplied-headphones', url: urbanSuppliedHeadphonesUrl, button: 'urban-supplied-headphones-model', name: 'Urban Beat / Supplied Headphones', filename: 'urban-beat-supplied-headphones' },
-  { key: 'urban-beat-neck-clearance', url: urbanNeckClearanceUrl, button: 'urban-neck-clearance-model', name: 'Urban Beat / Neck Clearance', filename: 'urban-beat-neck-clearance' },
-  { key: 'urban-beat-ps1', url: urbanPS1Url, button: 'urban-ps1-model', name: 'Urban Beat / PS1', filename: 'urban-beat-ps1' },
-  { key: 'trickroom-demomodelroom', url: trickRoomDemoUrl, button: 'trickroom-demo-model', name: 'TrickRoom-DemoModelRoom', filename: 'TrickRoom-DemoModelRoom' },
-  { key: 'urban-beat-expressions', url: urbanExpressionsUrl, button: 'urban-expressions-model', name: 'Urban Beat / Expressions', filename: 'urban-beat-expressions' },
-  { key: 'zanark-signature', name: 'Zanark / Signature', filename: 'Zanark-Signature', button: 'zanark-signature-model',
-    url: stageModels['/.local/zanark-signature/Zanark-Signature.glb'], stage: true },
-  { key: 'chibi-cat', name: 'Chibi Cat', filename: 'Chibi-Cat', button: 'chibi-cat-model',
-    url: stageModels['/.local/chibi-cat/Chibi-Cat.glb'], stage: true },
-  ...['', '-Mouth', '-Retro', '-Retro-Mouth', '-Chibi', '-Chibi-Ink'].map((suffix) => {
-    const name = `TrickRoomModelZanark${suffix}`;
-    const folder = `trickroom-zanark${suffix.replace('-Mouth', '').toLowerCase()}`;
-    const url = stageModels[`/.local/${folder}/${name}.glb`];
-    return { key: name.toLowerCase(), url, button: `trickroom-zanark${suffix.toLowerCase()}-model`,
-      name, filename: name, stage: true };
-  }),
-];
-
-const fitFiles = import.meta.glob([
-  '/.local/joint-fit/TrickRoomModelZanark-Fit.glb',
-  '/.local/joint-fit/TrickRoomModelZanark-Mouth-Fit.glb',
-  '/.local/joint-fit/TrickRoomModelZanark-Retro-Fit.glb',
-  '/.local/joint-fit/TrickRoomModelZanark-Retro-Mouth-Fit.glb',
-  '/.local/joint-fit/Zanark-Ink-Cuffs.glb',
-  '/.local/zanark-ink-final/Zanark-Ink-Final.glb',
-  '/.local/joint-fit/TrickRoomModelZanark-Chibi-Fit.glb',
-  '/.local/joint-fit/Chibi-Cat-Fit.glb',
-  '/.local/joint-fit/Zanark-Signature-Fit.glb',
-  '/.local/joint-fit/TrickRoom-DemoModelRoom-Fit.glb',
-  '/.local/joint-fit/Urban-Beat-Expressions-Fit.glb',
-  '/.local/joint-fit/Urban-Beat-Neck-Clearance-Fit.glb',
-  '/.local/joint-fit/Urban-Beat-Supplied-Headphones-Fit.glb',
-  '/.local/joint-fit/Urban-Beat-Updated-Hoodie-Fit.glb',
-  '/.local/joint-fit/Urban-Beat-Assembled-Fit.glb',
-  '/.local/joint-fit/Urban-Beat-PS1-Fit.glb',
-  '/.local/joint-fit/Urban-Beat-Studio-Fit.glb',
-  '/.local/joint-fit/Urban-Beat-Fit.glb',
-], { eager: true, query: '?url', import: 'default' });
-const inkCuffs = 'zanark-ink-cuffs';
-const inkFinal = 'zanark-ink-final';
-const inkEditions = new Map([[inkFinal, 'Zanark / Ink Final'], [inkCuffs, 'Zanark / Ink Cuffs']]);
-const fitOrder = [inkFinal, 'trickroommodelzanark-fit', inkCuffs, 'trickroommodelzanark-chibi-fit', 'chibi-cat-fit'];
-const fitted = Object.entries(fitFiles).map(([path, url]) => {
-  const filename = path.split('/').at(-1).slice(0, -4);
-  const key = filename.toLowerCase();
-  const source = inkEditions.has(key) ? 'trickroommodelzanark-chibi-ink' : key.slice(0, -4);
-  const original = originals.find((asset) => asset.key === source);
-  const name = inkEditions.get(key) ?? `${original.name} / Fit`;
-  return { key, name, filename, source, url, button: `${key}-model`, stage: original.stage };
-}).sort((a, b) => {
-  const rank = ({ key }) => fitOrder.includes(key) ? fitOrder.indexOf(key) : fitOrder.length;
-  return rank(a) - rank(b);
-});
 const installedModels = [...originals, ...fitted];
+const availableModels = [...installedModels, ...(gallery?.extras ?? [])];
 const lastFit = new Map();
 let fitShelf = false;
 
@@ -137,9 +42,9 @@ function prepareFits() {
     const original = originals.find(({ key }) => key === asset.source);
     const card = $(original.button).cloneNode(true);
     card.id = asset.button;
-    if (inkEditions.has(asset.key)) {
+    if (asset.detail) {
       card.querySelector('strong').textContent = asset.name;
-      card.querySelector('small').textContent = asset.key === inkFinal ? 'Black hair / open cuffs' : 'Open cuffs / curved blink';
+      card.querySelector('small').textContent = asset.detail;
     } else if (asset.key === 'trickroommodelzanark-fit') {
       card.querySelector('small').textContent = 'Joint fit / detailed';
     } else if (asset.key === 'trickroommodelzanark-chibi-fit') {
@@ -155,9 +60,10 @@ function switchShelf(fit) {
   const twin = fit ? lastFit.get(current) ?? fitted.find((asset) => asset.source === current)
     : originals.find((asset) => asset.key === fitted.find((copy) => copy.key === current)?.source);
   if (twin?.url) {
-    loadUrbanAvatar(twin).catch(report);
+    loadInstalledModel(twin).catch(report);
     return;
   }
+  gallery?.stop();
   importSequence++;
   fitShelf = fit;
   renderShelf();
@@ -183,18 +89,18 @@ function renderShelf() {
   setPressed($('shelf-fit'), fitShelf);
   for (const asset of installedModels) {
     const image = $(asset.button).querySelector('.shelf-preview');
-    const preview = shelfPreviews[`/.local/shelf-previews/${asset.key}.png`];
+    const preview = asset.preview;
     image.hidden = !preview;
     if (preview && Boolean(asset.source) === fitShelf) image.src = preview;
-    const selected = localModels.some((entry) => entry.installed === asset.key && viewer.root === entry.root);
+    const selected = localModels.find((entry) => entry.installed === asset.key && viewer.root === entry.root);
     if (selected && asset.stage) {
       $('export-stage').hidden = false;
-      $('export-stage').href = asset.url;
+      $('export-stage').href = selected.stageUrl ?? asset.url;
       $('export-stage').download = `${asset.filename}.glb`;
     }
     $(asset.button).hidden = !asset.url || Boolean(asset.source) !== fitShelf;
-    $(asset.button).classList.toggle('active', selected);
-    setPressed($(asset.button), selected);
+    $(asset.button).classList.toggle('active', Boolean(selected));
+    setPressed($(asset.button), Boolean(selected));
   }
   const boxImage = document.querySelector('[data-preset="kraft"] .shelf-preview');
   boxImage.hidden = !boxPreviewUrl;
@@ -273,6 +179,7 @@ function syncRecipeControls() {
   $('paper-color').value = currentRecipe.color;
 }
 function loadBox(recipe, fit = true) {
+  gallery?.stop();
   importSequence++;
   const next = createBox(recipe, createPaperTextures());
   const oldCamera = viewer.camera.position.clone();
@@ -355,7 +262,9 @@ function loadLocalModel(entry) {
   if (entry.source) lastFit.set(entry.source, fitted.find((asset) => asset.key === entry.installed));
   model = null; filename = entry.filename;
   $('model-title').textContent = entry.name; $('document-name').textContent = filename;
-  $('model-description').textContent = entry.installed === inkFinal
+  $('model-description').textContent = entry.description ?? (entry.installed === afterHours
+    ? 'A charcoal drop-shoulder tee over a white long sleeve, black cargo trousers and white low-tops. Turn to the side to see the two sleeve openings.'
+    : entry.installed === inkFinal
     ? 'Ink Cuffs with jet-black hair and charcoal crayon strokes. The warm headset, curved blink and folded sleeve openings are unchanged.'
     : entry.installed === inkCuffs
     ? 'A separate Ink copy with hollow folded cuffs, ivory and charcoal headphones and curved closed eyes. Try the wave and the blink in TrickRoom.'
@@ -381,51 +290,70 @@ function loadLocalModel(entry) {
     ? 'A separate reference-led finish: cleaner planar facets, baked cotton and canvas weave, suede grain, ivory shells and portable normal/roughness maps. Original body rig and T-pose; not an exact reference reconstruction.'
     : entry.installed
     ? 'Your supplied avatar with a weighted 22-bone humanoid rig and corrected embedded 4K colors. Starts in its original T-pose; choose an Ari motion or edit a joint.'
-    : 'Your local model. Switch away and back without losing edits or clips. Download a GLB to keep your work after reloading.';
-  $('material-tag').textContent = entry.installed ? 'RIGGED GLB' : 'LOCAL GLB';
-  $('ready-badge').textContent = entry.installed ? 'Ready to pose' : 'Local model ready';
-  $('origin-tag').textContent = entry.source ? 'JOINT FIT' : entry.installed ? 'LOCAL ASSET' : 'IMPORTED';
+    : 'Your local model. Switch away and back without losing edits or clips. Download a GLB to keep your work after reloading.');
+  $('material-tag').textContent = entry.installed ? (entry.rig ? 'RIGGED GLB' : 'GLB') : 'LOCAL GLB';
+  $('ready-badge').textContent = entry.installed ? (entry.rig ? 'Ready to pose' : 'Ready to explore') : 'Local model ready';
+  $('origin-tag').textContent = entry.source ? 'JOINT FIT' : entry.installed ? (gallery ? 'LIBRARY' : 'LOCAL ASSET') : 'IMPORTED';
   $('box-controls').hidden = true; $('export-recipe').disabled = true;
   $('model-caption').textContent = 'Your model. Your next possibility.';
   document.querySelectorAll('[data-preset]').forEach((button) => { setPressed(button, false); button.classList.remove('active'); });
-  renderParts(entry.parts); rigUI.install({ restore, imported: true }); syncStats(); viewer.fit('iso');
-  if (entry.stage || entry.source) { viewer.fit('front'); $('view-name').textContent = '/ FRONT VIEW'; }
+  renderParts(entry.parts);
+  rigUI.install({ restore, imported: true });
+  if (gallery && entry.stage && !restore) rigUI.enterRehearsal();
+  syncStats();
+  const front = entry.stage || entry.source;
+  viewer.fit(front ? 'front' : 'iso');
+  if (front) $('view-name').textContent = '/ FRONT VIEW';
   viewer.setWireframe($('wireframe').getAttribute('aria-pressed') === 'true');
   history.replaceState(null, '', location.pathname + location.search + (entry.installed ? `#${entry.installed}` : ''));
   renderShelf();
 }
 
-async function loadUrbanAvatar(asset = installedModels[0]) {
+async function loadInstalledModel(asset) {
   const existing = localModels.find((entry) => entry.installed === asset.key);
-  if (existing) { loadLocalModel(existing); return; }
-  if (!asset.url) throw new Error(`The private ${asset.name} avatar is not installed in this checkout.`);
+  if (existing) { gallery?.stop(); loadLocalModel(existing); return; }
+  if (!asset.url) throw new Error(`${asset.name} is not installed in this checkout.`);
   const sequence = ++importSequence;
-  const button = $(asset.button);
-  button.disabled = true; button.setAttribute('aria-busy', 'true');
+  const signal = gallery?.start(asset);
+  const button = asset.button && $(asset.button);
+  button?.setAttribute('disabled', '');
+  button?.setAttribute('aria-busy', 'true');
   try {
-    const response = await fetch(asset.url);
+    const response = await fetch(asset.url, { signal });
     if (!response.ok) throw new Error(`Could not open ${asset.name} (${response.status}).`);
-    const root = await importGLB(await response.arrayBuffer());
+    const buffer = await (gallery ? gallery.read(response, asset, signal) : response.arrayBuffer());
+    if (sequence !== importSequence) return;
+    const root = await importGLB(buffer);
     if (sequence !== importSequence) { disposeModel(root); return; }
     const parts = [];
     root.traverse((node) => { if (node.isMesh) parts.push(node); });
     const entry = {
       id: ++localModelId, name: asset.name, root, parts, rig: null,
       filename: asset.filename, installed: asset.key, stage: asset.stage, source: asset.source,
+      description: asset.study?.description ?? asset.description,
     };
     try { loadLocalModel(entry); }
     catch (error) { if (viewer.root !== root) disposeModel(root); throw error; }
+    // Pages stores compressed bytes. The stage button must always deliver
+    // the unedited GLB, even after a paint, pose or geometry edit.
+    if (gallery && asset.stage) entry.stageUrl = URL.createObjectURL(new Blob([buffer], { type: 'model/gltf-binary' }));
     localModels.push(entry); renderShelf();
+  } catch (error) {
+    if (!signal?.aborted) throw error;
   } finally {
-    button.disabled = false; button.removeAttribute('aria-busy');
+    gallery?.stop(signal);
+    button?.removeAttribute('disabled');
+    button?.removeAttribute('aria-busy');
   }
 }
 
 function bindUI() {
   prepareFits();
+  const select = (asset) => loadInstalledModel(asset).catch(report);
+  gallery?.mount(select);
   $('shelf-original').addEventListener('click', () => switchShelf(false));
   $('shelf-fit').addEventListener('click', () => switchShelf(true));
-  for (const asset of installedModels) $(asset.button).addEventListener('click', () => { loadUrbanAvatar(asset).catch(report); });
+  for (const asset of installedModels) $(asset.button).addEventListener('click', () => select(asset));
   document.querySelectorAll('[data-preset]').forEach((button) => button.addEventListener('click', () => {
     importSequence++;
     loadBox(defaultRecipe(button.dataset.preset));
@@ -525,6 +453,7 @@ function bindUI() {
     const files = [...event.target.files];
     event.target.value = '';
     if (!files.length) return;
+    gallery?.stop();
     let sequence = ++importSequence;
     let opened = 0;
     const failures = [];
@@ -633,16 +562,21 @@ try {
     $('export-recipe').disabled = !model || geometryUI.snapshot().edited;
   } });
   bindUI();
+  if (gallery) {
+    viewer.studio.setVisible(false);
+    viewer.grid.visible = false;
+    setPressed($('grid'), false);
+  }
   const legacyKey = location.hash.replace(/-fit$/, '');
   if (legacyKey === '#human') loadHuman('ari', legacyKey !== location.hash);
   else if (['#zanark-clean', '#zanark-bearded'].includes(legacyKey)) loadHuman(legacyKey.slice(8), legacyKey !== location.hash);
   else loadBox(currentRecipe);
-  const startupAsset = installedModels.find((asset) => (asset.stage ? location.hash.toLowerCase() : location.hash) === `#${asset.key}`)
-    ?? (!location.hash ? installedModels.find((asset) => asset.url && asset.key === 'urban-beat-neck-clearance')
+  const startupAsset = availableModels.find((asset) => (asset.stage ? location.hash.toLowerCase() : location.hash) === `#${asset.key}`)
+    ?? (!gallery && !location.hash ? installedModels.find((asset) => asset.url && asset.key === 'urban-beat-neck-clearance')
       ?? installedModels.find((asset) => asset.url && asset.key === 'urban-beat-supplied-headphones')
       ?? installedModels.find((asset) => asset.url && asset.key === 'urban-beat-updated-hoodie')
       ?? installedModels.find((asset) => asset.url && asset.key === 'urban-beat-assembled') : null);
-  if (startupAsset) loadUrbanAvatar(startupAsset).catch(report);
+  if (startupAsset) loadInstalledModel(startupAsset).catch(report);
   $('viewport-loading').remove();
   $('viewport').dataset.ready = 'true';
   window.modelRoom = Object.freeze({
@@ -676,12 +610,16 @@ try {
 }
 window.addEventListener('pagehide', (event) => {
   if (event.persisted) return;
+  gallery?.stop();
   rigUI?.leaveRehearsal();
   references.forEach((reference) => URL.revokeObjectURL(reference.url));
   paintUI?.dispose();
   geometryUI?.dispose();
   lightingUI?.dispose();
   rigUI?.dispose();
-  for (const entry of localModels) if (entry.root !== viewer?.root) { entry.rig?.dispose(); disposeModel(entry.root); }
+  for (const entry of localModels) {
+    if (entry.stageUrl) URL.revokeObjectURL(entry.stageUrl);
+    if (entry.root !== viewer?.root) { entry.rig?.dispose(); disposeModel(entry.root); }
+  }
   viewer?.dispose();
 });

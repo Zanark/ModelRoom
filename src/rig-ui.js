@@ -202,7 +202,7 @@ export function createRigUI(viewer, { report, notify, syncStats }) {
     if (single) $('trickroom-joint').value = preview.joint.uuid;
     update(true);
   }
-  $('trickroom-mode').addEventListener('click', () => attempt(() => {
+  function enterRehearsal() {
     if (viewer.rehearsal) return;
     const preview = new TrickRoomRehearsal(viewer.rig);
     viewer.rehearsal = preview;
@@ -249,7 +249,8 @@ export function createRigUI(viewer, { report, notify, syncStats }) {
     };
     modeUI(true);
     selectMotion();
-  }));
+  }
+  $('trickroom-mode').addEventListener('click', () => attempt(enterRehearsal));
   $('clip-mode').addEventListener('click', leaveRehearsal);
   $('trickroom-raw').addEventListener('change', () => attempt(() => {
     viewer.rehearsal.setRaw($('trickroom-raw').checked);
@@ -386,5 +387,5 @@ export function createRigUI(viewer, { report, notify, syncStats }) {
     const index = viewer.rig.addMotion(source, source.animations[Number($('motion-source-clip').value)]);
     viewer.rig.selectClip(index); viewer.fit(); notify('Motion transferred. Review it before export; this is not universal retargeting or foot IK.');
   }));
-  return { install, leaveRehearsal, dispose: () => { sourceSequence++; if (source) disposeModel(source); } };
+  return { install, enterRehearsal, leaveRehearsal, dispose: () => { sourceSequence++; if (source) disposeModel(source); } };
 }

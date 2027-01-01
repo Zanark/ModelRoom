@@ -316,7 +316,8 @@ for (const copy of fittedStages.filter(({ key }) => key.startsWith('zanark-ink-'
 }
 
 test('Ink Final has black hair on both sides and keeps the previous cuff copy selectable', async ({ page }) => {
-  test.skip([...fittedStages, ...stageEditions].some(({ key, file }) => key.includes('ink') && !existsSync(file)),
+  const inks = ['zanark-ink-cuffs', 'zanark-ink-final', 'trickroommodelzanark-chibi-ink'];
+  test.skip([...fittedStages, ...stageEditions].some(({ key, file }) => inks.includes(key) && !existsSync(file)),
     'The three Ink models are required.');
   test.setTimeout(120_000);
   await exposeViewer(page);
@@ -358,7 +359,7 @@ test('Ink Final has black hair on both sides and keeps the previous cuff copy se
     expect(count).toBeGreaterThan(1000);
     expect(ratio).toBeGreaterThan(.7);
   }
-  for (const key of ['zanark-ink-cuffs', 'zanark-ink-final']) {
+  for (const key of inks.slice(0, 2)) {
     const card = page.locator(`#${key}-model`);
     await card.click();
     await expect(card).toHaveAttribute('aria-pressed', 'true', { timeout: 45_000 });
@@ -366,6 +367,52 @@ test('Ink Final has black hair on both sides and keeps the previous cuff copy se
     await expect(page.locator('#trickroom-zanark-chibi-ink-model')).toHaveAttribute('aria-pressed', 'true', { timeout: 45_000 });
     await page.locator('#shelf-fit').click();
     await expect(card).toHaveAttribute('aria-pressed', 'true');
+  }
+});
+
+test('Ink After Hours shows two sleeve lengths, white crew neck, black cargos and white low-tops', async ({ page }) => {
+  const copy = fittedStages.find(({ key }) => key === 'zanark-ink-after-hours');
+  test.skip(!existsSync(copy.file), 'Layered copy not installed.');
+  test.setTimeout(90_000);
+  await exposeViewer(page);
+  await page.goto(`/#${copy.key}`);
+  await expect(page.locator('#model-title')).toHaveText(copy.title, { timeout: 45_000 });
+  await page.locator('#trickroom-mode').click();
+  await page.locator('#trickroom-motion').selectOption('expressions');
+  const colors = await page.evaluate(async () => {
+    const v = window.testStageViewer;
+    v.rehearsal.seek(0);
+    v.grid.visible = false;
+    v.controls.enableDamping = false;
+    v.controls.target.set(0, .55, 0);
+    v.camera.position.set(0, .55, 2.7);
+    v.controls.update();
+    const image = await createImageBitmap(await v.capture());
+    const ctx = new OffscreenCanvas(image.width, image.height).getContext('2d');
+    ctx.drawImage(image, 0, 0);
+    image.close();
+    function sample(x, y, z) {
+      const p = v.camera.position.clone().set(x, y, z).project(v.camera);
+      const u = (1 + p.x) * ctx.canvas.width / 2, w = (1 - p.y) * ctx.canvas.height / 2;
+      const { data } = ctx.getImageData(Math.round(u) - 2, Math.round(w) - 2, 5, 5);
+      return Array.from(data.filter((_, i) => i % 4 === 0)).sort((a, b) => a - b)[12];
+    }
+    return {
+      collar: sample(0, .814, .16), chest: sample(0, .6, .2),
+      sides: [-1, 1].map((s) => ({
+        tee: sample(s * .329, .775, .13), white: sample(s * .523, .766, .092),
+        cargo: sample(s * .146, .295, .135), shoe: sample(s * .154, .04, .196),
+      })),
+    };
+  });
+  expect(colors.collar).toBeGreaterThan(200);
+  expect(colors.chest).toBeGreaterThan(45);
+  expect(colors.chest).toBeLessThan(95);
+  for (const { tee, white, cargo, shoe } of colors.sides) {
+    expect(Math.abs(tee - colors.chest)).toBeLessThan(12);
+    expect(white).toBeGreaterThan(200);
+    expect(cargo).toBeLessThan(45);
+    expect(shoe).toBeGreaterThan(190);
   }
 });
 

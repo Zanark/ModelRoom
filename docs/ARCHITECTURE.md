@@ -24,9 +24,39 @@ application build input.
 The [model catalog](../models/catalog.json) controls which files the
 startup restore can copy to `.local`. It skips a matching Git LFS pointer,
 rejects changed archive bytes and never overwrites an existing local
-copy. The exact Vite URL globs in `src/main.js` select the installed GLBs.
+copy. The exact Vite URL globs in `src/local-shelf.js` select the installed GLBs.
 Ignoring local assets in Git does not exclude them from the production
 build. Publishing such a build requires separate asset clearance.
+
+## Public library
+
+The Pages build substitutes `src/pages/gallery.js` for the local shelf
+adapter before Vite resolves its imports. Both use the same shelf identities.
+`scripts/pages-library.mjs` joins the published catalog by **relative path**,
+not basename: the smooth demo and the full-size original share a filename.
+It maps every extra clip or study explicitly and rejects missing or ambiguous
+entries. `scripts/build-pages.mjs` verifies lengths and SHA-256 before
+packing each self-contained GLB as an independent gzip stream. Files have
+content-versioned URLs and the `.bin` suffix so transport encoding and
+application decompression remain separate.
+
+```mermaid
+flowchart TD
+  C[Published catalog and LFS models] --> V[Verify file and GLB manifest]
+  V --> B[One compressed file per GLB]
+  G[Gallery: metadata and thumbnails] -->|Select one| F[Fetch one file]
+  B --> F
+  F --> D[Decode into a bounded buffer and verify SHA-256]
+  D --> R[Import into a separate editable session]
+  D -->|Eligible rigs| S[Original stage download]
+```
+
+Only the selected GLB reaches the viewer. A superseding selection aborts
+the transfer; a late parse is discarded. Retained models keep their own
+edits. For stage characters, a blob URL owns the exact neutral bytes,
+not the compressed file or the edited scene. Non-cached page exit releases
+those URLs. The static site does not send local files, briefs or edits
+to a backend. `library.json` identifies the build and its decoded assets.
 
 ## Ownership
 
@@ -56,6 +86,8 @@ build. Publishing such a build requires separate asset clearance.
 | `src/unity-export.js` | Bounded self-contained GLB ZIP, dependency reference, export inventory and Unity instructions |
 | `src/unity/*.cs` | Packaged opt-in Unity Editor setup and name-union blend-shape controls |
 | `src/main.js` | DOM/recipe integration, retained local-model shelf, brief/reference UX |
+| `src/shelf.js` | Original paths, stable keys, fit pairing and preview identity |
+| `src/pages/` | Public gallery, model selection, progress and bounded lossless decoding |
 | `src/styles.css` | Responsive workspace, light/dark theme, reduced-motion policy |
 | `public/logo.svg` | Original open-room/cube mark and lime possibility spark |
 
@@ -71,11 +103,11 @@ links to the exact installed URL and never serializes the displayed pose.
 Each fitted key points to an original shelf key, including the special
 Ink Cuffs / Ink pair. `switchShelf` loads the matching file when available;
 otherwise it changes the visible list. The box and picker imports stay in
-both lists. Two Ink fits share an original, so `lastFit` remembers the
+both lists. Multiple Ink fits share an original, so `lastFit` remembers the
 most recently selected counterpart. The installed roots never share a rig
 session or paint history. The switch is hidden when there are no fitted
-files. Up to eight original and nine fitted editions have stage downloads.
-Only the selected GLB is fetched. Root startup
+files. Eight original and ten fitted public editions have stage downloads.
+Only the selected GLB is fetched. Local root startup
 still prefers original Neck Clearance. A local static build **includes**
 installed GLBs and previews, not their Blender masters or motion takes.
 

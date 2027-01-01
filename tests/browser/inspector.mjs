@@ -26,6 +26,9 @@ export const fittedStages = stageEditions.map(({ stem, title, mouth, key }) => {
 fittedStages.push({
   stem: 'Zanark-Ink-Final', key: 'zanark-ink-final', source: 'trickroommodelzanark-chibi-ink',
   title: 'Zanark / Ink Final', mouth: false, file: join('.local', 'zanark-ink-final', 'Zanark-Ink-Final.glb'),
+}, {
+  stem: 'Zanark-Ink-After-Hours', key: 'zanark-ink-after-hours', source: 'trickroommodelzanark-chibi-ink',
+  title: 'Zanark / Ink After Hours', mouth: false, file: join('.local', 'zanark-ink-after-hours', 'Zanark-Ink-After-Hours.glb'),
 });
 
 const catalog = JSON.parse(readFileSync(join('models', 'catalog.json'), 'utf8'));

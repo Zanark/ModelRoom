@@ -46,6 +46,14 @@ the exact fitted Ink Cuffs GLB. To make a fresh black-haired copy, restore
 that GLB and run `python -B scripts\author-ink-final.py --output .local\ink-new`.
 Pass `.local\ink-new` as the folder to the master step below.
 
+[After Hours](../models/zanark-ink-after-hours) is a separate cut of
+Ink Final. With the exact Ink Final GLB restored, run
+`python -B scripts\author-ink-after-hours.py --output .local\layered-new`
+and give that folder to `save-joint-fit-masters.py`. The loose tee,
+crew binding, inner collar, short sleeves, long sleeves and open wrist
+bands are distinct weighted parts. The editable master includes the
+packed illustration, not the reference photograph.
+
 To rebuild the first 17 in **new** local folders, use the installed neutral files,
 the unchanged Ink master, the prepared standalone Blender 4.5.14 `bpy`
 environment and Python with NumPy, SciPy and Pillow. The cuff cutting

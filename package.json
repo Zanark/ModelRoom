@@ -12,6 +12,8 @@
     "pretest:browser": "npm run models:restore",
     "dev": "vite --host 127.0.0.1 --port 4173 --strictPort",
     "build": "vite build",
+    "build:pages": "node scripts/build-pages.mjs",
+    "test:pages": "node tests/pages.mjs",
     "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
     "check": "node scripts/check.mjs",
     "test": "node --test tests/*.test.mjs",

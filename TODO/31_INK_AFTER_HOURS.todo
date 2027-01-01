@@ -1,0 +1,34 @@
+31 Ink After Hours
+Status: DONE
+Milestone: A separate layered streetwear outfit on the black-haired Ink character.
+Dependencies: 30_INK_FINAL.todo
+Workstream-ID: modelroom-31
+Issue: https://github.com/Zanark/ModelRoom/issues/29
+Project: https://github.com/users/Zanark/projects/11
+Purpose:
+Keep the Ink character and its moving hands. Replace the hoodie on a copy
+with a charcoal short-sleeve tee over a white crew neck and long sleeves,
+black cargo trousers and white low-tops.
+Tasks:
+- [x] Fit and weight the two layers, collar, sleeves and open cuffs.
+- [x] Inspect both hands, blink, knee lift, clothing and shoe silhouettes.
+- [x] Install the GLB, packed master, preview and separate Joint fit entry.
+- [x] Verify the download, guides and earlier editions.
+Acceptance criteria:
+The new Ink edition is selectable independently of Ink Final and Ink Cuffs.
+The collar and sleeves show both layers, with no hoodie, pocket or cords
+on the tee. The black hair, headset, dot eyes, curved blink and facial
+controls survive. Include the current delivery without the reference image.
+Completion evidence:
+The independent 758,013-triangle GLB has 19 surfaces, 22 joints and
+12 facial controls. Both the authoring master and path-normalized release
+copy reopened in Blender. The browser checked both waves, the visible
+colors of each layer, blink shape, stage bytes and all channels. All 132
+previous catalog records matched. Website deployment belongs to 32.
+Completion log:
+- 2027-01-01: Selected the corrected black-haired Ink Final as the source.
+  The reference supplies the outfit, not a new face, pose or scene.
+- 2027-01-01: Replaced six garment surfaces, tapered the inner cuffs,
+  flared the trouser hems and inspected the result in the real viewer.
+  Added the new catalog triple and retained all earlier copies. These
+  checks are not user approval of the appearance.

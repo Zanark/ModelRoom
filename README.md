@@ -4,20 +4,21 @@
 </picture>
 
 <p align="center">
-  <a href="#open-the-room"><strong>Get started</strong></a> &nbsp; · &nbsp;
+  <a href="https://zanark.github.io/ModelRoom/"><strong>Open the 3D library</strong></a> &nbsp; · &nbsp;
+  <a href="#open-the-room">Run locally</a> &nbsp; · &nbsp;
   <a href="models/README.md">Model library</a> &nbsp; · &nbsp;
   <a href="docs/USER-GUIDE.md">User guide</a> &nbsp; · &nbsp;
   <a href="docs/BLENDER.md">Blender</a> &nbsp; · &nbsp;
   <a href="docs/UNITY.md">Unity</a>
 </p>
 
-**Model Room** is a local 3D workbench for inspecting, posing and editing models in your browser. Bring a GLB, pick a character from the shelf, or build a new object with your coding agent. No accounts, uploads or hosted inference.
+**Model Room** is a 3D workbench for inspecting, posing and editing models in your browser. [Browse all 50 models](https://zanark.github.io/ModelRoom/) or jump into [Ink After Hours](https://zanark.github.io/ModelRoom/#zanark-ink-after-hours). Only the model you open loads in 3D. Your imported files and edits stay in your tab.
 
 *On the cover: three separate WebGL captures composited together. The workbench opens one model at a time.*
 
 ## Open the room
 
-Use **Node.js 22.12+**, npm, Git LFS and a WebGL2 browser. The full library is about **3.3 GiB**. [Start with just a few models](models/README.md#smaller-checkout) if you want a smaller download.
+The [website](https://zanark.github.io/ModelRoom/) needs only a current WebGL2 browser. To run your own copy, use **Node.js 22.12+**, npm and Git LFS. The full archive is about **3.4 GiB**. [Start with just a few models](models/README.md#smaller-checkout) if you want a smaller download.
 
 ```sh
 git clone https://github.com/Zanark/ModelRoom.git
@@ -35,7 +36,7 @@ Open **[Model Room](http://127.0.0.1:4173/)** or jump straight to **[Ink Final](
   <img src="docs/showcase/workbench.gif" width="100%" alt="The Model Room interface showing a knee lift from changing angles, with the character shelf, timeline and expression controls.">
 </picture>
 
-*The actual workbench, scrubbing a knee lift on [TrickRoomModelZanark / Fit](http://127.0.0.1:4173/#trickroommodelzanark-fit). Orbit to see whether the thigh moves under the waistband.*
+*The actual workbench, scrubbing a knee lift on [TrickRoomModelZanark / Fit](https://zanark.github.io/ModelRoom/#trickroommodelzanark-fit). Orbit to see whether the thigh moves under the waistband.*
 
 Choose **Bring it to life → TrickRoom**. Pause the wave at **1.36 s**, or select **Knee lifts and foot aim** and compare **0 s** with **3 s**. Switch between **Originals** and **Joint fit** without sharing edits. The rehearsal uses synthetic motion, not a camera.
 
@@ -46,9 +47,13 @@ Choose **Bring it to life → TrickRoom**. Pause the wave at **1.36 s**, or sele
   <img src="docs/showcase/expressions.gif" width="100%" alt="Three animated portraits: textured Crayon, black-haired Ink Final with charcoal outlines, and Chibi Cat in round glasses wink and blink.">
 </picture>
 
-*The same facial controls on [Crayon](http://127.0.0.1:4173/#trickroommodelzanark-chibi-fit), [Ink Final](http://127.0.0.1:4173/#zanark-ink-final) and [Chibi Cat](http://127.0.0.1:4173/#chibi-cat-fit). Watch the dots become arches. The two Zanarks have no drawn mouth.*
+*The same facial controls on [Crayon](https://zanark.github.io/ModelRoom/#trickroommodelzanark-chibi-fit), [Ink Final](https://zanark.github.io/ModelRoom/#zanark-ink-final) and [Chibi Cat](https://zanark.github.io/ModelRoom/#chibi-cat-fit). Watch the dots become arches. The two Zanarks have no drawn mouth.*
 
-Try **Face** at **2 s** in the demo. Compare [original Ink](http://127.0.0.1:4173/#trickroommodelzanark-chibi-ink) with [Ink Cuffs](http://127.0.0.1:4173/#zanark-ink-cuffs) and Ink Final. The two fitted versions keep the mittens visible when the oversized sleeves lift.
+Try **Face** at **2 s** in the demo. Compare [original Ink](https://zanark.github.io/ModelRoom/#trickroommodelzanark-chibi-ink) with [Ink Cuffs](https://zanark.github.io/ModelRoom/#zanark-ink-cuffs) and Ink Final. The fitted versions keep the mittens visible when the oversized sleeves lift.
+
+<p align="center"><a href="https://zanark.github.io/ModelRoom/#zanark-ink-after-hours"><img src="docs/images/gallery/after-hours.png" width="230" alt="Black-haired Ink waving in a charcoal tee with long white sleeves, black cargos and white sneakers."></a></p>
+
+*[Ink After Hours](https://zanark.github.io/ModelRoom/#zanark-ink-after-hours) keeps Ink Final's face and rig. Turn the model sideways to see the short charcoal sleeve hanging over the white layer.*
 
 ## Fold a box
 
@@ -57,7 +62,7 @@ Try **Face** at **2 s** in the demo. Compare [original Ink](http://127.0.0.1:417
   <img src="docs/showcase/folds.gif" width="100%" alt="Four kraft cardboard flaps open and close together, shown from an angle, overhead and in profile.">
 </picture>
 
-*Three views of [the everyday box](http://127.0.0.1:4173/#box). Each flap rotates around its own crease. Change the dimensions, paper color or opening, then export the mesh or its construction recipe.*
+*Three views of [the everyday box](https://zanark.github.io/ModelRoom/#box). Each flap rotates around its own crease. Change the dimensions, paper color or opening, then export the mesh or its construction recipe.*
 
 ## Make it yours
 
@@ -81,4 +86,4 @@ npm run test:browser
 npm run build
 ```
 
-Browser tests use Edge on an isolated loopback server. The static build in `dist` includes installed models, including local replacements. Review its contents before sharing. Neither a build nor a Git push deploys a website.
+Browser tests use Edge on an isolated loopback server. `npm run build` includes installed shelf files, including local replacements. **Never deploy that directory.** The [Pages workflow](.github/workflows/pages.yml) runs `npm run build:pages` and `npm run test:pages` against the public catalog instead. [Deployment and verification](docs/GITHUB-TRACKING.md#github-pages).

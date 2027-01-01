@@ -139,6 +139,29 @@ cargos too. The new copy moves only the hair outline's texture coordinates
 to an unused strip and fills the hair black. The eyelid movement, joints
 and sleeve openings do not need to be rebuilt.
 
+### Why two sleeves need two edges
+
+Open [Ink After Hours](https://zanark.github.io/ModelRoom/#zanark-ink-after-hours)
+and look along the forearm. Repainting half a sleeve white would change
+its colour. It would not give the grey tee an opening of its own.
+
+<img src="../../images/gallery/after-hours.png" width="225" alt="The loose short charcoal sleeve ends above a narrower long white sleeve and a visible mitten.">
+
+*MR01-F3. January 1, a paused browser rehearsal. Compare the two widths
+on the lowered arm, then follow the raised arm to the wrist.*
+
+The short sleeve turns inward near 418 mm from the centre. The white
+layer starts inside it at 300 mm. The overlap matters: the elbow turns
+at 408 mm, right beside the opening. Both layers blend onto the forearm
+over the same interval. Their outline copies inherit the very same
+weights, so the pencil edge follows the cloth instead of floating away.
+The final white band turns back inside before the centre of the hand.
+
+<a id="mr01-r4"></a>
+**MR01-R4.** The picture is right but the stage rejects the download.
+The gallery fetches a smaller file than the one on your disk. Should
+you change the sleeve mesh? [Check the boundary first](#mr01-ar4).
+
 <a id="mr01-q3"></a>
 **MR01-Q3.** The pocket looks grey in a front view. Is the black fill
 wrong? Predict what happens if the sampled rectangle straddles its top
@@ -309,6 +332,14 @@ pose. If the gap appears only under motion, compare the weight fields
 and check that the pocket participates in the garment's temporary
 skin, not just the same skeleton. [Return to R2](#mr01-r2).
 
+<a id="mr01-ar4"></a>
+**MR01-AR4.** Compare the downloaded bytes to the GLB in the catalog,
+not to the network transfer. The Pages viewer restores a bounded gzip
+stream, checks length and SHA-256, then gives the same bytes to the
+viewer and the stage download. Saving the compressed stream with a
+`.glb` extension does not make a model. If the downloaded GLB matches,
+look at the target's rig requirements instead. [Return to R4](#mr01-r4).
+
 ## Source register
 
 First teaching chapter, working-tree cut **2027-01-01**. IDs below are
@@ -322,7 +353,7 @@ includes the current editions but not the raw references or motion captures.
 | MR01-S2 | [Motion](../../../src/rig/trickroom-motion.js) `solveLimb`, `stagePose`, `demoFace` (`1f98629a1557`) | MR01-W1, W3 and Q1; raw versus adjusted observations |
 | MR01-S3 | [Rehearsal](../../../src/rig/trickroom.js) `stageProfile`, `skinRegions`, `setRaw`, `apply`, `dispose` (`754a91fdd014`) | MR01-F1, R1 and Q2; mapped roles, switching and temporary masks |
 | MR01-S4 | [Joggers](../../../src/rig/trickroom-joggers.js) `step`, `simulate`, `bend` (`f32cbbe00393`) | R1; two damped offsets rather than a fabric simulation |
-| MR01-S5 | [Native actor exercise](../../../tests/godot/rehearsal.gd) (`f87f1b46fc16`) and [browser comparison](../../../tests/browser/trickroom.spec.mjs) (`a4a057236c65`) | Raw rotation, bind and weight comparisons; posed seat, mitten visibility, blink and portrait checks |
+| MR01-S5 | [Native actor exercise](../../../tests/godot/rehearsal.gd) (`f87f1b46fc16`) and [browser comparison](../../../tests/browser/trickroom.spec.mjs) (`3bef631d6f74`) | Raw rotation, bind and weight comparisons; posed seat, mitten visibility, blink, portrait and layered outfit checks |
 | MR01-S6 | [Chibi copies](../../../scripts/author-trickroom-chibi.py) `zanark_copy`, `ink_copy` (`88f542589fdd`) | Distinct masters and the same refitted skeleton |
 | MR01-S7 | [Illustration](../../../scripts/chibi_ink.py) `outline`, `hoodie_ink` (`836ae3ac3d64`) | Q3; physical contour and textured seams, not a screen effect |
 | MR01-S8 | [Pattern](../../../scripts/signature/wardrobe.py) `trouser`, `patch_pocket`, `cargos` (`b373118c48cf`) and [surface](../../../scripts/signature/surface.py) `stitch` (`c9e4756353f3`) | F2, W2 and R2; the actual 48-point pattern and its shared seam |
@@ -330,6 +361,7 @@ includes the current editions but not the raw references or motion captures.
 | MR01-S10 | [Rest frames](../../../scripts/joint_fit/asset.py) `set_binds` (`046c4f28d97f`), [trousers](../../../scripts/joint_fit/body.py) `seat`, `fit` (`26cf9cc108ea`) and [hands](../../../scripts/joint_fit/hands.py) `fingers` (`1dd77f5c2d7c`) | MR01-W3 and the knee; authored measurements, not population norms |
 | MR01-S11 | [Cuffs](../../../scripts/author-zanark-ink-cuffs.py) `fit` (`e56abbcf270b`), [lids](../../../scripts/joint_fit/chibi.py) `curve_lids` (`f83cb09ce880`) and [Wave](../../../src/rig/humanoid.js) `motion` (`36db8890e8d8`) | MR01-R3; material opening versus an occluded pose |
 | MR01-S12 | [Ink Final](../../../scripts/author-ink-final.py) `black_hair` (`d8ab0d3a324c`) | Separate the hair silhouette from the shared trouser pigment |
+| MR01-S13 | [Layered cut](../../../scripts/author-ink-after-hours.py) `section`, `outfit` (`3c580d823ec0`) and [web decoder](../../../src/pages/unpack.js) `unpack` (`b869892f4dee`) | MR01-F3, R4; two fitted layers, one verified stage payload |
 
 [Verification and reproduction](../../VERIFICATION.md#trickroom-godot-stage)
 distinguishes the actual Godot runs from this browser exercise. The next

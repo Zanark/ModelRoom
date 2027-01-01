@@ -1,5 +1,34 @@
 # Verification record
 
+## After Hours and the static gallery - 2027-01-01
+
+**Model.** [Ink After Hours](../models/zanark-ink-after-hours) uses the
+unchanged 22-joint Ink Final bind. Its GLB SHA-256 is
+`e335df65ab6ec00f4c4c5b353eb9d863b81ab7ac06731d989e29e24c0e951cb6`.
+The 758,013 triangles form 19 surfaces. The face still has 18 bindings
+for 12 named controls. Khronos reported zero errors and 19 parented-skin
+warnings. Both the original packed authoring file and the published
+copy reopened in Blender 4.5.14 with one packed image. The actual
+TrickRoom pose reader matched the prior rig manifest and 32 synthetic
+samples. This is not a live camera or new native rendering claim.
+
+The garment review included front, oblique, profile, rear, wave, lifted
+knee and detail views. The final browser cases check two sleeve lengths,
+the white collar, charcoal chest, black cargos and white shoes, both
+waving arms, the curved blink, all controls and exact stage bytes.
+The 132 older catalog entries were unchanged.
+
+**Site.** The first candidate's 50 compressed files were each decoded
+against their original GLB hashes. The final local artifact was
+723,702,428 bytes. On the project subpath, Edge checked all card images,
+no model transfer before selection, an exact stage download, an animated
+delivery, a direct study link, and toolbar separation at phone and desktop
+widths. Earlier screenshots showed the phone toolbar covering the shoes
+and the Standing preset hiding the underlayer. The public viewer now
+opens stage characters in the paused demonstration. The ordinary local
+build retained only the 36 catalogued shelf GLBs. These are separate
+from hosted deployment, device-specific performance and visual acceptance.
+
 ## Ink Final and the model library - 2027-01-01
 
 The current [catalog](../models/catalog.json) supersedes earlier notes

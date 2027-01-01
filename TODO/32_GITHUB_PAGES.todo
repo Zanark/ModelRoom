@@ -1,0 +1,32 @@
+32 Static model library on GitHub Pages
+Status: IN_PROGRESS
+Milestone: Browse and open the complete catalog in the published Model Room viewer.
+Dependencies: 23_MODEL_ARCHIVE_PUBLICATION.todo, 31_INK_AFTER_HOURS.todo
+Workstream-ID: modelroom-32
+Issue: https://github.com/Zanark/ModelRoom/issues/30
+Project: https://github.com/users/Zanark/projects/11
+Purpose:
+Serve the real models with a public project-relative site built and deployed
+from the trusted branch by GitHub Actions. Do not publish private inputs.
+Tasks:
+- [x] Build a browsable, on-demand gallery including the catalog-only GLBs.
+- [x] Verify selected model integrity, size, deep links and stage downloads.
+- [ ] Configure GitHub Pages and a least-privilege workflow for main.
+- [ ] Verify the actual hosted deployment, update guides and reconcile tracking.
+Acceptance criteria:
+The deployed site can open every catalog GLB, including the separate chibi
+editions. Selecting a model uses the actual viewer without preloading the
+library. No private files, Blender binaries or LFS pointer text are served as
+models. The Pages artifact fits the service limit. The live site and the
+successful run must correspond to the intended source.
+Completion evidence:
+The isolated site contains 50 models. The local production build is
+723,702,428 bytes. Tested nested-path navigation, lazy loading, stage
+download and phone toolbar clearance. Hosted readback pending.
+Completion log:
+- 2027-01-01: Confirmed no prior site or workflow. The public GLBs exceed
+  the 1 GB site limit uncompressed. A lossless packing trial fits.
+- 2027-01-01: Set Pages to workflow mode and prepared the main-only
+  workflow. Replaced the local adapter at build time. Decoded all 50
+  packed files against the catalog. The first phone shot had an
+  overlapping toolbar; it now sits outside the canvas.

@@ -1,5 +1,19 @@
 # Your first room
 
+Open [Model Room on GitHub Pages](https://zanark.github.io/ModelRoom/)
+in a current browser with WebGL2. Search **Ink** or filter by edition.
+Select a card to load the real model. **All models** brings the gallery
+back without discarding edits. Share the address after a model opens;
+the link opens the original file, not your current edits.
+
+The gallery has 50 files. **Animated** contains nine GLBs with embedded
+clips. **Studies** includes the early chibi, Ari, both earlier Zanarks
+and the exported box. The [procedural box](https://zanark.github.io/ModelRoom/#box)
+has adjustable flaps; the exported box is a mesh. Sizes on cards describe
+the decoded GLBs, not the smaller network transfers. Website stage models
+open in a paused rehearsal. Choose **Clips** to leave it. Stands and the
+grid start hidden online and can be turned on from the toolbar.
+
 Use [the setup steps](../README.md#open-the-room) for the complete
 workbench or [the smaller checkout](../models/README.md#smaller-checkout)
 to select individual characters. The model paths below refer to the
@@ -34,7 +48,7 @@ Automatic rotation is off at startup, including for reduced-motion users.
 Capture saves the actual viewport as a PNG, not a vector or 3D file.
 The interface starts in dark theme. The sun/moon control changes the current
 page's theme; reloading returns to dark.
-When installed, Neck Clearance is the root-address default, falling back to
+On the local server, Neck Clearance is the root-address default, falling back to
 Supplied Headphones, Updated Hoodie,
 Urban Beat / Assembled and then the box. Open
 `/#box` or choose the everyday box for the original starter; explicit character
@@ -59,7 +73,7 @@ and its counterpart. Each keeps its own edits while the page is open.
 Switching ends the rehearsal. Open **Face expressions** again for the
 new model's sliders. Download edits before reloading.
 
-The complete library has 17 characters under Originals and 18 under Joint
+The public shelf has 17 characters under Originals and 19 under Joint
 fit, plus the box on each shelf. File-picker imports are
 shared between the lists, not duplicated or automatically re-rigged.
 The fitted procedural studies stay link-only: [Ari](http://127.0.0.1:4173/#human-fit),
@@ -82,7 +96,9 @@ The fitted procedural studies stay link-only: [Ari](http://127.0.0.1:4173/#human
    raises the other hand; the fitted chibis keep that elbow farther out.
 4. Select [Ink Final](http://127.0.0.1:4173/#zanark-ink-final) for black
    hair with charcoal crayon strokes. It keeps the Ink Cuffs rig, headset
-   and curves. Both pair with original Ink. Returning to Joint fit recalls
+   and curves. [After Hours](https://zanark.github.io/ModelRoom/#zanark-ink-after-hours)
+   keeps the black hair but replaces the hoodie with a loose charcoal tee
+   over white sleeves. All three pair with original Ink. Returning to Joint fit recalls
    the most recently selected Ink copy in that tab.
 
 **In the separate Godot app (authoring workspace only):** the neutral GLB cannot change Studio's
@@ -159,7 +175,7 @@ cards have a more angular silhouette. All four are independent local files.
 2. Check turns, reach, wrist aim, knee lifts and foot aim. **Every mapped
    joint** cycles the mapped bones; **Individual joint sweep** lets you choose
    a joint, local axis and angle. These range exercises are not tracked clips.
-3. On any of the eight original or nine fitted stage cards, select
+3. On any of the eight original or ten fitted public stage cards, select
    **Godot step test** and press Play.
    Compare **Cloth off** and **Cloth on** from the side. Start at strength 1.
    Watch the pockets when a knee slows. This is the stage's **J** exercise
