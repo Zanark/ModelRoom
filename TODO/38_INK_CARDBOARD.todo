@@ -1,5 +1,5 @@
 38 Ink Cardboard chibi
-Status: IN_PROGRESS
+Status: DONE
 Milestone: A separate fitted chibi wears a PS1-style cardboard head and an outside-mounted headset over the existing Ink outfit.
 Dependencies: 29_CHARACTER_JOINT_FIT.todo, 32_GITHUB_PAGES.todo, 37_INK_HOOD_CONTACT_AND_CLOTH.todo
 Workstream-ID: modelroom-38
@@ -15,7 +15,7 @@ Tasks:
 - [x] Replace the rejected generic cups with the Chibi Ink shell, pads, artwork and outlines.
 - [x] Make K and C wink independently and close to two solid dashes together.
 - [x] Verify the preserved outfit, moving rig, browser exports and actual Godot and Blender reads.
-- [ ] Publish one separate model and verify the deployed viewer and downloads.
+- [x] Publish one separate model and verify the deployed viewer and downloads.
 Acceptance criteria:
 The KC print, tape and bottom flaps read as cardboard from more than
 one angle, and the headphones sit on the outside and turn with the head.
@@ -27,10 +27,15 @@ Matched front, rear, side, wave and blink views were reviewed. The revised
 GLB validated and ran the camera-free stage exercise. The sanitized packed
 master reopened in Blender with three packed maps. Edge verified the original
 headphone art and indices, both winks, full closure and reset on the neutral
-and reimported six-clip models. Corrected live readback is pending.
+and reimported six-clip models. Pages run 53309411715 deployed 9620c08.
+Live Edge showed KC, both winks and both dashes. The open and reset images
+matched exactly. The public stage and Blender files matched the checked
+model. All 51 other manifest rows stayed unchanged. See docs/VERIFICATION.md.
 Completion log:
 - 2027-01-02: Selected the fitted Ink Drape as the wardrobe and rig donor.
   The new character is a separate delivery; source garments stay untouched.
 - 2027-01-02: The first cut reached Pages but the smooth substitute headset
   and the box fit were rejected. Rebuilt the paper, fitted the actual
   outlined Chibi Ink headset and changed both printed eyes to dash blinks.
+- 2027-01-02: Verified the revised deep link and neutral download in the
+  live 52-model library. The correction replaces the first cut on its card.

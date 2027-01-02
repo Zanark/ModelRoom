@@ -23,7 +23,9 @@ and one Project 11 item for the dropped hood back fit and separate cloth
 previews. The same issue and item read back Closed/Completed and Done after
 the new models and browser controls were verified on Pages.
 Workstream 38 uses [issue 36](https://github.com/Zanark/ModelRoom/issues/36)
-and one Project 11 item for the separate Ink Cardboard chibi.
+and one Project 11 item for the separate Ink Cardboard chibi. The same
+issue and item read back Closed/Completed and Done after the revised
+headset and blink shapes were verified on the live card.
 
 ## GitHub Pages
 
@@ -83,6 +85,13 @@ deployed `19992add9761fa21f247ce7fa4c6acd8ca8e828d` in deployment
 `9013029915` at `2027-01-01T22:10:05Z`.
 [Live readback](VERIFICATION.md#ink-hood-contact-and-cloth---2027-01-02)
 verified both garment controls, the 51-model library and the revised downloads.
+
+The [Ink Cardboard correction](https://github.com/Zanark/ModelRoom/actions/runs/53309411715)
+deployed `9620c08c9ba6dab196bcc0c8526cff17ef314c84` in deployment
+`9025345963` at `2027-01-02T14:21:31Z`. It supersedes the first cut
+from run 53302663544 without adding a second card.
+[Live readback](VERIFICATION.md#ink-cardboard---2027-01-02) covered the
+new headset, both independent dash eyes, reset and the exact downloads.
 
 ## Earlier workstreams
 

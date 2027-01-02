@@ -36,6 +36,14 @@ with three packed images, 21 linearly filtered surfaces and three
 nearest-filtered surfaces. These checks do not qualify the separate
 Motion Studio Avatar importer or constitute appearance approval.
 
+[Pages run 53309411715](https://github.com/Zanark/ModelRoom/actions/runs/53309411715)
+deployed `9620c08c9ba6dab196bcc0c8526cff17ef314c84`. On the live card,
+Edge displayed `KC`, `K -`, `- C`, `- -` and `KC` again. The reset and
+neutral captures matched exactly. The hosted smoke opened ten models and
+the stage button returned the corrected GLB. All 52 transfer sizes and
+43 preview hashes matched, the full public Blender download matched the
+reopened master, and the 51 other manifest entries remained identical.
+
 ## Ink hood contact and cloth - 2027-01-02
 
 The dropped hood now fits the actual sweatshirt back. At heights 0.49,
