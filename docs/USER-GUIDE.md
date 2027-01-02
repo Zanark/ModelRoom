@@ -120,6 +120,12 @@ import is not duplicated or automatically re-rigged.
    In **Every facial channel**, **0.5 s** shows `K -` and **1.5 s** shows
    `- C`. The left and right blink controls refer to the character's
    own sides. Rewind to open both eyes again.
+8. For the same outfit and headphones with **no pixel finish**, choose
+   [Ink Cardboard Sketch](https://zanark.github.io/ModelRoom/#zanark-ink-cardboard-sketch).
+   Orbit above the rounded lid to see the tape and crayon edges. Try
+   the same winks and blink: the letters and the tips of the dashes are
+   rounded. Search **Ink Cardboard** to find both models in **Zanark Ink**.
+   They keep separate edits and downloads.
 
 **In the separate Godot app (authoring workspace only):** the neutral GLB cannot change Studio's
 incoming targets. The fitted wave and knee exercise are also available

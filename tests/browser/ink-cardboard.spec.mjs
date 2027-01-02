@@ -4,12 +4,9 @@ import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { validateBytes } from 'gltf-validator';
-import { inkCardboard } from '../../src/shelf.js';
+import { inkCardboard, inkCardboardSketch } from '../../src/shelf.js';
 import { MAX_GLB_BYTES } from '../../src/model-io.js';
 
-const stem = 'Zanark-Ink-Cardboard';
-const title = 'Zanark / Ink Cardboard';
-const file = join('.local', inkCardboard, `${stem}.glb`);
 const donor = join('.local', 'ink-studies', 'zanark-ink-drape', 'Zanark-Ink-Drape.glb');
 const ink = join('.local', 'trickroom-zanark-chibi-ink', 'TrickRoomModelZanark-Chibi-Ink.glb');
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -49,12 +46,14 @@ function eyeShapes(page) {
   });
 }
 
-async function checkBlinks(page) {
+async function checkBlinks(page, sketch) {
   await page.locator('#trickroom-motion').selectOption('expressions');
   const open = await eyeShapes(page);
   const dash = (shape) => {
     expect(shape.aspect).toBeGreaterThan(4);
-    expect(shape.fill).toBeCloseTo(1, 3);
+    // The two semicircular ends replace a square on the drawn dash.
+    const fill = sketch ? 1 - (1 - Math.PI / 4) / shape.aspect : 1;
+    expect(shape.fill).toBeCloseTo(fill, 3);
   };
   for (const eye of open) {
     expect(eye.aspect).toBeLessThan(1);
@@ -73,7 +72,18 @@ async function checkBlinks(page) {
   (await eyeShapes(page)).forEach(dash);
 }
 
-test('Ink Cardboard fits the Chibi Ink headset and blinks each letter into a dash', async ({ page }, testInfo) => {
+for (const [key, stem, title] of [
+  [inkCardboard, 'Zanark-Ink-Cardboard', 'Zanark / Ink Cardboard'],
+  [inkCardboardSketch, 'Zanark-Ink-Cardboard-Sketch', 'Zanark / Ink Cardboard Sketch'],
+]) {
+  test(`${title} fits the Chibi Ink headset and blinks each letter into a dash`, async ({ page }, testInfo) => {
+    await checkCardboard(page, testInfo, key, stem, title);
+  });
+}
+
+async function checkCardboard(page, testInfo, key, stem, title) {
+  const file = join('.local', key, `${stem}.glb`);
+  const sketch = key === inkCardboardSketch;
   test.skip(![file, donor, ink].every(existsSync), 'Ink Cardboard, Ink Drape and original Chibi Ink must be installed.');
   test.setTimeout(300_000);
   const [cardboard, drape, chibi] = await Promise.all([readFile(file), readFile(donor), readFile(ink)]);
@@ -108,7 +118,7 @@ test('Ink Cardboard fits the Chibi Ink headset and blinks each letter into a das
   for (const node of doc.nodes.filter(({ mesh }) => mesh !== undefined)) {
     const color = material(node, doc);
     const retro = color.emissiveTexture && doc.samplers[doc.textures[color.emissiveTexture.index].sampler].magFilter === 9728;
-    expect(Boolean(retro)).toBe(node.name.startsWith('Cardboard - '));
+    expect(Boolean(retro)).toBe(!sketch && node.name.startsWith('Cardboard - '));
   }
   expect((await validateBytes(new Uint8Array(cardboard))).issues.numErrors).toBe(0);
 
@@ -118,16 +128,16 @@ test('Ink Cardboard fits the Chibi Ink headset and blinks each letter into a das
     const response = await route.fetch({ timeout: 90000 });
     await route.fulfill({ response, body: `${await response.text()}\nwindow.cardboardViewer = viewer;` });
   });
-  await page.goto(`/#${inkCardboard}`, { waitUntil: 'commit', timeout: 75000 });
+  await page.goto(`/#${key}`, { waitUntil: 'commit', timeout: 75000 });
   await expect(page.locator('#viewport')).toHaveAttribute('data-ready', 'true', { timeout: 120000 });
   await expect(page.locator('#model-title')).toHaveText(title, { timeout: 75000 });
-  const card = page.locator(`[data-family="ink"] [data-model-key="${inkCardboard}"]`);
+  const card = page.locator(`[data-family="ink"] [data-model-key="${key}"]`);
   await expect(card).toHaveAttribute('aria-pressed', 'true');
   await page.locator('#trickroom-mode').click();
   await expect(page.locator('#trickroom-summary')).toContainText('21 joints · 12/12 expressions · Canonical layout');
   await expect(page.getByRole('button', { name: 'Jogger cloth' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Hoodie cloth' })).toBeVisible();
-  await checkBlinks(page);
+  await checkBlinks(page, sketch);
   const check = await page.evaluate(() => {
     const v = window.cardboardViewer, trial = v.rehearsal;
     const mask = v.parts.find((part) => part.material.name === 'Cardboard - KC ink stamp');
@@ -141,6 +151,19 @@ test('Ink Cardboard fits the Chibi Ink headset and blinks each letter into a das
     const center = point(box).lerp(point(box, 1), .5);
     const axis = point(box, 1).sub(center).normalize();
     const up = point(box, 2).sub(point(box, 1)).normalize();
+    const outline = v.parts.find((part) => part.material.name === 'Cardboard - crayon contour');
+    const cap = [];
+    if (outline) {
+      const { attributes, index } = outline.geometry;
+      const vertices = Array.from({ length: attributes.position.count }, (_, i) => point(outline, i));
+      const top = Math.max(...vertices.map((p) => p.dot(up)));
+      for (let i = 0; i < index.count; i += 3) {
+        const triangle = [0, 1, 2].map((j) => vertices[index.getX(i + j)]);
+        if (!triangle.every((p) => top - p.dot(up) < .00001)) continue;
+        const [a, b, c] = triangle;
+        cap.push(b.clone().sub(a).cross(c.clone().sub(a)).dot(up));
+      }
+    }
     const count = box.geometry.attributes.position.count;
     const wall = Math.max(...Array.from({ length: count }, (_, i) => point(box, i).sub(center).dot(axis)));
     const pads = fixed.find((mesh) => mesh.material.name.includes('woven cushions'));
@@ -164,10 +187,14 @@ test('Ink Cardboard fits the Chibi Ink headset and blinks each letter into a das
     const shellAtRest = point(box);
     const firstGlyph = point(mask);
     trial.seek(9.5);
-    return { travel, errors, contact, expression: point(mask).distanceTo(firstGlyph),
+    return { travel, errors, contact, cap, expression: point(mask).distanceTo(firstGlyph),
       shell: point(box).distanceTo(shellAtRest), cloth: point(cloth).distanceTo(clothAtRest) };
   });
   expect(check.travel).toBeGreaterThan(.1);
+  if (sketch) {
+    expect(check.cap.length).toBeGreaterThan(0);
+    expect(Math.max(...check.cap)).toBeLessThan(0);
+  }
   for (const gap of check.contact) expect(Math.abs(gap)).toBeLessThan(.003);
   for (const residual of check.errors) expect(residual).toBeLessThan(.0001);
   expect(check.expression).toBeGreaterThan(.02);
@@ -188,8 +215,8 @@ test('Ink Cardboard fits the Chibi Ink headset and blinks each letter into a das
   await expect(page.locator('#model-title')).toHaveText(filename, { timeout: 45000 });
   expect(await page.evaluate(() => window.modelRoom.snapshot().rig.clips.length)).toBe(6);
   await page.locator('#trickroom-mode').click();
-  await checkBlinks(page);
+  await checkBlinks(page, sketch);
   await card.click();
   await expect(page.locator('#model-title')).toHaveText(title);
   expect(errors).toEqual([]);
-});
+}

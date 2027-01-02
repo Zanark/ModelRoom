@@ -282,6 +282,39 @@ a special shader or an animation pasted over the viewer.
 headband behind. Would changing the sampler or the print targets fix
 it? [Check which object owns the movement](#mr01-ar8).
 
+### MR01-W6. Same headset, softer paper
+
+Compare [Ink Cardboard Sketch](https://zanark.github.io/ModelRoom/#zanark-ink-cardboard-sketch)
+with the pixel carton. Turning on linear texture filtering alone would
+blur the squares but leave the stepped letter shapes and hard corners.
+Instead, round the corners of each horizontal ring and shrink the corner
+radii as the wall rolls into the lid. Keep the middle of each side flat:
+that is where the headphone pad needs to sit.
+
+<img src="../../images/gallery/ink-cardboard-sketch.png" width="620" alt="The all-Ink carton has hand-drawn arrows, torn tape, round corners and pen-shaped letters that blink into rounded dashes.">
+
+*MR01-F9. Edge captures of the Sketch edition. The raised view shows
+the light tape underneath the original headphone arch. In the two right
+views the C closes first, then the K.*
+
+The fill is quiet. A second, slightly larger, inward-facing shell draws
+the outline; the wax texture breaks up the pencil marks rather than
+covering the face. The first attempt looked right from the front but
+showed a dark patch instead of tape when viewed from above. Connecting
+every lid triangle to the same wavy corner had turned some triangles
+outward. Joining the boundary edges to the center instead gives each
+triangle an unambiguous inside. Check the direction of every cap triangle,
+then look at the actual lid.
+
+The two editions share expression names, not letter shapes. Sketch draws
+round-tipped pen paths, samples their horizontal runs and joins adjacent
+rows along the curve. When the eye closes, each strip narrows toward
+the top and bottom of a round-ended dash.
+
+<a id="mr01-r9"></a>
+**MR01-R9.** The square-ended blink filled its whole bounding rectangle.
+Should the new one pass that exact area test? [Allow for the end caps](#mr01-ar9).
+
 ### Why two sleeves need two edges
 
 Open [Ink After Hours](https://zanark.github.io/ModelRoom/#zanark-ink-after-hours)
@@ -532,6 +565,14 @@ coordinates change, look at that part's bone slot and inverse bind.
 If they agree but the band floats in both views, check its fit at rest.
 [Return to R8](#mr01-r8).
 
+<a id="mr01-ar9"></a>
+**MR01-AR9.** No. A dash of height `h` and width `w` has a straight
+middle of length `w - h`. Its two ends make one circle of diameter `h`.
+Divide the resulting area by `w * h`: the filled fraction is
+`1 - (1 - pi/4) * h/w`. For 228 by 44 mm, expect about 96%, not 100%.
+Measure in the carton plane so a tilted head does not change the result.
+[Return to R9](#mr01-r9).
+
 ## Source register
 
 First teaching chapter, with garment updates through **2027-01-02**. IDs below are
@@ -558,7 +599,8 @@ includes the current editions but not the raw references or motion captures.
 | MR01-S15 | [Full-size ink](../../../scripts/author-detailed-ink.py) `outline`, `cargo`, `trace`, `build` (`8eda2fd0e433`) and [hoodie envelope](../../../scripts/ink-hood-envelope.py) `build` (`b1cafd47413e`) | MR01-F5 and R5; independent simplified outline, projected marks and stage sample budget |
 | MR01-S16 | [Ink hood assets](../../../models/ink-studies) and [ear and shelf verification](../../VERIFICATION.md#model-families-and-ink-ear-fit---2027-01-02), January 2 | MR01-F6 and R6; earlier opening, seated head-only ears, matched crayon tuck and separate stage checks |
 | MR01-S17 | [Hoodie spring](../../../src/rig/trickroom-hoodie.js) `bindHoodie`, `simulate`, `reset` (`13ded29f03f6`) and [contact verification](../../VERIFICATION.md#ink-hood-contact-and-cloth---2027-01-02) | MR01-F7, W4 and R7; measured rest fit and a bounded preview, not exported simulation |
-| MR01-S18 | [Cardboard authoring](../../../scripts/author-ink-cardboard.py) `carton`, `lettering`, `expressions`, `fit_headset` (`2179b4bf37e2`) and [browser regression](../../../tests/browser/ink-cardboard.spec.mjs) | MR01-F8, W5 and R8; original Ink headset, independent dash eyes, isolated paper sampling and rigid attachment |
+| MR01-S18 | [Cardboard authoring](../../../scripts/author-ink-cardboard.py) `carton`, `lettering`, `expressions`, `fit_headset` (`4649e9b9765d`) and [browser regression](../../../tests/browser/ink-cardboard.spec.mjs) | MR01-F8, W5 and R8; original Ink headset, independent dash eyes, isolated paper sampling and rigid attachment |
+| MR01-S19 | [Sketch geometry](../../../scripts/joint_fit/cardboard_sketch.py) `carton`, `flaps`, `letter_rows`, `eyes` (`65dc2ee0ce5d`) and [Sketch evidence](../../VERIFICATION.md#ink-cardboard-sketch---2027-01-02) | MR01-F9, W6 and R9; inward cap winding, soft pen paths and the two area checks |
 
 [Verification and reproduction](../../VERIFICATION.md#trickroom-godot-stage)
 distinguishes the actual Godot runs from this browser exercise. The next

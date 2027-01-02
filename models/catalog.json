@@ -541,6 +541,13 @@
       "sha256": "43773e25b2d1f85696568a716683c5ca6cc12868e6e056e74901cbedec195b10"
     },
     {
+      "path": "shelf-previews/zanark-ink-cardboard-sketch.png",
+      "edition": "preview",
+      "shelf": true,
+      "bytes": 75891,
+      "sha256": "6df23d93aa5d14a327122b2818744ba51e7fdbe965b0092bfddb61da82b14f8e"
+    },
+    {
       "path": "shelf-previews/zanark-ink-cardboard.png",
       "edition": "preview",
       "shelf": true,
@@ -959,6 +966,20 @@
       "shelf": true,
       "bytes": 32902456,
       "sha256": "e335df65ab6ec00f4c4c5b353eb9d863b81ab7ac06731d989e29e24c0e951cb6"
+    },
+    {
+      "path": "zanark-ink-cardboard-sketch/Zanark-Ink-Cardboard-Sketch.blend",
+      "edition": "joint-fit",
+      "shelf": false,
+      "bytes": 95390832,
+      "sha256": "6f6f80a65cd27de05bbf87344676dac1684f70e8c92144021ce41f9169291d19"
+    },
+    {
+      "path": "zanark-ink-cardboard-sketch/Zanark-Ink-Cardboard-Sketch.glb",
+      "edition": "joint-fit",
+      "shelf": true,
+      "bytes": 36730292,
+      "sha256": "dde1b55f3464a11d1c0f29aaa9de06f97c0adc9c98b818167f5d75b6ce5d38c3"
     },
     {
       "path": "zanark-ink-cardboard/Zanark-Ink-Cardboard.blend",

@@ -1,4 +1,4 @@
-"""Fit the original Chibi Ink headphones over a low-resolution carton on Ink Drape."""
+"""Fit Chibi Ink headphones over either the pixel or hand-drawn carton on Ink Drape."""
 
 import argparse
 import hashlib
@@ -41,7 +41,7 @@ def keep(table, indices):
     return [table[i] for i in ordered], {i: j for j, i in enumerate(ordered)}
 
 
-def remove_portrait(asset):
+def remove_portrait(asset, stem):
     doc = asset.doc
     meshes, materials, nodes = (doc[k] for k in ("meshes", "materials", "nodes"))
     selected = [node for node in nodes if node.get("name") in REPLACE]
@@ -86,8 +86,8 @@ def remove_portrait(asset):
     asset.binary = data
     doc["buffers"][0]["byteLength"] = len(data)
     owner = doc["nodes"][scene["nodes"][0]]
-    owner["name"] = STEM + " - humanoid"
-    owner["extras"].update(edition=STEM, source=DONOR.stem)
+    owner["name"] = stem + " - humanoid"
+    owner["extras"].update(edition=stem, source=DONOR.stem)
 
 
 def paper_atlas():
@@ -369,31 +369,48 @@ def headset(asset, ink):
     assert not original
 
 
-def material_with_atlas(asset):
+def material_with_atlas(asset, image, name, pixelated):
     doc = asset.doc
     output = BytesIO()
-    paper_atlas().save(output, "PNG")
-    doc["samplers"].append({"magFilter": 9728, "minFilter": 9728, "wrapS": 33071, "wrapT": 33071})
-    index = add_texture(asset, "Cardboard - pixel kraft and print", output.getvalue(), len(doc["samplers"])-1)
+    image.save(output, "PNG")
+    sampler = 0
+    if pixelated:
+        sampler = len(doc["samplers"])
+        doc["samplers"].append({"magFilter": 9728, "minFilter": 9728, "wrapS": 33071, "wrapT": 33071})
+    index = add_texture(asset, name, output.getvalue(), sampler)
     return {"pbrMetallicRoughness": {"baseColorFactor": [0, 0, 0, 1],
                                      "metallicFactor": 0, "roughnessFactor": 1},
             "emissiveTexture": {"index": index}, "emissiveFactor": [1, 1, 1]}
 
 
-def build(source, output):
+def build(source, output, sketch=False):
     source, output = source.resolve(), output.resolve()
     if (output.exists() or not output.is_relative_to(LOCAL.resolve()) or
             sha(source) != SOURCE_SHA or sha(INK) != INK_SHA):
         raise ValueError("Use the pinned Ink Drape, original Chibi Ink and a fresh directory within .local.")
+    stem = STEM + "-Sketch" if sketch else STEM
     asset = Asset(source)
-    remove_portrait(asset)
+    remove_portrait(asset, stem)
     headset(asset, Asset(INK))
-    material = material_with_atlas(asset)
-    for name, build_form in (("printed kraft carton", carton), ("folded bottom flaps", flaps)):
-        surface = Surface()
-        build_form(surface)
-        surface.add(asset, "Cardboard - " + name, material)
-    stamp, closed = lettering()
+    box, folds = Surface(), Surface()
+    if sketch:
+        from joint_fit import cardboard_sketch
+
+        outline, stamp = Surface(), Surface()
+        material = material_with_atlas(asset, cardboard_sketch.atlas(), "Cardboard - hand-drawn kraft", False)
+        cardboard_sketch.carton(box, outline, WALL, BOTTOM, LID, BACK, FRONT)
+        cardboard_sketch.flaps(folds, WALL, BOTTOM, BACK, FRONT)
+        closed = cardboard_sketch.eyes(stamp, FRONT)
+    else:
+        material = material_with_atlas(asset, paper_atlas(), "Cardboard - pixel kraft and print", True)
+        carton(box)
+        flaps(folds)
+        stamp, closed = lettering()
+    box.add(asset, "Cardboard - printed kraft carton", material)
+    folds.add(asset, "Cardboard - folded bottom flaps", material)
+    if sketch:
+        outline.add(asset, "Cardboard - crayon contour", material)
+        asset.doc["nodes"][-1]["extras"] = {"inkStroke": True}
     carrier = stamp.add(asset, "Cardboard - KC ink stamp", material)
     expressions(asset, carrier, stamp.points, closed)
     doc = asset.doc
@@ -401,21 +418,22 @@ def build(source, output):
     samples = sum(a["count"] for a in doc["accessors"])
     assert samples < 6_000_000 and sha(source) == SOURCE_SHA
     output.mkdir(parents=True)
-    dest = output / (STEM + ".glb")
+    dest = output / (stem + ".glb")
     asset.save(dest)
-    item = {"name": STEM, "input": SOURCE_SHA, "sha256": sha(dest), "bytes": dest.stat().st_size,
+    item = {"name": stem, "input": SOURCE_SHA, "sha256": sha(dest), "bytes": dest.stat().st_size,
             "meshes": len(doc["meshes"]), "triangles": triangles, "accessorSamples": samples,
             "fit": {"pivotsMm": landmarks("chibi")}, "bindings": 12, "controls": 12}
-    (output / "authoring.json").write_text(json.dumps(
-        {"source": DONOR.as_posix(), "headset": INK_SHA, "script": sha(Path(__file__)), "editions": [item]},
-        indent=2) + "\n",
-        encoding="utf-8")
-    print(STEM, triangles, "triangles;", samples, "accessor samples;", item["sha256"])
+    report = {"source": DONOR.as_posix(), "headset": INK_SHA, "script": sha(Path(__file__)), "editions": [item]}
+    if sketch:
+        report["sketch"] = sha(Path(cardboard_sketch.__file__))
+    (output / "authoring.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print(stem, triangles, "triangles;", samples, "accessor samples;", item["sha256"])
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=ROOT / "models" / DONOR)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--sketch", action="store_true", help="Build the separate all-Ink carton edition.")
     args = parser.parse_args()
-    build(args.source, args.output)
+    build(args.source, args.output, args.sketch)

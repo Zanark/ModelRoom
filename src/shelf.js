@@ -5,6 +5,7 @@ export const parkside = 'zanark-ink-parkside';
 export const detailedInk = 'trickroommodelzanark-ink-outline';
 export const roundHood = 'zanark-ink-drape-round';
 export const inkCardboard = 'zanark-ink-cardboard';
+export const inkCardboardSketch = 'zanark-ink-cardboard-sketch';
 export const inkHoods = [
   ['Zanark-Ink-Drape', 'Zanark / Ink Drape', 'Rounded hood down / headphones',
     'The oversized round hood rests against the sweatshirt. Orbit from above to see the rim and lining.'],
@@ -21,7 +22,10 @@ export const inkHoods = [
 
 const inkSource = 'trickroommodelzanark-chibi-ink';
 const ink = new Map([
-  [inkCardboard, ['Zanark / Ink Cardboard', 'PS1-style KC carton / Chibi Ink headphones']],
+  [inkCardboard, ['Zanark / Ink Cardboard', 'PS1-style KC carton / Chibi Ink headphones',
+    'K and C are the eyes. Pause the Studio demo at 2 seconds to see both blink into dashes. Only the carton is pixelated; the headphones and outfit keep their Chibi Ink finish.']],
+  [inkCardboardSketch, ['Zanark / Ink Cardboard Sketch', 'All-Ink KC carton / Chibi Ink headphones',
+    'A soft, hand-drawn cardboard head with rounded corners, crayon edges and folded paper flaps. The K and C wink separately and close to dashes. The pixel carton is a separate model.']],
   [detailedInk, ['Zanark / Detailed Ink Outline', 'Fitted / black hair and graphite']],
   [parkside, ['Zanark / Ink Parkside', 'Open overshirt / olive cargos']],
   [afterHours, ['Zanark / Ink After Hours', 'Layered tee / black cargos']],
@@ -83,11 +87,8 @@ export function createShelf(files) {
       : ink.has(key) || hood || file.study ? inkSource : key.slice(0, -4);
     const original = originals.find((asset) => asset.key === source);
     if (!original) throw new Error(`Unknown fitted model: ${filename}`);
-    const [name, detail] = ink.get(key) ?? [hood?.name ?? file.study?.name ?? `${original.name} / Fit`,
-      hood?.detail ?? file.study?.detail ?? 'Joint fit'];
-    const description = key === inkCardboard
-      ? 'K and C are the eyes. Pause the Studio demo at 2 seconds to see both blink into dashes. Only the carton is pixelated; the headphones and outfit keep their Chibi Ink finish.'
-      : hood?.description ?? file.study?.description;
+    const [name, detail, description] = ink.get(key) ?? [hood?.name ?? file.study?.name ?? `${original.name} / Fit`,
+      hood?.detail ?? file.study?.detail ?? 'Joint fit', hood?.description ?? file.study?.description];
     return { ...file, key, name, detail, description,
       filename, source, family: original.family, preview: preview(key), button: `${key}-model`, stage: original.stage };
   });

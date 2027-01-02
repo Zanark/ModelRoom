@@ -1,5 +1,37 @@
 # Verification record
 
+## Ink Cardboard Sketch - 2027-01-02
+
+[Sketch](https://zanark.github.io/ModelRoom/#zanark-ink-cardboard-sketch)
+is a separate card, not a switch on the [pixel carton](https://zanark.github.io/ModelRoom/#zanark-ink-cardboard).
+The original builder still reproduces the same pixel GLB. For Sketch, run
+`python -B scripts\author-ink-cardboard.py --sketch --output .local\sketch-candidate`
+in an authoring checkout with the two pinned GLB inputs, NumPy, SciPy,
+Pillow and a fresh output directory. It retains the same meter scale, Y up,
++Z front, floor origin, 5.5-degree tilt, headset, fitted joints and two
+garment options. The 21 retained headset and outfit surfaces, both donor
+images and inverse binds match the earlier character.
+
+The new illustrated paper uses a rounded shell, a reversed crayon outline
+and curved flaps. An early dark lid was traced to outward-facing triangles
+on the back of that outline. The revised 52 outline cap triangles all face
+inward. The tape is visible in the [raised view](images/gallery/ink-cardboard-sketch.png).
+Front, both profiles, rear, lid, wave, winks and closed eyes were inspected.
+
+The 36,730,292-byte neutral GLB has 715,605 triangles and 4,245,206
+accessor samples. Validation found no errors and 25 parented-skin
+warnings. Blender 4.5.14 LTS reopened the sanitized master with 25 skinned
+meshes, three packed images and linear filtering throughout. The graphical
+Godot 4.5.1 rehearsal ran 32 observations, all 12 expression channels and
+the jogger drill. Native captures showed independent winks and both dashes
+with the jaw active. This is not an appearance approval or a camera test.
+
+Edge verified each eye independently and both together, before and after
+the 38,735,056-byte six-clip Sketch export. The same regression still checks
+the square-ended blinks on the earlier PS1 edition. The local Pages build
+opened both cards among 53 models; only the three Sketch archive entries
+were added to the 147 earlier records.
+
 ## Ink Cardboard - 2027-01-02
 
 The first [Ink Cardboard](https://zanark.github.io/ModelRoom/#zanark-ink-cardboard)

@@ -388,6 +388,16 @@
       "marker": "modelroom:workstream:modelroom-38",
       "managedStart": "<!-- modelroom:managed:start -->",
       "managedEnd": "<!-- modelroom:managed:end -->"
+    },
+    "modelroom-39": {
+      "path": "TODO\\39_INK_CARDBOARD_SKETCH.todo",
+      "issueNumber": 37,
+      "issueId": "I_kwDOVmgPW88AAAABvBNPkA",
+      "issueUrl": "https://github.com/Zanark/ModelRoom/issues/37",
+      "projectItemId": "PVTI_lAHOAe2wCs4BqpKDzhXU_sk",
+      "marker": "modelroom:workstream:modelroom-39",
+      "managedStart": "<!-- modelroom:managed:start -->",
+      "managedEnd": "<!-- modelroom:managed:end -->"
     }
   }
 }

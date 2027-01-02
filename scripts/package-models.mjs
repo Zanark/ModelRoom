@@ -66,6 +66,7 @@ await pair('zanark-ink-after-hours/Zanark-Ink-After-Hours', 'joint-fit', 'Zanark
 await pair('zanark-ink-parkside/Zanark-Ink-Parkside', 'joint-fit', 'Zanark-Ink-Parkside');
 await pair('zanark-ink-outline/TrickRoomModelZanark-Ink-Outline', 'joint-fit', 'TrickRoomModelZanark-Ink-Outline');
 await pair('zanark-ink-cardboard/Zanark-Ink-Cardboard', 'joint-fit', 'Zanark-Ink-Cardboard');
+await pair('zanark-ink-cardboard-sketch/Zanark-Ink-Cardboard-Sketch', 'joint-fit', 'Zanark-Ink-Cardboard-Sketch');
 for (const { folder, stem } of inkHoods) {
   await pair(`${folder}/${stem}`, 'joint-fit', stem, `${folder}/preview.png`);
 }

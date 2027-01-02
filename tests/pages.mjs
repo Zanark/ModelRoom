@@ -2,7 +2,7 @@ import { chromium, expect } from '@playwright/test';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { preview } from 'vite';
-import { afterHours, parkside, detailedInk, families, inkCardboard, inkHoods, roundHood } from '../src/shelf.js';
+import { afterHours, parkside, detailedInk, families, inkCardboard, inkCardboardSketch, inkHoods, roundHood } from '../src/shelf.js';
 
 const hosted = process.argv.includes('--hosted');
 const all = process.argv.includes('--all');
@@ -151,14 +151,14 @@ try {
   await page.close();
   const checks = all ? manifest.models.filter((item) => item !== ink && item !== animated)
     : manifest.models.filter((item) => hoodKeys.has(item.key) ||
-      ['trickroommodelzanark-chibi-fit', parkside, detailedInk, inkCardboard].includes(item.key));
+      ['trickroommodelzanark-chibi-fit', parkside, detailedInk, inkCardboard, inkCardboardSketch].includes(item.key));
   for (const item of checks) {
     const tab = await browser.newPage({ viewport: { width: 1280, height: 840 } });
     const urls = observe(tab);
     await tab.goto(`${base}#${item.key}`, { waitUntil: 'commit' });
     await opened(tab, item, urls);
-    if (item.key === inkCardboard) {
-      await expect(tab.locator(`[data-family="ink"] [data-model-key="${inkCardboard}"]`)).toHaveAttribute('aria-pressed', 'true');
+    if (item.key === inkCardboard || item.key === inkCardboardSketch) {
+      await expect(tab.locator(`[data-family="ink"] [data-model-key="${item.key}"]`)).toHaveAttribute('aria-pressed', 'true');
       await expect(tab.locator('#trickroom-summary')).toContainText('21 joints · 12/12 expressions · Canonical layout');
       await stageDownload(tab, item);
     }

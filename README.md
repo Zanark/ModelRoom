@@ -12,7 +12,7 @@
   <a href="docs/UNITY.md">Unity</a>
 </p>
 
-**Model Room** is a 3D workbench for inspecting, posing and editing models in your browser. [Browse 52 models by family](https://zanark.github.io/ModelRoom/) or jump into [Zanark / Ink Cardboard](https://zanark.github.io/ModelRoom/#zanark-ink-cardboard). One shelf keeps related editions together. Only the model you open loads in 3D. Your imports and edits stay in your tab.
+**Model Room** is a 3D workbench for inspecting, posing and editing models in your browser. [Browse 53 models by family](https://zanark.github.io/ModelRoom/) or jump into [Zanark / Ink Cardboard Sketch](https://zanark.github.io/ModelRoom/#zanark-ink-cardboard-sketch). One shelf keeps related editions together. Only the model you open loads in 3D. Your imports and edits stay in your tab.
 
 *On the cover: three separate WebGL captures composited together. The workbench opens one model at a time.*
 
@@ -66,6 +66,10 @@ Try **Face** at **2 s** in the demo. Compare [original Ink](https://zanark.githu
 The three dropped hoods now rest close to the back. In **Bring it to life > TrickRoom**, try **Torso sway** with **Hoodie cloth**, or **Godot step test** with **Jogger cloth**. Both switches are independent. The fitted hood is part of the download; spring motion is preview-only.
 
 ## Ink Cardboard
+
+<a href="https://zanark.github.io/ModelRoom/#zanark-ink-cardboard-sketch"><img src="docs/images/gallery/ink-cardboard-sketch.png" width="720" alt="A chibi wearing a honey-colored carton with curved ink edges, hand-drawn handling arrows and soft KC eyes, including a wink and a blink."></a>
+
+*[Ink Cardboard Sketch](https://zanark.github.io/ModelRoom/#zanark-ink-cardboard-sketch) carries the Chibi Ink finish onto the box itself. The lid rolls over the corners, the paper folds have pencil edges, and each eye closes into a round-ended dash.*
 
 <a href="https://zanark.github.io/ModelRoom/#zanark-ink-cardboard"><img src="docs/images/gallery/ink-cardboard.png" width="720" alt="Ink chibi wearing a pixelated KC carton and the original sketched headphones. The K winks into a dash, then both eyes close."></a>
 
