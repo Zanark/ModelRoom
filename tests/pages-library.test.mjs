@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 import { digest, pack, publicationFiles, publicLibrary } from '../scripts/pages-library.mjs';
-import { modelFamilies } from '../src/shelf.js';
+import { inkCardboard, modelFamilies } from '../src/shelf.js';
 import { unpack } from '../src/pages/unpack.js';
 
 const catalog = JSON.parse(await readFile(new URL('../models/catalog.json', import.meta.url)));
@@ -23,6 +23,9 @@ test('one catalog groups the original, fit and animated variants and excludes re
   const ink = groups.find(({ key }) => key === 'ink').models;
   assert.ok(ink.some(({ key }) => key === 'trickroommodelzanark-chibi-ink'));
   assert.ok(ink.some(({ key }) => key === 'zanark-ink-drape-round'));
+  const cardboard = ink.find(({ key }) => key === inkCardboard);
+  assert.ok(cardboard?.stage && cardboard.preview);
+  assert.equal(cardboard.path, 'zanark-ink-cardboard/Zanark-Ink-Cardboard.glb');
   for (const key of ['trickroom-demomodelroom', 'urban-beat-neck-clearance']) {
     const parent = originals.find((item) => item.key === key);
     const clip = extras.find((item) => item.key === `animated-${key}`);

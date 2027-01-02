@@ -1,0 +1,32 @@
+38 Ink Cardboard chibi
+Status: IN_PROGRESS
+Milestone: A separate fitted chibi wears a PS1-style cardboard head and an outside-mounted headset over the existing Ink outfit.
+Dependencies: 29_CHARACTER_JOINT_FIT.todo, 32_GITHUB_PAGES.todo, 37_INK_HOOD_CONTACT_AND_CLOTH.todo
+Workstream-ID: modelroom-38
+Issue: https://github.com/Zanark/ModelRoom/issues/36
+Project: https://github.com/users/Zanark/projects/11
+Purpose:
+Keep the black graphite-outlined hoodie, olive cargos and light shoes.
+Replace only the head presentation with a chunky printed carton and
+headphones fitted around its top and sides. Apply the retro treatment
+to the cardboard, not the outfit or headset.
+Tasks:
+- [x] Author the carton, lining, flaps, printed details and seated headset.
+- [x] Verify the preserved outfit, moving rig, browser exports and actual Godot and Blender reads.
+- [ ] Publish one separate model and verify the deployed viewer and downloads.
+Acceptance criteria:
+The KC print, tape and bottom flaps read as cardboard from more than
+one angle, and the headphones sit on the outside and turn with the head.
+Only the carton has a pixel texture. The source Ink outfit and earlier
+editions stay unchanged. The live catalog gains a separate fitted card.
+Completion evidence:
+Matched front, rear, side and wave views were reviewed. The GLB validated
+and ran the camera-free stage exercise. The sanitized packed master reopened
+in Blender with two packed maps. Edge verified the unchanged wardrobe,
+rigid head attachment, original stage bytes and six-clip reimport. Live
+readback is pending.
+Completion log:
+- 2027-01-02: Selected the fitted Ink Drape as the wardrobe and rig donor.
+  The new character is a separate delivery; source garments stay untouched.
+- 2027-01-02: Built a lined, pixel-textured carton and fitted smooth cups
+  to its walls. The KC print is the only expression carrier.

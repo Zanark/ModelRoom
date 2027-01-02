@@ -22,6 +22,8 @@ Workstream 37 uses [issue 35](https://github.com/Zanark/ModelRoom/issues/35)
 and one Project 11 item for the dropped hood back fit and separate cloth
 previews. The same issue and item read back Closed/Completed and Done after
 the new models and browser controls were verified on Pages.
+Workstream 38 uses [issue 36](https://github.com/Zanark/ModelRoom/issues/36)
+and one Project 11 item for the separate Ink Cardboard chibi.
 
 ## GitHub Pages
 
@@ -176,7 +178,7 @@ Index00 and perpetual ledger02 are excluded. All eight required fields remain.
 ## This repository's adoption
 
 - Repository: public `Zanark/ModelRoom`; mirror only public-safe workstream text.
-- TODO directory: `TODO`; finite workstreams 01 and 03-37, excluding index 00
+- TODO directory: `TODO`; finite workstreams 01 and 03-38, excluding index 00
   and ledger 02. Workstream 21 remains separately unsettled.
 - Actual issues: foundation [#1](https://github.com/Zanark/ModelRoom/issues/1),
   rigging [#2](https://github.com/Zanark/ModelRoom/issues/2), local shelf/shared
@@ -216,7 +218,8 @@ Index00 and perpetual ledger02 are excluded. All eight required fields remain.
   Detailed Ink Outline [#32](https://github.com/Zanark/ModelRoom/issues/32)
   the Ink hood library [#33](https://github.com/Zanark/ModelRoom/issues/33)
   the grouped shelf and Ink corrections [#34](https://github.com/Zanark/ModelRoom/issues/34)
-  and the Ink hood contact and cloth previews [#35](https://github.com/Zanark/ModelRoom/issues/35).
+  the Ink hood contact and cloth previews [#35](https://github.com/Zanark/ModelRoom/issues/35)
+  and Ink Cardboard [#36](https://github.com/Zanark/ModelRoom/issues/36).
   Reference likeness remains in progress despite completed rig/export checks;
   the supplied-mesh finish and subsequent rig/paint repair are separate
   completed workstreams.

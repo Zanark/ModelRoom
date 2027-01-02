@@ -28,6 +28,7 @@ const urls = import.meta.glob([
   '/.local/zanark-ink-final/Zanark-Ink-Final.glb',
   '/.local/zanark-ink-after-hours/Zanark-Ink-After-Hours.glb',
   '/.local/zanark-ink-parkside/Zanark-Ink-Parkside.glb',
+  '/.local/zanark-ink-cardboard/Zanark-Ink-Cardboard.glb',
   '/.local/ink-studies/zanark-ink-drape/Zanark-Ink-Drape.glb',
   '/.local/ink-studies/zanark-ink-hood-up/Zanark-Ink-Hood-Up.glb',
   '/.local/ink-studies/zanark-ink-drape-ears/Zanark-Ink-Drape-Ears.glb',

@@ -241,6 +241,46 @@ and return**. Why does only one spring wait? If the stage download
 opened with both switches off, should the old gap reappear?
 [Separate tracking, preview and asset](#mr01-ar7).
 
+### MR01-W5. An animated print on a rigid cardboard head
+
+[Ink Cardboard](https://zanark.github.io/ModelRoom/#zanark-ink-cardboard)
+looks like the same outfit with a carton pulled over the head. Nothing
+in the Ink atlas had to become blocky. The carton has its own small kraft
+texture and a nearest-neighbor sampler, so each visible texel stays a
+discrete patch of color. The black sweatshirt and crayon seams retain
+their texture and weights. The headset uses rounded geometry and smooth
+normals, not the carton sampler.
+
+<img src="../../images/gallery/ink-cardboard.png" width="620" alt="Ink Cardboard from the front, close up and from the back, showing the KC stamp, rounded headphones and lowered hood.">
+
+*MR01-F8. Three views of the January 2 model in Edge. The close view
+separates the printed pixels from the smooth headphones; the rear view
+shows the round hood and how the band wraps over the box.*
+
+Start the headset fit from the outside of the box, not the old ears.
+The box walls sit about 436 mm from the model's vertical centerline.
+The inner cushion extends to 433 mm, so it seats against the wall
+without drawing the visible cup inside it. The headband's padded
+underside touches the top but the ivory arch remains outside. Assign all
+three cardboard surfaces and every headphone part to Head. Turning that
+joint moves the whole attachment as one object.
+
+A print baked into a texture would turn with the head but could not
+respond separately to a blink. Trace each row of the little pixel mask.
+A row with two separate spans has four transitions; connect each start
+to its end and make one quad, not a quad for every pixel and not one
+plate across the holes. Blinks and brows compress or raise each half;
+gaze shifts the print and jaw/smile reshape its lower edge. The twelve
+targets affect only that carrier. The box, flaps, headphones and body
+stay unchanged at a fixed head pose. The build takes one pass over the
+pixel mask and emits two triangles per filled run; there is no browser
+shader or webcam dependency.
+
+<a id="mr01-r8"></a>
+**MR01-R8.** A neutral render is correct, but a head turn leaves the
+headband behind. Would changing the sampler or the print targets fix
+it? [Check which object owns the movement](#mr01-ar8).
+
 ### Why two sleeves need two edges
 
 Open [Ink After Hours](https://zanark.github.io/ModelRoom/#zanark-ink-after-hours)
@@ -483,6 +523,14 @@ new offsets only where there is tracking. The stage GLB has the new
 resting vertices; neither temporary spring lives inside it.
 [Return to R7](#mr01-r7).
 
+<a id="mr01-ar8"></a>
+**MR01-AR8.** No. A sampler defines how a texture looks, and a target
+defines how the print changes within the face panel. Project a point
+from each rigid part into Head space before and after the turn. If the
+coordinates change, look at that part's bone slot and inverse bind.
+If they agree but the band floats in both views, check its fit at rest.
+[Return to R8](#mr01-r8).
+
 ## Source register
 
 First teaching chapter, with garment updates through **2027-01-02**. IDs below are
@@ -509,6 +557,7 @@ includes the current editions but not the raw references or motion captures.
 | MR01-S15 | [Full-size ink](../../../scripts/author-detailed-ink.py) `outline`, `cargo`, `trace`, `build` (`8eda2fd0e433`) and [hoodie envelope](../../../scripts/ink-hood-envelope.py) `build` (`b1cafd47413e`) | MR01-F5 and R5; independent simplified outline, projected marks and stage sample budget |
 | MR01-S16 | [Ink hood assets](../../../models/ink-studies) and [ear and shelf verification](../../VERIFICATION.md#model-families-and-ink-ear-fit---2027-01-02), January 2 | MR01-F6 and R6; earlier opening, seated head-only ears, matched crayon tuck and separate stage checks |
 | MR01-S17 | [Hoodie spring](../../../src/rig/trickroom-hoodie.js) `bindHoodie`, `simulate`, `reset` (`13ded29f03f6`) and [contact verification](../../VERIFICATION.md#ink-hood-contact-and-cloth---2027-01-02) | MR01-F7, W4 and R7; measured rest fit and a bounded preview, not exported simulation |
+| MR01-S18 | [Cardboard authoring](../../../scripts/author-ink-cardboard.py) `remove_portrait`, `carton`, `lettering`, `headset` (`9b721f430029`) and [browser regression](../../../tests/browser/ink-cardboard.spec.mjs) | MR01-F8, W5 and R8; disjoint texture finish, preserved outfit and rigid attachment |
 
 [Verification and reproduction](../../VERIFICATION.md#trickroom-godot-stage)
 distinguishes the actual Godot runs from this browser exercise. The next

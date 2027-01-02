@@ -4,6 +4,7 @@ export const afterHours = 'zanark-ink-after-hours';
 export const parkside = 'zanark-ink-parkside';
 export const detailedInk = 'trickroommodelzanark-ink-outline';
 export const roundHood = 'zanark-ink-drape-round';
+export const inkCardboard = 'zanark-ink-cardboard';
 export const inkHoods = [
   ['Zanark-Ink-Drape', 'Zanark / Ink Drape', 'Rounded hood down / headphones',
     'The oversized round hood rests against the sweatshirt. Orbit from above to see the rim and lining.'],
@@ -20,6 +21,7 @@ export const inkHoods = [
 
 const inkSource = 'trickroommodelzanark-chibi-ink';
 const ink = new Map([
+  [inkCardboard, ['Zanark / Ink Cardboard', 'PS1-style carton / ivory headphones']],
   [detailedInk, ['Zanark / Detailed Ink Outline', 'Fitted / black hair and graphite']],
   [parkside, ['Zanark / Ink Parkside', 'Open overshirt / olive cargos']],
   [afterHours, ['Zanark / Ink After Hours', 'Layered tee / black cargos']],
@@ -83,7 +85,10 @@ export function createShelf(files) {
     if (!original) throw new Error(`Unknown fitted model: ${filename}`);
     const [name, detail] = ink.get(key) ?? [hood?.name ?? file.study?.name ?? `${original.name} / Fit`,
       hood?.detail ?? file.study?.detail ?? 'Joint fit'];
-    return { ...file, key, name, detail, description: hood?.description ?? file.study?.description,
+    const description = key === inkCardboard
+      ? 'A pixel-textured KC carton with folded flaps and outside-mounted ivory headphones. The black Ink hoodie, olive cargos and sneakers use their original finish.'
+      : hood?.description ?? file.study?.description;
+    return { ...file, key, name, detail, description,
       filename, source, family: original.family, preview: preview(key), button: `${key}-model`, stage: original.stage };
   });
   const base = originals.map((asset) => ({ ...asset, ...urls.get(asset.path), preview: preview(asset.key) }));

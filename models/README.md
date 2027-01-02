@@ -1,9 +1,10 @@
 # Model library
 
-The [online library](https://zanark.github.io/ModelRoom/) opens **51 GLBs**: 17 original, 25 fitted and nine animated editions. One shelf groups them by family: Zanark Ink, Zanark Detailed, Zanark Chibi Crayon, Zanark Signature, Chibi Cat and Urban Beat. Switching editions never requires replacing a file.
+The [online library](https://zanark.github.io/ModelRoom/) opens **52 GLBs**: 17 original, 26 fitted and nine animated editions. One shelf groups them by family: Zanark Ink, Zanark Detailed, Zanark Chibi Crayon, Zanark Signature, Chibi Cat and Urban Beat. Switching editions never requires replacing a file.
 
 | Start here | GLB | Editable Blender file |
 | --- | --- | --- |
+| [Ink Cardboard](https://zanark.github.io/ModelRoom/#zanark-ink-cardboard) · PS1-style KC carton, ivory headset and regular Ink outfit | [Model](zanark-ink-cardboard/Zanark-Ink-Cardboard.glb) | [Master](zanark-ink-cardboard/Zanark-Ink-Cardboard.blend) |
 | [Ink Round Hood](https://zanark.github.io/ModelRoom/#zanark-ink-drape-round) · round hollow hood, visible ears, no headset | [Model](ink-studies/zanark-ink-drape-round/Zanark-Ink-Drape-Round.glb) | [Master](ink-studies/zanark-ink-drape-round/Zanark-Ink-Drape-Round.blend) |
 | [Ink Gathered Hood](https://zanark.github.io/ModelRoom/#zanark-ink-drape-ears) · gathered rear hood, visible ears, no headset | [Model](ink-studies/zanark-ink-drape-ears/Zanark-Ink-Drape-Ears.glb) | [Master](ink-studies/zanark-ink-drape-ears/Zanark-Ink-Drape-Ears.blend) |
 | [Ink Drape](https://zanark.github.io/ModelRoom/#zanark-ink-drape) · rounded hood down, ivory headset | [Model](ink-studies/zanark-ink-drape/Zanark-Ink-Drape.glb) | [Master](ink-studies/zanark-ink-drape/Zanark-Ink-Drape.blend) |
@@ -22,7 +23,7 @@ The [catalog](catalog.json) gives each delivery's path, role, size and digest. C
 
 ## Smaller checkout
 
-The archive uses **Git LFS** for 51 GLBs and 51 Blender files. The 42 still editions each have a thumbnail; animated editions share their parent's thumbnail. To try just Ink Round Hood and the ordinary detailed fit, start in PowerShell with Git LFS installed:
+The archive uses **Git LFS** for 52 GLBs and 52 Blender files. The 43 still editions each have a thumbnail; animated editions share their parent's thumbnail. To try just Ink Round Hood and the ordinary detailed fit, start in PowerShell with Git LFS installed:
 
 ```powershell
 $env:GIT_LFS_SKIP_SMUDGE = '1'

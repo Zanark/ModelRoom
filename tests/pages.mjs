@@ -2,7 +2,7 @@ import { chromium, expect } from '@playwright/test';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { preview } from 'vite';
-import { afterHours, parkside, detailedInk, families, inkHoods, roundHood } from '../src/shelf.js';
+import { afterHours, parkside, detailedInk, families, inkCardboard, inkHoods, roundHood } from '../src/shelf.js';
 
 const hosted = process.argv.includes('--hosted');
 const all = process.argv.includes('--all');
@@ -39,6 +39,7 @@ try {
     return requests;
   }
   async function opened(page, item, requests) {
+    await expect(page.locator('#viewport')).toHaveAttribute('data-ready', 'true', { timeout: 75000 });
     await expect(page.locator('#model-title')).toHaveText(item.name, { timeout: 75000 });
     expect(requests).toEqual([new URL(item.url, base).href]);
     expect(await page.evaluate(() => window.modelRoom.snapshot().triangles)).toBeGreaterThan(0);
@@ -149,12 +150,18 @@ try {
   await expect(page.locator('#export-glb')).toBeDisabled();
   await page.close();
   const checks = all ? manifest.models.filter((item) => item !== ink && item !== animated)
-    : manifest.models.filter((item) => hoodKeys.has(item.key) || ['trickroommodelzanark-chibi-fit', parkside, detailedInk].includes(item.key));
+    : manifest.models.filter((item) => hoodKeys.has(item.key) ||
+      ['trickroommodelzanark-chibi-fit', parkside, detailedInk, inkCardboard].includes(item.key));
   for (const item of checks) {
     const tab = await browser.newPage({ viewport: { width: 1280, height: 840 } });
     const urls = observe(tab);
-    await tab.goto(`${base}#${item.key}`);
+    await tab.goto(`${base}#${item.key}`, { waitUntil: 'commit' });
     await opened(tab, item, urls);
+    if (item.key === inkCardboard) {
+      await expect(tab.locator(`[data-family="ink"] [data-model-key="${inkCardboard}"]`)).toHaveAttribute('aria-pressed', 'true');
+      await expect(tab.locator('#trickroom-summary')).toContainText('21 joints · 12/12 expressions · Canonical layout');
+      await stageDownload(tab, item);
+    }
     if (hoodKeys.has(item.key)) {
       const bytes = item.key === roundHood ? roundBytes : await stageDownload(tab, item);
       const doc = JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)));

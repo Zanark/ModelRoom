@@ -12,7 +12,7 @@
   <a href="docs/UNITY.md">Unity</a>
 </p>
 
-**Model Room** is a 3D workbench for inspecting, posing and editing models in your browser. [Browse 51 models by family](https://zanark.github.io/ModelRoom/) or jump into [Zanark / Ink Round Hood](https://zanark.github.io/ModelRoom/#zanark-ink-drape-round). One shelf keeps related editions together. Only the model you open loads in 3D. Your imports and edits stay in your tab.
+**Model Room** is a 3D workbench for inspecting, posing and editing models in your browser. [Browse 52 models by family](https://zanark.github.io/ModelRoom/) or jump into [Zanark / Ink Cardboard](https://zanark.github.io/ModelRoom/#zanark-ink-cardboard). One shelf keeps related editions together. Only the model you open loads in 3D. Your imports and edits stay in your tab.
 
 *On the cover: three separate WebGL captures composited together. The workbench opens one model at a time.*
 
@@ -64,6 +64,12 @@ Try **Face** at **2 s** in the demo. Compare [original Ink](https://zanark.githu
 *Left: [Ink Round Hood](https://zanark.github.io/ModelRoom/#zanark-ink-drape-round), with the hair tucked around the ear. Right: [Ink Drape](https://zanark.github.io/ModelRoom/#zanark-ink-drape), with the same round lining and the headset. [Ink Gathered Hood](https://zanark.github.io/ModelRoom/#zanark-ink-drape-ears) and [Ink Hood Up](https://zanark.github.io/ModelRoom/#zanark-ink-hood-up) stay separate.*
 
 The three dropped hoods now rest close to the back. In **Bring it to life > TrickRoom**, try **Torso sway** with **Hoodie cloth**, or **Godot step test** with **Jogger cloth**. Both switches are independent. The fitted hood is part of the download; spring motion is preview-only.
+
+## Ink Cardboard
+
+<a href="https://zanark.github.io/ModelRoom/#zanark-ink-cardboard"><img src="docs/images/gallery/ink-cardboard.png" width="720" alt="Three views of a chibi wearing a pixel-textured KC cardboard box, smooth ivory headphones and the original black Ink outfit."></a>
+
+*Actual Model Room views of [Ink Cardboard](https://zanark.github.io/ModelRoom/#zanark-ink-cardboard). Only the carton has the PS1-style texture. Orbit to see the folded flaps, the headband over the top and the unchanged round hood at the back.*
 
 ## Two outfits, one Ink rig
 

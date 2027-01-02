@@ -1,5 +1,34 @@
 # Verification record
 
+## Ink Cardboard - 2027-01-02
+
+[Ink Cardboard](https://zanark.github.io/ModelRoom/#zanark-ink-cardboard)
+is a separate fitted delivery. Its carton is hollow with a lined underside,
+four thick folded flaps, corrugation on the edges, tape, handling arrows and
+an original pixel-shaped KC stamp. The outer shell is about 872 mm wide,
+793 mm high and 731 mm deep before the flaps. The rounded ivory band crosses
+the crown and its cushions seat against the outside sidewalls. Only the carton
+uses the second, 512 x 256 nearest-filtered atlas. The 19 retained surfaces
+keep their Ink Drape geometry, UVs, weights, materials and original atlas.
+
+The 29,473,852-byte neutral GLB has 650,231 triangles, 28 meshes and
+3,757,114 accessor samples. It validated with zero errors and the existing
+parented-skin warning class. The carton and each headset part are bound
+rigidly to Head, while all twelve expression channels act on the KC print.
+The graphical Godot 4.5.1 stage ran 32 scripted observations, all twelve
+printed channels and the original jogger cloth exercise. This is not a
+camera or separate Motion Studio Avatar importer qualification.
+
+Actual Edge views from front, side, above and behind, plus the wave,
+were inspected. Edge verified rigid Head-space attachment while turning,
+and the printed expression moved without changing the body or carton.
+The actual 30,445,852-byte animated browser download validated and
+reimported with six clips; the neutral stage download matched by hash.
+The exact public packed master reopened in Blender
+4.5.14 LTS with two packed textures and nearest sampling on the carton.
+Only the new GLB, packed master and card preview were added to the
+catalog; its previous 144 path, size and hash records match exactly.
+
 ## Ink hood contact and cloth - 2027-01-02
 
 The dropped hood now fits the actual sweatshirt back. At heights 0.49,
