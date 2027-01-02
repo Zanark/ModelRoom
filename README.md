@@ -67,9 +67,9 @@ The three dropped hoods now rest close to the back. In **Bring it to life > Tric
 
 ## Ink Cardboard
 
-<a href="https://zanark.github.io/ModelRoom/#zanark-ink-cardboard"><img src="docs/images/gallery/ink-cardboard.png" width="720" alt="Three views of a chibi wearing a pixel-textured KC cardboard box, smooth ivory headphones and the original black Ink outfit."></a>
+<a href="https://zanark.github.io/ModelRoom/#zanark-ink-cardboard"><img src="docs/images/gallery/ink-cardboard.png" width="720" alt="Ink chibi wearing a pixelated KC carton and the original sketched headphones. The K winks into a dash, then both eyes close."></a>
 
-*Actual Model Room views of [Ink Cardboard](https://zanark.github.io/ModelRoom/#zanark-ink-cardboard). Only the carton has the PS1-style texture. Orbit to see the folded flaps, the headband over the top and the unchanged round hood at the back.*
+*In [Ink Cardboard](https://zanark.github.io/ModelRoom/#zanark-ink-cardboard), K and C are the eyes. The close-up shows the Chibi Ink headset fitted over the lid. On the right, a wink and a full blink turn each letter into a dash. Only the carton has the PS1-style finish.*
 
 ## Two outfits, one Ink rig
 

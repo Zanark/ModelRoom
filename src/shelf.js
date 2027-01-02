@@ -21,7 +21,7 @@ export const inkHoods = [
 
 const inkSource = 'trickroommodelzanark-chibi-ink';
 const ink = new Map([
-  [inkCardboard, ['Zanark / Ink Cardboard', 'PS1-style carton / ivory headphones']],
+  [inkCardboard, ['Zanark / Ink Cardboard', 'PS1-style KC carton / Chibi Ink headphones']],
   [detailedInk, ['Zanark / Detailed Ink Outline', 'Fitted / black hair and graphite']],
   [parkside, ['Zanark / Ink Parkside', 'Open overshirt / olive cargos']],
   [afterHours, ['Zanark / Ink After Hours', 'Layered tee / black cargos']],
@@ -86,7 +86,7 @@ export function createShelf(files) {
     const [name, detail] = ink.get(key) ?? [hood?.name ?? file.study?.name ?? `${original.name} / Fit`,
       hood?.detail ?? file.study?.detail ?? 'Joint fit'];
     const description = key === inkCardboard
-      ? 'A pixel-textured KC carton with folded flaps and outside-mounted ivory headphones. The black Ink hoodie, olive cargos and sneakers use their original finish.'
+      ? 'K and C are the eyes. Pause the Studio demo at 2 seconds to see both blink into dashes. Only the carton is pixelated; the headphones and outfit keep their Chibi Ink finish.'
       : hood?.description ?? file.study?.description;
     return { ...file, key, name, detail, description,
       filename, source, family: original.family, preview: preview(key), button: `${key}-model`, stage: original.stage };

@@ -113,12 +113,13 @@ import is not duplicated or automatically re-rigged.
    The three dropped hoods sit close against the sweatshirt even with the
    cloth preview off.
 7. Open [Ink Cardboard](https://zanark.github.io/ModelRoom/#zanark-ink-cardboard)
-   for a separate chibi with a pixel-textured **KC** carton over the head.
-   Orbit above and to the side to see the tape, folded flaps and the ivory
-   headphones fitted outside the box. The black Ink hoodie, olive cargos
-   and light sneakers keep their regular finish and both cloth switches.
-   In **TrickRoom > Every facial channel**, the printed letters move while
-   the carton and headphones stay rigid on the head.
+   for a chibi whose **K and C are the eyes**. The original Chibi Ink
+   headphones wrap over the lid and sit against the two sidewalls.
+   Only the cardboard is pixelated. The outfit and cloth switches are
+   unchanged. In **TrickRoom > Studio demo**, pause at **2 s** for `- -`.
+   In **Every facial channel**, **0.5 s** shows `K -` and **1.5 s** shows
+   `- C`. The left and right blink controls refer to the character's
+   own sides. Rewind to open both eyes again.
 
 **In the separate Godot app (authoring workspace only):** the neutral GLB cannot change Studio's
 incoming targets. The fitted wave and knee exercise are also available

@@ -2,32 +2,39 @@
 
 ## Ink Cardboard - 2027-01-02
 
-[Ink Cardboard](https://zanark.github.io/ModelRoom/#zanark-ink-cardboard)
-is a separate fitted delivery. Its carton is hollow with a lined underside,
-four thick folded flaps, corrugation on the edges, tape, handling arrows and
-an original pixel-shaped KC stamp. The outer shell is about 872 mm wide,
-793 mm high and 731 mm deep before the flaps. The rounded ivory band crosses
-the crown and its cushions seat against the outside sidewalls. Only the carton
-uses the second, 512 x 256 nearest-filtered atlas. The 19 retained surfaces
-keep their Ink Drape geometry, UVs, weights, materials and original atlas.
+The first [Ink Cardboard](https://zanark.github.io/ModelRoom/#zanark-ink-cardboard)
+cut at `1a211c6` passed interchange checks but the owner rejected the
+box and substitute headphones. The replacement keeps the same card and
+the 19 Ink Drape wardrobe, neck and hand surfaces. Their vertex streams,
+indices, materials and image match the donor. The two headset surfaces
+use the **original Chibi Ink** indices, UVs and image. The fitted
+positions and normals follow the tilted box instead of the hair.
 
-The 29,473,852-byte neutral GLB has 650,231 triangles, 28 meshes and
-3,757,114 accessor samples. It validated with zero errors and the existing
-parented-skin warning class. The carton and each headset part are bound
-rigidly to Head, while all twelve expression channels act on the KC print.
-The graphical Godot 4.5.1 stage ran 32 scripted observations, all twelve
-printed channels and the original jogger cloth exercise. This is not a
-camera or separate Motion Studio Avatar importer qualification.
+The new carton measures 864 x 709 x 719 mm in its own frame before
+the flaps. Only the paper, flaps and printed eyes use nearest sampling,
+on a 256 x 256 atlas. With the expanded crayon outlines excluded, the
+two cushioned faces meet the sidewalls with about 0.6 and 1.9 mm of
+overlap at their innermost vertices. The hard shell clears both walls.
+Front, side, rear, crown, underside, turn and wave views were inspected.
+A shallower trial exposed a mitten through the front flap in the wave.
+The deeper fold covers it in the sampled pose, not a general collision
+guarantee.
 
-Actual Edge views from front, side, above and behind, plus the wave,
-were inspected. Edge verified rigid Head-space attachment while turning,
-and the printed expression moved without changing the body or carton.
-The actual 30,445,852-byte animated browser download validated and
-reimported with six clips; the neutral stage download matched by hash.
-The exact public packed master reopened in Blender
-4.5.14 LTS with two packed textures and nearest sampling on the carton.
-Only the new GLB, packed master and card preview were added to the
-catalog; its previous 144 path, size and hash records match exactly.
+[Eye states and fit](images/gallery/ink-cardboard.png): a blink closes
+only its own letter into a filled bar. Edge measured aspect and filled
+area in the tilted face plane for both winks, the full demo blink and
+reset, then repeated those checks on the reimported six-clip download.
+The 35,819,332-byte animated export validated. The exact neutral download
+matches the 33,968,708-byte GLB, with 699,775 triangles, 24 meshes and
+4,014,260 accessor samples. It has no validation errors and 24
+parented-skin warnings.
+
+Godot 4.5.1 ran 32 scripted observations, all twelve channels and the
+jogger exercise. The native wink and combined blink/jaw frames showed
+the same dashes. The sanitized master reopened in Blender 4.5.14 LTS
+with three packed images, 21 linearly filtered surfaces and three
+nearest-filtered surfaces. These checks do not qualify the separate
+Motion Studio Avatar importer or constitute appearance approval.
 
 ## Ink hood contact and cloth - 2027-01-02
 

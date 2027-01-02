@@ -544,8 +544,8 @@
       "path": "shelf-previews/zanark-ink-cardboard.png",
       "edition": "preview",
       "shelf": true,
-      "bytes": 77149,
-      "sha256": "44f18796dfcfc03ffedee6e5897f710488cff4edcc1b7abc63a109c26c6f8402"
+      "bytes": 83454,
+      "sha256": "81885870dbb0e58882d71d59122f533cdf90f50827792fabda4a50528cd1c94f"
     },
     {
       "path": "shelf-previews/zanark-ink-cuffs.png",
@@ -964,15 +964,15 @@
       "path": "zanark-ink-cardboard/Zanark-Ink-Cardboard.blend",
       "edition": "joint-fit",
       "shelf": false,
-      "bytes": 82460353,
-      "sha256": "b14a493240e7cc7aacd86107e4cddc577dafe85de353f8b5da2939cb9557774a"
+      "bytes": 90915242,
+      "sha256": "34de3b2e1b60ede5cc8bb7ad80e5dff1201a2995430acd3356ace4a864459a40"
     },
     {
       "path": "zanark-ink-cardboard/Zanark-Ink-Cardboard.glb",
       "edition": "joint-fit",
       "shelf": true,
-      "bytes": 29473852,
-      "sha256": "f00cc49c7e27ad3f91e05777cb4a9b4cd2f1de593c453c23ae087914ff943df4"
+      "bytes": 33968708,
+      "sha256": "d34c0d4f1acfa364d8ee28087779c61c94dd548a01254c5f4723f00890211ae4"
     },
     {
       "path": "zanark-ink-final/Zanark-Ink-Final.blend",

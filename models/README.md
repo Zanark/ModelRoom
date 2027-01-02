@@ -4,7 +4,7 @@ The [online library](https://zanark.github.io/ModelRoom/) opens **52 GLBs**: 17 
 
 | Start here | GLB | Editable Blender file |
 | --- | --- | --- |
-| [Ink Cardboard](https://zanark.github.io/ModelRoom/#zanark-ink-cardboard) · PS1-style KC carton, ivory headset and regular Ink outfit | [Model](zanark-ink-cardboard/Zanark-Ink-Cardboard.glb) | [Master](zanark-ink-cardboard/Zanark-Ink-Cardboard.blend) |
+| [Ink Cardboard](https://zanark.github.io/ModelRoom/#zanark-ink-cardboard) · PS1-style carton, blinking KC eyes and the Chibi Ink headset | [Model](zanark-ink-cardboard/Zanark-Ink-Cardboard.glb) | [Master](zanark-ink-cardboard/Zanark-Ink-Cardboard.blend) |
 | [Ink Round Hood](https://zanark.github.io/ModelRoom/#zanark-ink-drape-round) · round hollow hood, visible ears, no headset | [Model](ink-studies/zanark-ink-drape-round/Zanark-Ink-Drape-Round.glb) | [Master](ink-studies/zanark-ink-drape-round/Zanark-Ink-Drape-Round.blend) |
 | [Ink Gathered Hood](https://zanark.github.io/ModelRoom/#zanark-ink-drape-ears) · gathered rear hood, visible ears, no headset | [Model](ink-studies/zanark-ink-drape-ears/Zanark-Ink-Drape-Ears.glb) | [Master](ink-studies/zanark-ink-drape-ears/Zanark-Ink-Drape-Ears.blend) |
 | [Ink Drape](https://zanark.github.io/ModelRoom/#zanark-ink-drape) · rounded hood down, ivory headset | [Model](ink-studies/zanark-ink-drape/Zanark-Ink-Drape.glb) | [Master](ink-studies/zanark-ink-drape/Zanark-Ink-Drape.blend) |

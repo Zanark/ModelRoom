@@ -1,10 +1,10 @@
-"""Fit a pixel-textured carton and rounded headphones onto the published Ink rig."""
+"""Fit the original Chibi Ink headphones over a low-resolution carton on Ink Drape."""
 
 import argparse
 import hashlib
 import json
 from io import BytesIO
-from math import cos, pi, sin, tau
+from math import cos, radians, sin
 from pathlib import Path
 
 import numpy as np
@@ -19,14 +19,16 @@ LOCAL = ROOT / ".local"
 STEM = "Zanark-Ink-Cardboard"
 DONOR = Path("ink-studies/zanark-ink-drape/Zanark-Ink-Drape.glb")
 SOURCE_SHA = "77e940f124853b027a76c70cadadd0e18c5ca7298bafb3b73fc1f123e981e30a"
-REPLACE = {
-    "Brows - chestnut", "Eyes - black dots", "Face - Zanark", "Hair - ink black facets",
-    "Supplied headphones - ivory shell", "Supplied headphones - woven cushions",
-}
-WALL, EDGE = .436, .017
-BOTTOM, WALL_TOP, LID = 1.078, 1.852, 1.871
-BACK, FRONT = -.344, .387
-TILE = 128
+INK = ROOT / "models" / "trickroom-zanark-chibi-ink" / "TrickRoomModelZanark-Chibi-Ink.glb"
+INK_SHA = "cb5ed4f126c2bd632f842f8fbbdc12366f434447181ff2c5d9115ca72eb0e0b9"
+REPLACE = {"Brows - chestnut", "Eyes - black dots", "Face - Zanark", "Hair - ink black facets"}
+WALL, EDGE = .432, .015
+BOTTOM, WALL_TOP, LID = 1.101, 1.776, 1.810
+BACK, FRONT = -.301, .418
+TILE = 64
+ROLL = radians(5.5)
+TILT = np.array([[cos(ROLL), -sin(ROLL), 0], [sin(ROLL), cos(ROLL), 0], [0, 0, 1]])
+PIVOT = np.array([0, 1.245, 0])
 
 
 def sha(path):
@@ -89,78 +91,88 @@ def remove_portrait(asset):
 
 
 def paper_atlas():
+    # The paper grain is a 32-cell field. Use the finer grid only for the
+    # printing, torn tape, contact shadows and the cut ends of the flutes.
     rng = np.random.default_rng(287)
-    swatches = [(185, 123, 62), (155, 97, 48), (169, 110, 55), (192, 137, 75),
-                (126, 77, 39), (113, 71, 37), (166, 109, 55), (25, 18, 13)]
-    atlas = Image.new("RGB", (4 * TILE, 2 * TILE))
-    y, x = np.mgrid[0:TILE, 0:TILE]
+    swatches = [
+        (180, 109, 44), (140, 81, 32), (159, 94, 36), (199, 134, 64),
+        (148, 86, 35), (108, 63, 28), (192, 118, 46), (25, 19, 15),
+        (64, 36, 17), (205, 141, 65), (112, 61, 23), (209, 144, 68),
+        (129, 71, 23), (151, 86, 30), (131, 71, 26), (73, 40, 16),
+    ]
+    atlas = Image.new("RGB", (4 * TILE, 4 * TILE))
+    y, x = np.mgrid[:TILE, :TILE]
     for i, tone in enumerate(swatches):
-        block = rng.integers(-5, 6, (32, 32)).repeat(4, 0).repeat(4, 1)
-        grain = block + rng.integers(-3, 4, (TILE, TILE)) + 3 * ((x + y) % 2) - 1
+        flap = i in (6, 12, 13, 14)
+        height = 8 if flap else 2
+        blocks = rng.integers(-1, 2, (TILE//height, 32)).repeat(height, 0).repeat(2, 1)
+        levels = blocks + ((x//2 + y//height) % 2) - y//24
+        if i in (1, 2):
+            # The two sides have opposite UV directions under the same pads.
+            dx = x - (39 if i == 1 else 24)
+            levels -= np.clip(5 - (dx**2 + (y-41)**2)//165, 0, 5)
+            levels -= ((abs(dx) < 10) & (y < 29)) * 2
+        if i == 3:
+            levels -= np.clip(4 - abs(y-25)//3, 0, 4)
         if i == 5:
-            grain += np.where(x % 5 < 2, -26, 27)
-        if i == 7:
-            grain //= 3
-        else:
-            grain += (3 - 6 * (x / TILE + y / TILE)).astype(int)
-        pixels = np.clip(np.array(tone) + grain[..., None], 0, 255).astype(np.uint8)
+            levels += np.where(x % 4 < 2, -5, 5)
+        if i in (7, 8):
+            levels //= 3
+        pixels = np.clip(tone + levels[..., None] * np.array([7, 5, 3]), 0, 255).astype(np.uint8)
         patch = Image.fromarray(pixels)
         draw = ImageDraw.Draw(patch)
-        if i in (0, 1, 2, 4, 6):
-            draw.line([(1, 1), (1, 126)], fill=tuple(min(255, c + 14) for c in tone), width=2)
-            draw.line([(126, 2), (126, 126), (2, 126)], fill=tuple(c - 23 for c in tone), width=2)
+        if i in (0, 1, 2, 4):
+            draw.line([(0, 0), (0, 63)], fill=tuple(c+12 for c in tone))
+            draw.line([(63, 0), (63, 63), (0, 63)], fill=tuple(c-19 for c in tone))
         if i == 0:
-            draw.polygon([(55, 0), (75, 0), (75, 18), (70, 18), (70, 23), (64, 20), (57, 23)],
-                         fill=(101, 96, 79))
-            draw.line([(61, 0), (62, 15)], fill=(124, 111, 91), width=2)
-            ink = (56, 38, 22)
-            draw.rectangle([9, 8, 32, 32], outline=ink, width=2)
-            for center in (16, 25):
-                draw.polygon([(center - 4, 18), (center, 13), (center + 4, 18),
-                              (center + 1, 18), (center + 1, 27), (center - 1, 27), (center - 1, 18)], fill=ink)
-            for xx, yy, length in ((7, 106, 9), (111, 111, 8), (99, 19, 15), (19, 119, 16)):
-                draw.line([(xx, yy), (xx + length, yy + 1)], fill=(159, 100, 46), width=1)
-        elif i == 3:
-            draw.line([(65, 0), (65, 127)], fill=(130, 90, 46), width=3)
-            draw.polygon([(53, 0), (72, 0), (75, 127), (55, 127)], fill=(115, 106, 85))
-            draw.line([(55, 0), (57, 127)], fill=(137, 121, 97), width=2)
-            draw.line([(69, 1), (72, 127)], fill=(98, 88, 69), width=2)
+            ink = (41, 27, 16)
+            draw.rectangle([2, 2, 16, 15], outline=ink)
+            for center in (6, 12):
+                draw.line([(center, 6), (center, 12)], fill=ink)
+                draw.polygon([(center-2, 8), (center, 5), (center+2, 8)], fill=ink)
+            draw.polygon([(28, 0), (36, 0), (36, 12), (34, 12), (34, 10),
+                          (31, 10), (31, 13), (28, 13)], fill=(96, 82, 65))
+            draw.rectangle([28, 0, 29, 11], fill=(113, 97, 74))
+            draw.line([(32, 0), (32, 8)], fill=(84, 71, 58))
+        elif i in (3, 11):
+            draw.rectangle([28, 0, 36, 63], fill=(120, 107, 84))
+            draw.rectangle([28, 0, 29, 63], fill=(135, 122, 97))
+            draw.line([(32, 0), (32, 63)], fill=(91, 79, 61))
         elif i == 4:
-            draw.line([(65, 10), (65, 126)], fill=(105, 62, 30), width=2)
-            draw.polygon([(55, 0), (75, 0), (75, 13), (68, 15), (56, 12)], fill=(94, 85, 69))
-            for xx, width in ((87, 1), (90, 2), (94, 1), (98, 3), (103, 1), (106, 2), (111, 1)):
-                draw.rectangle([xx, 99, xx + width, 113], fill=(90, 54, 28))
-        elif i == 6:
-            draw.line([(1, 4), (126, 4)], fill=(129, 82, 43), width=4)
-            draw.line([(3, 9), (124, 9)], fill=(186, 126, 65), width=2)
+            draw.line([(31, 0), (31, 63)], fill=(105, 62, 30))
+            draw.rectangle([27, 0, 35, 8], fill=(93, 78, 60))
+            for xx in (44, 46, 47, 49, 52, 54, 55, 58):
+                draw.line([(xx, 49), (xx, 55)], fill=(76, 44, 22))
+        elif flap:
+            draw.rectangle([0, 0, 63, 3], fill=(112, 59, 22))
+            draw.rectangle([0, 4, 63, 7], fill=tuple(c+15 for c in tone))
+            draw.rectangle([0, 60, 63, 63], fill=tuple(c-21 for c in tone))
         atlas.paste(patch, ((i % 4) * TILE, (i // 4) * TILE))
     return atlas
 
 
 def uv(tile, u, v):
     return (((tile % 4) * TILE + .5 + u * (TILE - 1)) / (4 * TILE),
-            ((tile // 4) * TILE + .5 + v * (TILE - 1)) / (2 * TILE))
+            ((tile // 4) * TILE + .5 + v * (TILE - 1)) / (4 * TILE))
 
 
 class Surface:
     def __init__(self):
         self.points, self.normals, self.uvs, self.triangles = [], [], [], []
 
-    def polygon(self, points, outward, tex=None, normals=None):
+    def polygon(self, points, outward, tex):
         v = np.asarray(points, dtype=float)
         normal = np.cross(v[1] - v[0], v[2] - v[0])
         if normal @ outward < 0:
             v = v[::-1]
-            tex = None if tex is None else tex[::-1]
-            normals = None if normals is None else normals[::-1]
+            tex = tex[::-1]
             normal = -normal
         size = np.linalg.norm(normal)
         assert size > 1e-10
         base = len(self.points)
         self.points.extend(v)
-        self.normals.extend(normals if normals is not None else [normal / size] * len(v))
-        if tex is not None:
-            self.uvs.extend(tex)
+        self.normals.extend([normal / size] * len(v))
+        self.uvs.extend(tex)
         self.triangles.extend((base, base + k, base + k + 1) for k in range(1, len(v) - 1))
 
     def quad(self, points, outward, tile):
@@ -168,16 +180,16 @@ class Surface:
 
     def add(self, asset, name, material):
         n = len(self.points)
-        assert 0 < n < 65536 and (not self.uvs or len(self.uvs) == n)
-        p = asset.append(self.points, "VEC3", 5126)
-        asset.bounds(p, np.asarray(self.points, dtype=np.float32))
+        assert 0 < n < 65536 and len(self.uvs) == n
+        points = ((self.points - PIVOT) @ TILT.T + PIVOT).astype(np.float32)
+        p = asset.append(points, "VEC3", 5126)
+        asset.bounds(p, points)
         fields = {
-            "POSITION": p, "NORMAL": asset.append(self.normals, "VEC3", 5126),
+            "POSITION": p, "NORMAL": asset.append(self.normals @ TILT.T, "VEC3", 5126),
+            "TEXCOORD_0": asset.append(self.uvs, "VEC2", 5126),
             "JOINTS_0": asset.append(np.tile((SLOTS["Head"], 0, 0, 0), (n, 1)), "VEC4", 5121),
             "WEIGHTS_0": asset.append(np.tile((1, 0, 0, 0), (n, 1)), "VEC4", 5126),
         }
-        if self.uvs:
-            fields["TEXCOORD_0"] = asset.append(self.uvs, "VEC2", 5126)
         asset.add_surface(name, fields, self.triangles, {})
         asset.doc["materials"][-1].update(material)
         return asset.doc["meshes"][-1]
@@ -191,94 +203,108 @@ def carton(surface):
 
     bottom = ring(BOTTOM, 0)
     shoulder = ring(WALL_TOP, 0)
-    crown = ring(LID, .012)
+    crown = ring(LID, .031)
     inner = ring(BOTTOM, .023)
     inside_top = ring(LID - .027, .023)
-    for i, tile in enumerate((0, 5, 1, 5, 4, 5, 2, 5)):
+    for i, tile in enumerate((0, 10, 1, 10, 4, 10, 2, 9)):
         j = (i + 1) % 8
         a, b = shoulder[i], shoulder[j]
         normal = ((a[0]+b[0])*.5, 0, (a[2]+b[2]-BACK-FRONT)*.5)
         surface.quad([a, b, bottom[j], bottom[i]], normal, tile)
-        surface.quad([crown[i], crown[j], b, a], normal, 3 if tile == 0 else tile)
+        surface.quad([crown[i], crown[j], b, a], normal, 11 if i in (0, 4) else 9)
         surface.quad([bottom[i], bottom[j], inner[j], inner[i]], (0, -1, 0), 5)
-        surface.quad([inside_top[i], inside_top[j], inner[j], inner[i]], -np.asarray(normal), 4)
-    for points, outward, tile in ((crown, (0, 1, 0), 3), (inside_top, (0, -1, 0), 4)):
-        surface.polygon(points, outward, [uv(tile, (x + WALL)/(2*WALL), (z-BACK)/(FRONT-BACK))
+        surface.quad([inside_top[i], inside_top[j], inner[j], inner[i]], -np.asarray(normal), 8)
+    for points, outward, tile in ((crown, (0, 1, 0), 3), (inside_top, (0, -1, 0), 8)):
+        half = points[1][0]
+        surface.polygon(points, outward, [uv(tile, np.clip(.5 + x/(2*half), 0, 1), (z-BACK)/(FRONT-BACK))
                                          for x, _, z in points])
 
 
 def flaps(surface):
-    def strip(center, axis, outward, width, drop, flare, notched=False):
+    def strip(center, axis, outward, width, drop, flare, tile):
         along = np.asarray(axis, dtype=float)
         normal = np.asarray(outward, dtype=float)
         origin = np.asarray(center, dtype=float)
-        ends = [(-.5, .93), (-.468, 1), (.463, 1.016), (.5, .89)]
-        if notched:
-            ends[2:2] = [(-.049, 1), (-.039, .87), (.028, .875), (.043, 1.007)]
+        ends = [(-.5, .88), (-.465, 1), (.475, .98), (.5, .93)]
+        if tile == 6:
+            ends[2:2] = [(-.052, 1), (-.043, .74), (-.005, .74), (.002, .98)]
         span = [origin + width * u * along for u, _ in ends]
         edge = [p + flare * normal * d + [0, -drop * d, 0] for p, (_, d) in zip(span, ends)]
-        thickness = .016 * normal
+        thickness = .019 * normal
         for i in range(1, len(span)):
             a, b, c, d = span[i-1], span[i], edge[i], edge[i-1]
             surface.polygon([a, b, c, d], normal, [
-                uv(6, ends[i-1][0]+.5, 0), uv(6, ends[i][0]+.5, 0),
-                uv(6, ends[i][0]+.5, ends[i][1]/1.02), uv(6, ends[i-1][0]+.5, ends[i-1][1]/1.02),
+                uv(tile, ends[i-1][0]+.5, 0), uv(tile, ends[i][0]+.5, 0),
+                uv(tile, ends[i][0]+.5, ends[i][1]), uv(tile, ends[i-1][0]+.5, ends[i-1][1]),
             ])
-            surface.quad([a-thickness, b-thickness, c-thickness, d-thickness], -normal, 4)
-            surface.quad([d, c, c-thickness, d-thickness], (0, -1, 0), 5)
+            surface.quad([a-thickness, b-thickness, c-thickness, d-thickness], -normal, 8)
+            surface.quad([d, c, c-thickness, d-thickness], (0, -1, 0), 15)
         for i, side in ((0, -along), (-1, along)):
             surface.quad([span[i], edge[i], edge[i]-thickness, span[i]-thickness], side, 5)
         surface.quad([span[0], span[-1], span[-1]-thickness, span[0]-thickness], (0, 1, 0), 5)
 
-    strip((0, BOTTOM+.011, FRONT-.001), (1, 0, 0), (0, 0, 1), .816, .113, .063, True)
-    strip((0, BOTTOM+.010, BACK+.003), (-1, 0, 0), (0, 0, -1), .795, .097, .081)
+    strip((0, BOTTOM+.004, FRONT-.001), (1, 0, 0), (0, 0, 1), .836, .156, .086, 6)
+    strip((0, BOTTOM+.004, BACK+.001), (-1, 0, 0), (0, 0, -1), .824, .111, .070, 12)
     for sign in (-1, 1):
-        strip((sign*(WALL-.002), BOTTOM+.006, .014), (0, 0, -sign), (sign, 0, 0),
-              .668, .125 if sign < 0 else .134, .105)
+        strip((sign*(WALL-.002), BOTTOM+.004, (FRONT+BACK)/2), (0, 0, -sign), (sign, 0, 0),
+              FRONT-BACK-.034, .115 if sign < 0 else .157, .132 if sign < 0 else .146, 13 if sign < 0 else 14)
 
 
 def lettering():
     ink = Surface()
-    characters = [
-        [(18, 41), (29, 41), (29, 64), (46, 41), (61, 41), (41, 69), (63, 100),
-         (49, 100), (32, 77), (29, 82), (29, 100), (18, 100)],
-        [(87, 41), (100, 41), (110, 47), (115, 54), (106, 61), (101, 54),
-         (96, 52), (90, 52), (84, 57), (81, 64), (81, 77), (84, 85), (90, 90),
-         (98, 90), (107, 83), (115, 90), (108, 98), (100, 102), (87, 102),
-         (77, 96), (71, 88), (68, 78), (68, 64), (72, 53), (78, 46)],
+    closed = []
+    rows = [
+        "###......###   ....######..",
+        "###.....####   ...########.",
+        "###....####.   ..##########",
+        "###...####..   .####....###",
+        "###..####...   .###......#.",
+        "###.####....   ###.........",
+        "#######.....   ###.........",
+        "######......   ###.........",
+        "#######.....   ###.........",
+        "###.####....   ###.........",
+        "###..####...   .###......#.",
+        "###...####..   .####....###",
+        "###....####.   ..##########",
+        "###.....####   ...########.",
+        "###......###   ....######..",
     ]
-    for outline in characters:
-        mask = Image.new("1", (TILE, TILE))
-        ImageDraw.Draw(mask).polygon(outline, fill=1)
-        for row, pattern in enumerate(np.asarray(mask, dtype=np.int8)):
-            cuts = np.flatnonzero(np.diff(np.pad(pattern, 1)))
-            for start, end in cuts.reshape(-1, 2):
-                px = [(start, row), (end, row), (end, row + 1), (start, row + 1)]
-                ink.polygon([
-                    ((2*x/TILE-1) * (WALL-EDGE), WALL_TOP - y/TILE * (WALL_TOP-BOTTOM), FRONT+.0018)
-                    for x, y in px
-                ], (0, 0, 1), [uv(7, x/TILE, y/TILE) for x, y in px])
-    return ink
+    for row, marks in enumerate(rows):
+        for center, glyph in zip((-.1725, .1725), marks.split(), strict=True):
+            cuts = np.flatnonzero(np.diff(np.pad([char == "#" for char in glyph], 1)))
+            spans = cuts.reshape(-1, 2)
+            for i, (start, end) in enumerate(spans):
+                corners = [(0, 1), (1, 1), (1, 0), (0, 0)]
+                px = [((start, end)[u], row+v) for u, v in corners]
+                ink.polygon([(center+(x-6)*.023, 1.538-y*.025, FRONT+.0018) for x, y in px],
+                            (0, 0, 1), [uv(7, x/12, y/15) for x, y in px])
+                # Each row's disjoint runs tile a solid strip when closed.
+                # A vertical squash alone leaves a hole in C and forks in K.
+                closed.extend((center+((i+u)/len(spans)-.5)*.230, 1.373-(row+v)*.003)
+                              for u, v in corners)
+    return ink, np.array(closed)
 
 
-def expressions(asset, mesh, vertices):
+def expressions(asset, mesh, vertices, closed):
     p = np.asarray(vertices, dtype=np.float32)
-    middle = 1.43
-    upper = np.clip((p[:, 1] - middle) / .16, 0, 1)
-    lower = np.clip((middle - p[:, 1]) / .17, 0, 1)
+    blink_x, blink_y = (closed - p[:, :2]).T
     blend = {}
+    # Head-on, K is the actor's right eye and C is the left. Other signals
+    # translate a whole eye so a simultaneous blink stays a continuous dash.
     for side, mask in (("L", p[:, 0] > 0), ("R", p[:, 0] < 0)):
-        blend[f"TR_Blink_{side}"] = (0, -.40 * (p[:, 1] - middle) * mask)
-        blend[f"TR_Brow_Up_{side}"] = (0, .049 * upper * mask)
-        blend[f"TR_Brow_Down_{side}"] = (0, -.045 * upper * mask)
-    blend.update(TR_Jaw_Open=(0, -.067 * lower),
-                 TR_Smile=(np.sign(p[:, 0]) * .027 * lower, .034 * lower),
-                 TR_Look_Left=(.045, 0), TR_Look_Right=(-.045, 0),
-                 TR_Look_Up=(0, .041), TR_Look_Down=(0, -.036))
+        blend[f"TR_Blink_{side}"] = (blink_x * mask, blink_y * mask)
+        blend[f"TR_Brow_Up_{side}"] = (0, .026 * mask)
+        blend[f"TR_Brow_Down_{side}"] = (0, -.030 * mask)
+    blend.update(TR_Jaw_Open=(-np.sign(p[:, 0]) * .008, -.023),
+                 TR_Smile=(np.sign(p[:, 0]) * .014, .016),
+                 TR_Look_Left=(.036, 0), TR_Look_Right=(-.036, 0),
+                 TR_Look_Up=(0, .025), TR_Look_Down=(0, -.022))
     targets = []
     for x, y in blend.values():
         d = np.zeros_like(p)
         d[:, 0], d[:, 1] = x, y
+        d = (d @ TILT.T).astype(np.float32)
         a = asset.append(d, "VEC3", 5126)
         asset.bounds(a, d)
         targets.append({"POSITION": a})
@@ -286,99 +312,69 @@ def expressions(asset, mesh, vertices):
     mesh["extras"] = {"targetNames": list(blend)}
 
 
-def rounded_band(surface, inset, half, width):
-    # Sweep a smooth elliptical section along two rounded turns and a flat crown.
-    corner = .421
-    radius = .060
-    side_y = 1.849
-    path = [(-corner-radius, 1.492, -1, 0)]
-    for angle in np.linspace(pi, pi/2, 15):
-        path.append((-corner+radius*cos(angle), side_y+radius*sin(angle), cos(angle), sin(angle)))
-    for angle in np.linspace(pi/2, 0, 15):
-        path.append((corner+radius*cos(angle), side_y+radius*sin(angle), cos(angle), sin(angle)))
-    path.append((corner+radius, 1.492, 1, 0))
-    points, normals = [], []
-    for x, y, nx, ny in path:
-        positions, directions = [], []
-        for a in np.linspace(0, tau, 20, endpoint=False):
-            c, s = cos(a), sin(a)
-            offset = half*c - inset
-            positions.append((x+nx*offset, y+ny*offset, -.081+width*s))
-            d = np.array((nx*c/half, ny*c/half, s/width))
-            directions.append(d / np.linalg.norm(d))
-        points.append(positions)
-        normals.append(directions)
-    for i in range(1, len(points)):
-        for j in range(len(points[i])):
-            k = (j+1) % len(points[i])
-            ns = [normals[i-1][j], normals[i-1][k], normals[i][k], normals[i][j]]
-            surface.polygon([points[i-1][j], points[i-1][k], points[i][k], points[i][j]],
-                            sum(ns), normals=ns)
-    for row in (points[0], points[-1]):
-        surface.polygon(row, (0, -1, 0))
+def fit_headset(points):
+    x, y, z = points.T
+    # The donor's cushion slopes out by 19 mm per 100 mm of rise. Rotate
+    # each whole cup onto a flat wall, including its recessed panel and ink.
+    c, s = np.array([1, .19]) / np.hypot(1, .19)
+    u, v = abs(x) - .420, y - 1.215
+    side = WALL + c*u - s*v
+    up = 1.327 + s*u + c*v
+    # The hinge still belongs to the cup. Ease back to the original curved
+    # band above it instead of turning the band into three straight bars.
+    t = np.clip((y - 1.51) / .22, 0, 1)
+    side += (abs(x) - side) * t*t*(3 - 2*t)
+    up += (y - .012 - up) * np.clip((y - 1.51) / .495, 0, 1)
+    fitted = np.column_stack((np.sign(x) * side, up, z + .036))
+    return (fitted - PIVOT) @ TILT.T + PIVOT
 
 
-def cups(surface, profile, y=1.364, z=-.084, height=.184, depth=.158):
-    angles = np.linspace(0, tau, 48, endpoint=False)
-    for side in (-1, 1):
-        rings, directions = [], []
-        for k, (distance, r) in enumerate(profile):
-            near, far = profile[max(0, k-1)], profile[min(len(profile)-1, k+1)]
-            slope = (far[1] - near[1]) / (far[0] - near[0])
-            points, normals = [], []
-            for theta in angles:
-                c, s = cos(theta), sin(theta)
-                points.append((side*distance, y+height*r*c, z+depth*r*s))
-                n = np.array((-side*slope, c/height, s/depth))
-                normals.append(n / np.linalg.norm(n))
-            rings.append(points)
-            directions.append(normals)
-        for i in range(1, len(profile)):
-            for j in range(len(angles)):
-                k = (j+1) % len(angles)
-                ns = [directions[i-1][j], directions[i-1][k], directions[i][k], directions[i][j]]
-                surface.polygon([rings[i-1][j], rings[i-1][k], rings[i][k], rings[i][j]],
-                                sum(ns), normals=ns)
-        for j, outward in ((0, (-side, 0, 0)), (-1, (side, 0, 0))):
-            surface.polygon(rings[j], outward)
+def add_texture(asset, name, payload, sampler):
+    doc = asset.doc
+    view = len(doc["bufferViews"]) + len(asset.extra)
+    asset.extra.append(({"buffer": 0, "byteLength": len(payload)}, payload))
+    doc["images"].append({"name": name, "mimeType": "image/png", "bufferView": view})
+    doc["textures"].append({"sampler": sampler, "source": len(doc["images"])-1})
+    return len(doc["textures"])-1
 
 
-def enamel(rgb):
-    linear = [(c / 255 / 12.92 if c <= 10 else ((c / 255 + .055) / 1.055)**2.4) for c in rgb]
-    return {"pbrMetallicRoughness": {"baseColorFactor": [*(.64*v for v in linear), 1],
-                                     "metallicFactor": 0, "roughnessFactor": .9},
-            "emissiveFactor": [.47*v for v in linear]}
-
-
-def headset(asset):
-    for label, shape, color in [
-        ("ivory headband", lambda s: rounded_band(s, 0, .019, .063), (236, 219, 191)),
-        ("padded headband", lambda s: rounded_band(s, .026, .014, .050), (63, 50, 39)),
-        ("woven cushions", lambda s: cups(s, [(.433, .81), (.438, .94), (.449, 1),
-                                               (.469, 1), (.484, .94), (.490, .82)]), (90, 70, 53)),
-        ("warm ivory cups", lambda s: cups(s, [(.476, .84), (.483, .94), (.495, 1),
-                                                (.537, 1), (.558, .94), (.567, .82)]), (233, 212, 176)),
-        ("graphite cup rims", lambda s: cups(s, [(.552, .90), (.558, .94), (.566, .92),
-                                                 (.572, .81)]), (72, 56, 44)),
-        ("ecru outer panels", lambda s: cups(s, [(.569, .78), (.575, .82), (.585, .80),
-                                                 (.593, .70)]), (247, 231, 201)),
-    ]:
-        surface = Surface()
-        shape(surface)
-        surface.add(asset, "Headphones - " + label, enamel(color))
+def headset(asset, ink):
+    # Ink Drape reused this topology but changed the UVs and palette. Keep
+    # the wardrobe atlas byte-exact and bind the original art separately.
+    assert ink.doc["samplers"] == asset.doc["samplers"]
+    texture = add_texture(asset, "Chibi Ink - headset illustration", ink.image(), 0)
+    original = {name: p for name, _, p in ink.surface if name.startswith("Supplied headphones - ")}
+    assert len(original) == 2
+    for name, _, p in asset.surface:
+        if name not in original:
+            continue
+        source = original.pop(name)
+        attrs, donor = p["attributes"], source["attributes"]
+        assert np.array_equal(asset.attribute(p["indices"]), ink.attribute(source["indices"]))
+        for key in ("POSITION", "NORMAL", "JOINTS_0", "WEIGHTS_0"):
+            assert np.array_equal(asset.attribute(attrs[key]), ink.attribute(donor[key]))
+        asset.attribute(attrs["TEXCOORD_0"])[:] = ink.attribute(donor["TEXCOORD_0"])
+        asset.doc["materials"][p["material"]]["emissiveTexture"]["index"] = texture
+        points = ink.attribute(donor["POSITION"]).astype(float)
+        fitted = asset.attribute(attrs["POSITION"])
+        fitted[:] = fit_headset(points)
+        asset.bounds(attrs["POSITION"], fitted)
+        # Transport smooth normals through the non-rigid arch fit.
+        h = 1e-5
+        jacobian = np.stack([(fit_headset(points+d) - fit_headset(points-d))/(2*h)
+                             for d in h*np.eye(3)], axis=1)
+        assert np.all(np.linalg.det(jacobian) > 0)
+        n = np.linalg.solve(jacobian, ink.attribute(donor["NORMAL"])[..., None])[..., 0]
+        asset.attribute(attrs["NORMAL"])[:] = n / np.linalg.norm(n, axis=1, keepdims=True)
+    assert not original
 
 
 def material_with_atlas(asset):
     doc = asset.doc
     output = BytesIO()
     paper_atlas().save(output, "PNG")
-    payload = output.getvalue()
-    view = len(doc["bufferViews"]) + len(asset.extra)
-    asset.extra.append(({"buffer": 0, "byteLength": len(payload)}, payload))
-    doc["images"].append({"name": "Cardboard - pixel kraft and print", "mimeType": "image/png", "bufferView": view})
     doc["samplers"].append({"magFilter": 9728, "minFilter": 9728, "wrapS": 33071, "wrapT": 33071})
-    doc["textures"].append({"sampler": len(doc["samplers"])-1, "source": len(doc["images"])-1})
-    index = len(doc["textures"])-1
+    index = add_texture(asset, "Cardboard - pixel kraft and print", output.getvalue(), len(doc["samplers"])-1)
     return {"pbrMetallicRoughness": {"baseColorFactor": [0, 0, 0, 1],
                                      "metallicFactor": 0, "roughnessFactor": 1},
             "emissiveTexture": {"index": index}, "emissiveFactor": [1, 1, 1]}
@@ -386,19 +382,20 @@ def material_with_atlas(asset):
 
 def build(source, output):
     source, output = source.resolve(), output.resolve()
-    if (output.exists() or not output.is_relative_to(LOCAL.resolve()) or sha(source) != SOURCE_SHA):
-        raise ValueError("Use the pinned Ink Drape and a new output directory within .local.")
+    if (output.exists() or not output.is_relative_to(LOCAL.resolve()) or
+            sha(source) != SOURCE_SHA or sha(INK) != INK_SHA):
+        raise ValueError("Use the pinned Ink Drape, original Chibi Ink and a fresh directory within .local.")
     asset = Asset(source)
     remove_portrait(asset)
+    headset(asset, Asset(INK))
     material = material_with_atlas(asset)
     for name, build_form in (("printed kraft carton", carton), ("folded bottom flaps", flaps)):
         surface = Surface()
         build_form(surface)
         surface.add(asset, "Cardboard - " + name, material)
-    stamp = lettering()
+    stamp, closed = lettering()
     carrier = stamp.add(asset, "Cardboard - KC ink stamp", material)
-    expressions(asset, carrier, stamp.points)
-    headset(asset)
+    expressions(asset, carrier, stamp.points, closed)
     doc = asset.doc
     triangles = sum(doc["accessors"][p["indices"]]["count"]//3 for m in doc["meshes"] for p in m["primitives"])
     samples = sum(a["count"] for a in doc["accessors"])
@@ -410,7 +407,8 @@ def build(source, output):
             "meshes": len(doc["meshes"]), "triangles": triangles, "accessorSamples": samples,
             "fit": {"pivotsMm": landmarks("chibi")}, "bindings": 12, "controls": 12}
     (output / "authoring.json").write_text(json.dumps(
-        {"source": DONOR.as_posix(), "script": sha(Path(__file__)), "editions": [item]}, indent=2) + "\n",
+        {"source": DONOR.as_posix(), "headset": INK_SHA, "script": sha(Path(__file__)), "editions": [item]},
+        indent=2) + "\n",
         encoding="utf-8")
     print(STEM, triangles, "triangles;", samples, "accessor samples;", item["sha256"])
 
