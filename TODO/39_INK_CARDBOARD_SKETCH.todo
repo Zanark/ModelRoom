@@ -1,5 +1,5 @@
 39 Ink Cardboard Sketch
-Status: IN_PROGRESS
+Status: DONE
 Milestone: An all-Ink chibi sits beside the pixel-carton edition.
 Dependencies: 32_GITHUB_PAGES.todo, 38_INK_CARDBOARD.todo
 Workstream-ID: modelroom-39
@@ -12,7 +12,7 @@ independent K and C eyes on the new character.
 Tasks:
 - [x] Round and ink the box, tape, handling marks, flaps and printed eyes.
 - [x] Check the fit, two winks, closed dashes, reset and exported model.
-- [ ] Publish a separate shelf entry and verify both variants on Pages.
+- [x] Publish a separate shelf entry and verify both variants on Pages.
 Acceptance criteria:
 The new box uses soft corners, clean fills and drawn edges instead of
 pixel sampling. Both letters close independently into dashes. The two
@@ -22,9 +22,13 @@ Completion evidence:
 Both cardboard editions passed the Edge fit and blink cases, including
 animated reimport. The Sketch model completed the graphical stage exercise
 and its packed master reopened with linear filtering. The original PS1
-edition regenerates byte for byte. Live publication is pending.
+edition regenerates byte for byte. Pages run 53313575953 deployed 5e24ddb.
+Both live cards delivered the checked neutral files, the Sketch master
+matched by hash, and all 52 prior manifest entries remained identical.
+See docs/VERIFICATION.md.
 Completion log:
 - 2027-01-02: Kept the previous cardboard edition as a separate choice.
 - 2027-01-02: Corrected the inside-out lid outline after a top view
   revealed a dark patch over the tape. Checked the resulting inward
   triangles and the round-ended blinks in the separate Sketch model.
+- 2027-01-02: Verified the separate card in the 53-model live library.

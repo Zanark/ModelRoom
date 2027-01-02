@@ -32,6 +32,13 @@ the square-ended blinks on the earlier PS1 edition. The local Pages build
 opened both cards among 53 models; only the three Sketch archive entries
 were added to the 147 earlier records.
 
+[Pages run 53313575953](https://github.com/Zanark/ModelRoom/actions/runs/53313575953)
+deployed `5e24ddb8c12ba49c6f4cebe29a72858a5c12f330`. Hosted Edge opened
+11 models, including both cardboard cards, and verified their individual
+stage downloads. All 53 model transfer sizes, 44 preview hashes and the
+full Sketch Blender download matched the release records. The 52 earlier
+manifest rows were unchanged.
+
 ## Ink Cardboard - 2027-01-02
 
 The first [Ink Cardboard](https://zanark.github.io/ModelRoom/#zanark-ink-cardboard)

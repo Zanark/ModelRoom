@@ -27,7 +27,9 @@ and one Project 11 item for the separate Ink Cardboard chibi. The same
 issue and item read back Closed/Completed and Done after the revised
 headset and blink shapes were verified on the live card.
 Workstream 39 uses [issue 37](https://github.com/Zanark/ModelRoom/issues/37)
-and one Project 11 item for the separate Ink Cardboard Sketch.
+and one Project 11 item for the separate Ink Cardboard Sketch. The same
+issue and item read back Closed/Completed and Done after both cardboard
+editions and their individual stage downloads were verified on Pages.
 
 ## GitHub Pages
 
@@ -94,6 +96,12 @@ deployed `9620c08c9ba6dab196bcc0c8526cff17ef314c84` in deployment
 from run 53302663544 without adding a second card.
 [Live readback](VERIFICATION.md#ink-cardboard---2027-01-02) covered the
 new headset, both independent dash eyes, reset and the exact downloads.
+
+The [Ink Cardboard Sketch run](https://github.com/Zanark/ModelRoom/actions/runs/53313575953)
+deployed `5e24ddb8c12ba49c6f4cebe29a72858a5c12f330` in deployment
+`9025856210` at `2027-01-02T14:59:08Z`.
+[Live readback](VERIFICATION.md#ink-cardboard-sketch---2027-01-02)
+confirmed the distinct stage downloads and all 52 earlier model entries.
 
 ## Earlier workstreams
 
